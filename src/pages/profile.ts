@@ -1,5 +1,5 @@
 import { Capacitor } from "@capacitor/core";
-import { Directory, Filesystem } from "@capacitor/filesystem";
+import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { supabase } from "../services/supabase";
 import { renderAuth } from "./auth";
@@ -13,7 +13,10 @@ import {
   bindButtonFeedback,
 } from "../features/animations";
 import { languages, getLang, setLang, t } from "../services/i18n";
+import { apiPost, appOrigin } from "../services/api";
+import { saveLangToAccount } from "../services/lang-sync";
 import {
+  esc,
   generateICS,
   parseHHMM,
   formatHHMM,
@@ -41,8 +44,8 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       .toUpperCase()
       .slice(0, 2) || "??";
   const avatarInner = profile?.avatar_url
-    ? `<img src="${profile.avatar_url}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-    : `<span style="font-family:'Inter',sans-serif;font-weight:900;font-size:1.5rem;">${initials}</span>`;
+    ? `<img src="${esc(profile.avatar_url)}" referrerpolicy="no-referrer" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    : `<span style="font-family:'Inter',sans-serif;font-weight:900;font-size:1.5rem;">${esc(initials)}</span>`;
 
   container.innerHTML = `
     <style>
@@ -229,15 +232,9 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             <span class="material-symbols-outlined" style="font-size:11px;color:var(--orange);">photo_camera</span>
           </button>
         </div>
-        <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.6rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;text-align:center;transition:color 0.3s ease;">${
-          profile?.full_name || t("profile_user_fallback")
-        }</h2>
-        <p style="color:var(--orange);font-size:0.82rem;font-weight:700;margin:0 0 2px;">@${
-          profile?.username || t("profile_username_fallback")
-        }</p>
-        <p style="color:var(--muted);font-size:0.72rem;margin:0;transition:color 0.3s ease;">${
-          session?.user.email || ""
-        }</p>
+        <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.6rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;text-align:center;transition:color 0.3s ease;">${esc(profile?.full_name || t("profile_user_fallback"))}</h2>
+        <p style="color:var(--orange);font-size:0.82rem;font-weight:700;margin:0 0 2px;">@${esc(profile?.username || t("profile_username_fallback"))}</p>
+        <p style="color:var(--muted);font-size:0.72rem;margin:0;transition:color 0.3s ease;">${esc(session?.user.email)}</p>
       </div>
 
       <!-- Personal info card -->
@@ -250,18 +247,14 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         <div class="prof-row">
           <div>
             <p class="prof-row-label">${t("profile_full_name_label")}</p>
-            <p id="display-name" class="prof-row-value">${
-              profile?.full_name || t("profile_full_name_fallback")
-            }</p>
+            <p id="display-name" class="prof-row-value">${esc(profile?.full_name || t("profile_full_name_fallback"))}</p>
           </div>
           <button id="edit-name-btn" class="prof-edit-btn" aria-label="Edit name">
             <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
           </button>
         </div>
         <div id="name-edit-form" style="display:none;padding:0 1.1rem 0.9rem;border-bottom:1px solid var(--cream);">
-          <input id="input-name" class="prof-input" type="text" value="${
-            profile?.full_name || ""
-          }" placeholder="${t(
+          <input id="input-name" class="prof-input" type="text" value="${esc(profile?.full_name || "")}" placeholder="${t(
     "profile_full_name_placeholder",
   )}" autocomplete="name" />
           <button id="save-name-btn" class="prof-save-btn">${t(
@@ -269,25 +262,49 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           )}</button>
         </div>
 
-        <div class="prof-row" style="border-bottom:none;">
+        <div class="prof-row">
           <div>
             <p class="prof-row-label">${t("profile_username_label")}</p>
-            <p id="display-username" class="prof-row-value">@${
-              profile?.username || "—"
-            }</p>
+            <p id="display-username" class="prof-row-value">@${esc(profile?.username || "—")}</p>
           </div>
           <button id="edit-username-btn" class="prof-edit-btn" aria-label="Edit username">
             <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
           </button>
         </div>
         <div id="username-edit-form" style="display:none;padding:0 1.1rem 0.9rem;">
-          <input id="input-username" class="prof-input" type="text" value="${
-            profile?.username || ""
-          }" placeholder="${t(
+          <input id="input-username" class="prof-input" type="text" value="${esc(profile?.username || "")}" placeholder="${t(
     "profile_username_placeholder",
   )}" autocomplete="username" />
           <button id="save-username-btn" class="prof-save-btn">${t(
             "profile_save_username_button",
+          )}</button>
+        </div>
+
+        <div class="prof-row" style="border-top:1px solid var(--cream);border-bottom:none;">
+          <div style="min-width:0;">
+            <p class="prof-row-label">${t("profile_email_label")}</p>
+            <p class="prof-row-value" style="word-break:break-all;">${esc(session?.user.email || "—")}</p>
+            ${
+              session?.user.new_email
+                ? `<p style="font-size:0.72rem;color:var(--orange);margin:2px 0 0;word-break:break-all;">${esc(
+                    t("profile_email_pending").replace(
+                      "{email}",
+                      session.user.new_email,
+                    ),
+                  )}</p>`
+                : ""
+            }
+          </div>
+          <button id="edit-email-btn" class="prof-edit-btn" aria-label="Edit email">
+            <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
+          </button>
+        </div>
+        <div id="email-edit-form" style="display:none;padding:0 1.1rem 0.9rem;">
+          <input id="input-email" class="prof-input" type="email" placeholder="${t(
+            "profile_email_placeholder",
+          )}" autocomplete="email" />
+          <button id="save-email-btn" class="prof-save-btn">${t(
+            "profile_save_email_button",
           )}</button>
         </div>
       </div>
@@ -306,7 +323,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             <input id="bday-day" class="prof-input" style="text-align:center;" type="text" inputmode="numeric" placeholder="${t(
               "birthdays_detail_day_placeholder",
             )}" maxlength="2" value="${
-    profile?.birthday ? profile.birthday.split("-")[2] : ""
+    esc(profile?.birthday?.split("-")[2])
   }" />
             <p class="date-sub-label">${t("birthdays_detail_day_label")}</p>
           </div>
@@ -314,7 +331,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             <input id="bday-month" class="prof-input" style="text-align:center;" type="text" inputmode="numeric" placeholder="${t(
               "birthdays_detail_month_placeholder",
             )}" maxlength="2" value="${
-    profile?.birthday ? profile.birthday.split("-")[1] : ""
+    esc(profile?.birthday?.split("-")[1])
   }" />
             <p class="date-sub-label">${t("birthdays_detail_month_label")}</p>
           </div>
@@ -322,7 +339,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             <input id="bday-year" class="prof-input" style="text-align:center;" type="text" inputmode="numeric" placeholder="${t(
               "birthdays_detail_year_placeholder",
             )}" maxlength="4" value="${
-    profile?.birthday ? profile.birthday.split("-")[0] : ""
+    esc(profile?.birthday?.split("-")[0].replace(/^000[01]$/, ""))
   }" />
             <p class="date-sub-label">${t("profile_bday_year_opt")}</p>
           </div>
@@ -474,10 +491,10 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
 
       <!-- Legal links -->
       <div style="text-align:center;padding:0.25rem 0;">
-        <a href="https://trackbirthdays.zubs.me/policy.html" target="_blank" style="color:var(--muted);font-size:0.72rem;text-decoration:none;margin-right:12px;font-weight:600;transition:color 0.15s ease;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--muted)'">${t(
+        <a href="https://trackbirthdays.zubs.me/privacy" target="_blank" style="color:var(--muted);font-size:0.72rem;text-decoration:none;margin-right:12px;font-weight:600;transition:color 0.15s ease;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--muted)'">${t(
           "profile_privacy_policy",
         )}</a>
-        <a href="https://trackbirthdays.zubs.me/terms.html" target="_blank" style="color:var(--muted);font-size:0.72rem;text-decoration:none;font-weight:600;transition:color 0.15s ease;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--muted)'">${t(
+        <a href="https://trackbirthdays.zubs.me/terms" target="_blank" style="color:var(--muted);font-size:0.72rem;text-decoration:none;font-weight:600;transition:color 0.15s ease;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--muted)'">${t(
           "profile_terms_of_service",
         )}</a>
       </div>
@@ -663,6 +680,46 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       }
     });
 
+  document.getElementById("edit-email-btn")?.addEventListener("click", () => {
+    const form = document.getElementById("email-edit-form")!;
+    form.style.display = form.style.display === "none" ? "block" : "none";
+  });
+  document
+    .getElementById("save-email-btn")
+    ?.addEventListener("click", async () => {
+      const input = document.getElementById("input-email") as HTMLInputElement;
+      const email = input.value.trim().toLowerCase();
+      if (!email || !input.checkValidity() || email === session?.user.email) {
+        showToast(t("toast_enter_email"), "error");
+        return;
+      }
+      const btn = document.getElementById("save-email-btn") as HTMLButtonElement;
+      btn.disabled = true;
+      btn.textContent = t("toast_sending");
+      try {
+        const { error } = await supabase.auth.updateUser(
+          { email },
+          { emailRedirectTo: `${appOrigin()}/` },
+        );
+        if (error) {
+          showToast(
+            t(
+              error.code === "email_exists"
+                ? "toast_email_exists"
+                : "toast_error_generic",
+            ),
+            "error",
+          );
+          return;
+        }
+        showToast(t("toast_email_change_sent"), "success");
+        renderProfile(container, gen);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t("profile_save_email_button");
+      }
+    });
+
   const bdayDay = document.getElementById("bday-day") as HTMLInputElement;
   const bdayMonth = document.getElementById("bday-month") as HTMLInputElement;
   const bdayYear = document.getElementById("bday-year") as HTMLInputElement;
@@ -690,7 +747,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       }
       const stored = y
         ? `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`
-        : `0000-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+        : `0001-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
       const btn = document.getElementById("save-bday-btn") as HTMLButtonElement;
       btn.disabled = true;
       btn.textContent = t("toast_saving");
@@ -740,8 +797,21 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
     .getElementById("enable-notif-btn")
     ?.addEventListener("click", async () => {
       const { initNotifications } = await import("../features/notifications");
-      await initNotifications(session?.user.id!);
-      showToast(t("toast_notif_enabled"), "success");
+      try {
+        await initNotifications(session?.user.id!);
+        showToast(t("toast_notif_enabled"), "success");
+      } catch (err) {
+        console.error("Enabling notifications failed:", err);
+        const message = err instanceof Error ? err.message : String(err);
+        showToast(
+          message === "permission-denied"
+            ? t("toast_notif_blocked")
+            : `${t("toast_notif_failed")} (${message})`,
+          "error",
+          undefined,
+          8000,
+        );
+      }
     });
 
   document
@@ -750,6 +820,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       const code = (e.target as HTMLSelectElement).value;
       if (code === getLang()) return;
       setLang(code);
+      saveLangToAccount();
       const { renderApp } = await import("../core/app");
       renderApp();
       showToast(
@@ -806,7 +877,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       try {
         const { error } = await supabase.auth.resetPasswordForEmail(
           session.user.email,
-          { redirectTo: `${window.location.origin}/reset` },
+          { redirectTo: `${appOrigin()}/reset` },
         );
         if (!error) showToast(t("toast_reset_link_sent"), "success");
         else showToast(t("toast_error_generic"), "error");
@@ -846,21 +917,14 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       btn.disabled = true;
       btn.textContent = t("toast_deleting");
       try {
-        await supabase
-          .from("birthdays")
-          .delete()
-          .eq("user_id", session?.user.id);
-        await supabase.from("groups").delete().eq("user_id", session?.user.id);
-        await supabase.from("profiles").delete().eq("id", session?.user.id);
-        await fetch("/api/delete-user", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ userId: session?.user.id }),
-        });
-        await supabase.auth.signOut();
+        const res = await apiPost("/api/delete-user", {});
+        if (!res.ok) throw new Error(`delete failed: ${res.status}`);
+        await supabase.auth.signOut({ scope: "local" });
         signoutModal.remove();
         deleteModal.remove();
         renderAuth();
+      } catch {
+        showToast(t("toast_error_generic"), "error");
       } finally {
         btn.disabled = false;
         btn.textContent = t("profile_delete_confirm_button");
@@ -885,6 +949,12 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       btn.disabled = true;
       btn.textContent = t("toast_signing_out");
       try {
+        if (session) {
+          const { removePushSubscription } = await import(
+            "../features/notifications"
+          );
+          await removePushSubscription(session.user.id);
+        }
         await supabase.auth.signOut();
         clearStore();
         signoutModal.remove();
@@ -943,10 +1013,10 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       const ics = generateICS(birthdays);
       if (Capacitor.isNativePlatform()) {
         try {
-          const base64 = btoa(ics);
           const result = await Filesystem.writeFile({
             path: "track-birthdays.ics",
-            data: base64,
+            data: ics,
+            encoding: Encoding.UTF8,
             directory: Directory.Cache,
           });
           await Share.share({ url: result.uri });
@@ -979,10 +1049,10 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       );
       if (Capacitor.isNativePlatform()) {
         try {
-          const base64 = btoa(json);
           const result = await Filesystem.writeFile({
             path: "track-birthdays-export.json",
-            data: base64,
+            data: json,
+            encoding: Encoding.UTF8,
             directory: Directory.Cache,
           });
           await Share.share({ url: result.uri });
