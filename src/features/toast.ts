@@ -60,8 +60,10 @@ export function showToast(
     ">
       <span class="material-symbols-outlined" style="font-size:0.85rem;font-variation-settings:'FILL' 1;color:#1a1a1a;">${icon}</span>
     </span>
-    <span style="font-size:0.82rem;font-weight:700;color:var(--ink);font-family:'Inter',sans-serif;line-height:1.4;">${message}</span>
+    <span style="font-size:0.82rem;font-weight:700;color:var(--ink);font-family:'Inter',sans-serif;line-height:1.4;"></span>
   `;
+
+  toast.lastElementChild!.textContent = message;
 
   Object.assign(toast.style, {
     display: "flex",
