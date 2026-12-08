@@ -1,15 +1,11 @@
 export interface Env {
   SUPABASE_URL: string;
   SUPABASE_SERVICE_KEY: string;
+  CRON_SECRET?: string;
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-    if (url.pathname === "/__scheduled") {
-      await this.scheduled({}, env, {});
-      return new Response("OK");
-    }
+  async fetch(): Promise<Response> {
     return new Response("Track Birthdays Worker");
   },
 
@@ -21,6 +17,7 @@ export default {
         headers: {
           Authorization: `Bearer ${env.SUPABASE_SERVICE_KEY}`,
           "Content-Type": "application/json",
+          "x-cron-secret": env.CRON_SECRET ?? "",
         },
       },
     );
