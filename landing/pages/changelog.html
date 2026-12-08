@@ -9,10 +9,7 @@
       property="og:description"
       content="Track Birthdays version history and download links for all releases."
     />
-    <meta
-      property="og:image"
-      content="/assets/logo.png"
-    />
+    <meta property="og:image" content="/assets/logo.png" />
     <meta property="og:url" content="https://trackbirthdays.zubs.me" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Track Birthdays" />
@@ -305,6 +302,112 @@
         <div class="version-card">
           <div class="version-header">
             <div>
+              <p class="version-number">v1.9.0</p>
+              <p class="version-date" data-i18n="changelog_v1_9_0_date">
+                December 8, 2026
+              </p>
+            </div>
+            <a
+              href="https://apk.trackbds.zubs.me/v1.9.0"
+              class="btn-download"
+              data-i18n="changelog_download_apk"
+            >
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-download"></use>
+              </svg>
+              Download APK
+            </a>
+          </div>
+          <div class="badge-group">
+            <span
+              class="badge badge-feature"
+              data-i18n="changelog_v1_9_0_badge_1"
+              >Sign-in &amp; Account</span
+            >
+            <ul class="change-list">
+              <li data-i18n="changelog_v1_9_0_item_1_1">
+                Continue with Google: sign in with one tap, with your name and
+                profile picture filled in. If you already have an account with
+                the same email, you get that account
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_1_2">
+                Choose your language right on the login, sign-up and password
+                reset screens
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_1_3">
+                Change your email from Profile, confirmed with a link sent to
+                the new address
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_1_4">
+                Redesigned account emails that match the look of the app
+              </li>
+            </ul>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-fix" data-i18n="changelog_v1_9_0_badge_2"
+              >Notifications</span
+            >
+            <ul class="change-list">
+              <li data-i18n="changelog_v1_9_0_item_2_1">
+                Fixed Android reminders never arriving even though notifications
+                showed as enabled. Tapping Enable again now repairs the
+                connection
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_2_2">
+                Reminders now pop up in their own Birthday Notifications
+                category, and a failed setup tells you why
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_2_3">
+                The 7-day, 1-day and same-day reminders now follow your time
+                zone
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_2_4">
+                Signing out stops that device receiving the account's reminders
+              </li>
+            </ul>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-fix" data-i18n="changelog_v1_9_0_badge_3"
+              >Security &amp; Fixes</span
+            >
+            <ul class="change-list">
+              <li data-i18n="changelog_v1_9_0_item_3_1">
+                Stronger protection for accounts and personal data
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_3_2">
+                Fixed onboarding showing up again after it was skipped or
+                finished
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_3_3">
+                Fixed account deletion, backup export on Android with non-Latin
+                names, and the Terms and Privacy links
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_3_4">
+                The calendar now updates when a name, date or photo changes
+              </li>
+            </ul>
+          </div>
+          <div class="badge-group">
+            <span
+              class="badge badge-landing"
+              data-i18n="changelog_v1_9_0_badge_4"
+              >App Icon &amp; Website</span
+            >
+            <ul class="change-list">
+              <li data-i18n="changelog_v1_9_0_item_4_1">
+                New Android icon that fills its shape, supports themed icons,
+                and has a proper status bar icon
+              </li>
+              <li data-i18n="changelog_v1_9_0_item_4_2">
+                Updated Help Center, home page, Terms and Privacy Policy
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="version-card">
+          <div class="version-header">
+            <div>
               <p class="version-number">v1.8.2</p>
               <p class="version-date" data-i18n="changelog_v1_8_2_date">
                 October 14, 2026
@@ -449,9 +552,9 @@
             >
             <ul class="change-list">
               <li data-i18n="changelog_v1_8_0_item_1_1">
-                Import Contacts: on Android, the APK scans your phone's
-                contacts directly with a one-time permission prompt, pulling
-                names and birthdays from anyone who has a birthday saved
+                Import Contacts: on Android, the APK scans your phone's contacts
+                directly with a one-time permission prompt, pulling names and
+                birthdays from anyone who has a birthday saved
               </li>
               <li data-i18n="changelog_v1_8_0_item_1_2">
                 Web/PWA imports a .vcf file (Google Contacts export or iOS
@@ -479,24 +582,24 @@
             >
             <ul class="change-list">
               <li data-i18n="changelog_v1_8_0_item_2_1">
-                State retention across tabs: switching tabs no longer loses
-                what you were doing — in-progress values in Add Birthday, Gift
-                Ideas, birthday edit, and group add/edit all restore when you
-                come back, and Birthdays, Calendar, and Profile remember your
-                scroll position
+                State retention across tabs: switching tabs no longer loses what
+                you were doing — in-progress values in Add Birthday, Gift Ideas,
+                birthday edit, and group add/edit all restore when you come
+                back, and Birthdays, Calendar, and Profile remember your scroll
+                position
               </li>
               <li data-i18n="changelog_v1_8_0_item_2_2">
-                Birthday list caching: the list restores instantly on tab
-                switch without a re-render
+                Birthday list caching: the list restores instantly on tab switch
+                without a re-render
               </li>
               <li data-i18n="changelog_v1_8_0_item_2_3">
                 Reminder time is now local: set your daily notification time in
-                your own timezone instead of UTC (still stored in UTC behind
-                the scenes)
+                your own timezone instead of UTC (still stored in UTC behind the
+                scenes)
               </li>
               <li data-i18n="changelog_v1_8_0_item_2_4">
-                Update checker is APK-only: the "new version available" toast
-                no longer shows in the web app
+                Update checker is APK-only: the "new version available" toast no
+                longer shows in the web app
               </li>
             </ul>
           </div>
@@ -516,14 +619,15 @@
             </ul>
           </div>
           <div class="badge-group">
-            <span class="badge badge-landing" data-i18n="changelog_v1_8_0_badge_4"
+            <span
+              class="badge badge-landing"
+              data-i18n="changelog_v1_8_0_badge_4"
               >Internal</span
             >
             <ul class="change-list">
               <li data-i18n="changelog_v1_8_0_item_4_1">
-                Migrated serverless functions from Netlify to Vercel
-                (/api/groq, /api/delete-user); removed Netlify config and
-                functions
+                Migrated serverless functions from Netlify to Vercel (/api/groq,
+                /api/delete-user); removed Netlify config and functions
               </li>
               <li data-i18n="changelog_v1_8_0_item_4_2">
                 Landing pages, app icon, and auth legal links moved to
