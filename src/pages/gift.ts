@@ -6,6 +6,7 @@ import { t } from "../services/i18n";
 import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type { PageName, DetailSubview, GiftSubview } from "../core/nav-state";
 import { esc } from "../utils/utils";
+import { apiPost } from "../services/api";
 
 export function renderGift(
   container: HTMLElement,
@@ -303,11 +304,7 @@ Return ONLY a JSON array of exactly 6 gift ideas. Each item should be an object 
 Example format:
 [{"name":"Gift name","reason":"Why it suits them perfectly."}]`;
 
-        const response = await fetch("/api/groq", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt }),
-        });
+        const response = await apiPost("/api/groq", { prompt });
 
         const data = await response.json();
         const text = data.choices?.[0]?.message?.content || "";
@@ -336,12 +333,8 @@ Example format:
               <div class="gift-result-card">
                 <div class="gift-result-num">${i + 1}</div>
                 <div>
-                  <p style="font-size:0.88rem;font-weight:700;color:var(--ink);margin:0 0 3px;transition:color 0.3s ease;">${
-                    idea.name
-                  }</p>
-                  <p style="font-size:0.78rem;color:var(--muted);margin:0;line-height:1.55;transition:color 0.3s ease;">${
-                    idea.reason
-                  }</p>
+                  <p style="font-size:0.88rem;font-weight:700;color:var(--ink);margin:0 0 3px;transition:color 0.3s ease;">${esc(idea.name)}</p>
+                  <p style="font-size:0.78rem;color:var(--muted);margin:0;line-height:1.55;transition:color 0.3s ease;">${esc(idea.reason)}</p>
                 </div>
               </div>
             `,
