@@ -1,30 +1,48 @@
-import { createClient } from '@supabase/supabase-js';
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import {
+  adminClient,
+  preflight,
+  requireUser,
+  type ApiRequest,
+  type ApiResponse,
+} from "./_lib.js";
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    res.status(405).json({ error: 'Method not allowed' });
-    return;
-  }
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (preflight(req, res)) return;
 
   try {
-    const { userId } = req.body || {};
+    const user = await requireUser(req, res);
+    if (!user) return;
 
-    const supabase = createClient(
-      process.env.VITE_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    );
+    const admin = adminClient();
 
-    const { error } = await supabase.auth.admin.deleteUser(userId);
+    const bucket = admin.storage.from("avatars");
+    const paths = [`${user.id}/avatar`];
+    for (const folder of ["birthdays", "groups"]) {
+      const { data, error } = await bucket.list(`${user.id}/${folder}`, {
+        limit: 1000,
+      });
+      if (error) throw error;
+      paths.push(...data.map((f) => `${user.id}/${folder}/${f.name}`));
+    }
+    const { error: storageError } = await bucket.remove(paths);
+    if (storageError) throw storageError;
 
-    if (error) {
-      res.status(400).json({ error: error.message });
-      return;
+    for (const [table, column] of [
+      ["push_subscriptions", "user_id"],
+      ["birthdays", "user_id"],
+      ["groups", "user_id"],
+      ["profiles", "id"],
+    ]) {
+      const { error } = await admin.from(table).delete().eq(column, user.id);
+      if (error) throw error;
     }
 
+    const { error } = await admin.auth.admin.deleteUser(user.id);
+    if (error) throw error;
+
     res.status(200).json({ success: true });
-  } catch (err: any) {
-    res.status(500).json({ error: 'Server error', details: err.message });
+  } catch (err) {
+    console.error("delete-user failed:", err);
+    res.status(500).json({ error: "Server error" });
   }
 }
