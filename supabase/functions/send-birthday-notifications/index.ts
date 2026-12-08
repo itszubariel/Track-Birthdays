@@ -1,4 +1,4 @@
-import webpush from "npm:web-push";
+import webpush from "npm:web-push@3.6.7";
 import * as jose from "npm:jose@5";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -13,19 +13,21 @@ webpush.setVapidDetails(
   vapidPrivateKey,
 );
 
-function daysUntil(dateStr: string): number {
-  const parts = dateStr.split("-");
-  const month = parseInt(parts[1]) - 1;
-  const day = parseInt(parts[2]);
-  const today = new Date();
-  const todayMidnight = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate(),
-  );
-  const next = new Date(today.getFullYear(), month, day);
-  if (next < todayMidnight) next.setFullYear(today.getFullYear() + 1);
-  return Math.round((next.getTime() - todayMidnight.getTime()) / 86400000);
+function daysUntil(dateStr: string, timeZone?: string | null): number {
+  const [, month, day] = dateStr.split("-").map(Number);
+  let now: string;
+  try {
+    now = new Date().toLocaleDateString("en-CA", {
+      timeZone: timeZone || "UTC",
+    });
+  } catch {
+    now = new Date().toISOString().slice(0, 10);
+  }
+  const [y, m, d] = now.split("-").map(Number);
+  const today = Date.UTC(y, m - 1, d);
+  let next = Date.UTC(y, month - 1, day);
+  if (next < today) next = Date.UTC(y + 1, month - 1, day);
+  return Math.round((next - today) / 86400000);
 }
 
 function getNotificationMessage(name: string, days: number, type?: string) {
@@ -119,6 +121,10 @@ async function sendFCMNotification(
           token,
           notification: { title, body },
           data: { title, body },
+          android: {
+            priority: "high",
+            notification: { channel_id: "birthdays" },
+          },
         },
       }),
     },
@@ -132,9 +138,14 @@ async function sendFCMNotification(
   }
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req) => {
+  const secret = Deno.env.get("CRON_SECRET");
+  if (secret && req.headers.get("x-cron-secret") !== secret) {
+    return new Response("Forbidden", { status: 403 });
+  }
+
   const birthdaysRes = await fetch(
-    `${supabaseUrl}/rest/v1/birthdays?select=*,profiles(id,notification_time)`,
+    `${supabaseUrl}/rest/v1/birthdays?select=*,profiles(*)`,
     {
       headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
     },
@@ -152,7 +163,7 @@ Deno.serve(async () => {
       continue;
     }
 
-    const days = daysUntil(birthday.date);
+    const days = daysUntil(birthday.date, birthday.profiles?.timezone);
     const msg = getNotificationMessage(birthday.name, days, birthday.type);
     if (!msg) {
       console.log(`No notification needed for ${birthday.name}`);
