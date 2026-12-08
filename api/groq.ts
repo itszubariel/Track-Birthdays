@@ -1,15 +1,22 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import {
+  preflight,
+  requireUser,
+  type ApiRequest,
+  type ApiResponse,
+} from "./_lib.js";
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    res.status(405).json({ error: 'Method not allowed' });
-    return;
-  }
+export default async function handler(req: ApiRequest, res: ApiResponse) {
+  if (preflight(req, res)) return;
 
   try {
+    if (!(await requireUser(req, res))) return;
+
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
     const { prompt } = body;
+    if (typeof prompt !== 'string' || prompt.length > 4000) {
+      res.status(400).json({ error: 'Invalid prompt' });
+      return;
+    }
     const apiKey = process.env.GROQ_API_KEY || process.env.VITE_GROQ_API_KEY;
 
     if (!apiKey) {
