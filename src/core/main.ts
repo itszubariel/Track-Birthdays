@@ -10,6 +10,11 @@ import { showSplash, hideSplash } from "../features/splash";
 import { loadAll, clearStore } from "../services/store";
 import { checkForUpdate } from "../features/update-check";
 import { resetSubviewStacks } from "./nav-state";
+import { initGoogleRedirect } from "../services/google-auth";
+import { showToast } from "../features/toast";
+import { t } from "../services/i18n";
+import { saveLangToAccount } from "../services/lang-sync";
+import { syncPushSubscription } from "../features/notifications";
 
 registerSW({ immediate: true });
 
@@ -32,6 +37,7 @@ let isAuthenticated = false;
 let authListenerRegistered = false;
 
 async function routeAuthenticatedUser() {
+  saveLangToAccount();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -40,18 +46,32 @@ async function routeAuthenticatedUser() {
     renderAuth();
     return;
   }
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from("profiles")
     .select("id, onboarding_complete")
     .eq("id", user.id)
-    .single();
-  if (!profile || !profile.onboarding_complete) {
+    .maybeSingle();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  if (session && session.user.email !== user.email) {
+    await supabase.auth.refreshSession();
+  }
+  supabase
+    .from("profiles")
+    .update({ timezone: Intl.DateTimeFormat().resolvedOptions().timeZone })
+    .eq("id", user.id)
+    .then();
+  const onboarded =
+    profile?.onboarding_complete || user.user_metadata?.onboarding_complete;
+  if (!onboarded && !error) {
     await hideSplash();
     renderOnboarding((window as any).__root());
   } else {
     await hideSplash();
     renderApp();
     checkForUpdate();
+    syncPushSubscription(user.id);
   }
 }
 
@@ -68,6 +88,10 @@ async function init() {
     return;
   }
 
+  const oauthFailed =
+    hashParams.has("error") ||
+    new URLSearchParams(window.location.search).has("error");
+
   const {
     data: { session },
   } = await supabase.auth.getSession();
@@ -82,6 +106,10 @@ async function init() {
   } else {
     await hideSplash();
     renderAuth();
+    if (oauthFailed) {
+      showToast(t("toast_error_generic"), "error");
+      history.replaceState(null, "", window.location.pathname);
+    }
   }
 
   supabase.auth.onAuthStateChange(async (_event, _session) => {
@@ -115,6 +143,8 @@ async function init() {
       renderResetPassword();
     }
   });
+
+  initGoogleRedirect();
 
   window.addEventListener("storage", async (e) => {
     if (e.key === "onboarding_complete") {
