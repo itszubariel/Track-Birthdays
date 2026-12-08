@@ -1,6 +1,8 @@
 import { supabase } from "../services/supabase";
 import { showToast } from "../features/toast";
 import { t } from "../services/i18n";
+import { useAccountLang } from "../services/lang-sync";
+import { langPicker, bindLangPicker } from "../features/lang-picker";
 
 export function renderResetPassword() {
   let showPassword = false;
@@ -79,8 +81,8 @@ export function renderResetPassword() {
         }
         .rp-title {
           font-family:'Archivo Black',sans-serif;
-          font-size:2rem;text-transform:uppercase;
-          letter-spacing:-0.06em;line-height:0.9;
+          font-size:min(2rem, 7.2vw);text-transform:uppercase;
+          letter-spacing:-0.06em;line-height:0.9;overflow-wrap:anywhere;
           color:var(--ink);margin-bottom:0.6rem;
           transition:color 0.3s ease;
         }
@@ -131,6 +133,8 @@ export function renderResetPassword() {
       <div class="rp-root">
         <div class="rp-topbar">
           <span class="rp-logo">Track Birthdays</span>
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+          ${langPicker()}
           <button id="rp-theme-toggle" class="rp-theme-btn" type="button" aria-label="Toggle dark mode">
             <svg id="rp-sun" style="width:1.1rem;height:1.1rem;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="5"/>
@@ -143,13 +147,14 @@ export function renderResetPassword() {
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
           </button>
+          </div>
         </div>
 
         <div class="rp-body">
           <div class="rp-card">
             <div class="rp-card-header">
-              <span class="rp-eyebrow">Account Security</span>
-              <h1 class="rp-title">SET NEW<br>PASSWORD</h1>
+              <span class="rp-eyebrow">${t("auth_security_eyebrow")}</span>
+              <h1 class="rp-title">${t("auth_reset_title")}</h1>
               <p class="rp-subtitle">${t("reset_desc")}</p>
             </div>
 
@@ -201,6 +206,7 @@ export function renderResetPassword() {
 
   function bindEvents(): void {
     syncIcons();
+    bindLangPicker(render);
     document
       .getElementById("rp-theme-toggle")
       ?.addEventListener("click", () => {
@@ -242,7 +248,7 @@ export function renderResetPassword() {
           return;
         }
         if (newPassword.length < 8) {
-          showToast("Password must be at least 8 characters", "error");
+          showToast(t("auth_min_password"), "error");
           return;
         }
         if (newPassword !== confirmPassword) {
@@ -279,4 +285,7 @@ export function renderResetPassword() {
   }
 
   render();
+  useAccountLang().then((changed) => {
+    if (changed) render();
+  });
 }
