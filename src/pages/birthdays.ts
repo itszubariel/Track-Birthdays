@@ -31,6 +31,7 @@ import {
   getInitials,
   getMonthName,
   normalizeType,
+  esc,
 } from "../utils/utils";
 import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type {
@@ -166,6 +167,12 @@ function accentFor(type: string): string {
   return normalizeType(type) === "birthday" ? "var(--orange)" : "var(--pink)";
 }
 
+function dateLabelFor(type: string): string {
+  return normalizeType(type) === "birthday"
+    ? t("birthdays_detail_date_label")
+    : t("add_date_label_event");
+}
+
 function nextBirthdayMonth(dateStr: string): number {
   const { month, day } = parseStoredDate(dateStr);
   const today = new Date();
@@ -192,9 +199,9 @@ function birthdayCard(birthday: any, days: number, archived = false): string {
   const accent = accentFor(birthday.type);
 
   const avatarInner = birthday.avatar_url
-    ? `<img src="${birthday.avatar_url}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-    : `<span style="font-family:'Inter',sans-serif;font-weight:800;font-size:0.8rem;">${getInitials(
-        birthday.name,
+    ? `<img src="${esc(birthday.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    : `<span style="font-family:'Inter',sans-serif;font-weight:800;font-size:0.8rem;">${esc(
+        getInitials(birthday.name),
       )}</span>`;
 
   const wishedBadge = birthday.wished
@@ -233,9 +240,7 @@ function birthdayCard(birthday: any, days: number, archived = false): string {
         ">${avatarInner}</div>
         <div style="min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-            <h3 style="font-family:'Inter',sans-serif;font-weight:700;color:var(--ink);font-size:0.92rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 0.3s ease;">${
-              birthday.name
-            }</h3>
+            <h3 style="font-family:'Inter',sans-serif;font-weight:700;color:var(--ink);font-size:0.92rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 0.3s ease;">${esc(birthday.name)}</h3>
           </div>
           ${
             ageStr
@@ -284,7 +289,7 @@ function spotlightCard(birthday: any, days: number): string {
         border-radius:1.5rem;
         background:var(--paper);
         border:3px solid var(--ink);
-        border-left:5px solid var(--orange);
+        border-left:5px solid ${accent};
         box-shadow:4px 4px 0 var(--ink);
         padding:1.5rem;
         cursor:pointer;
@@ -312,9 +317,7 @@ function spotlightCard(birthday: any, days: number): string {
                 : t("birthdays_spotlight_coming")
             }</span>
           </div>
-          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.75rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;line-height:0.95;transition:color 0.3s ease;">${
-            birthday.name
-          }</h2>
+          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.75rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;line-height:0.95;transition:color 0.3s ease;">${esc(birthday.name)}</h2>
           ${
             ageStr
               ? `<p style="color:${accent};font-size:0.8rem;font-weight:700;margin:0 0 2px;transition:color 0.3s ease;">${ageStr}</p>`
@@ -338,6 +341,7 @@ function spotlightCard(birthday: any, days: number): string {
 
 function groupFilterBtn(id: string, name: string, color: string): string {
   const active = activeGroupFilter === id;
+  color = esc(color);
   return `
     <button data-gfilter="${id}" style="
       display:inline-flex;align-items:center;gap:5px;
@@ -353,7 +357,7 @@ function groupFilterBtn(id: string, name: string, color: string): string {
       <span style="width:7px;height:7px;border-radius:50%;background:${color};display:inline-block;flex-shrink:0;pointer-events:none;"></span>
       <span style="font-size:0.72rem;font-weight:700;color:${
         active ? color : "var(--muted)"
-      };font-family:'Inter',sans-serif;pointer-events:none;text-transform:uppercase;letter-spacing:0.06em;">${name}</span>
+      };font-family:'Inter',sans-serif;pointer-events:none;text-transform:uppercase;letter-spacing:0.06em;">${esc(name)}</span>
     </button>
   `;
 }
@@ -926,13 +930,14 @@ export function renderDetailView(
   const ageStr = ageLine(birthday.date, birthday.type, days);
 
   const avatarInner = birthday.avatar_url
-    ? `<img src="${birthday.avatar_url}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    ? `<img src="${esc(birthday.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
     : `<span style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.25rem;">${birthday.name
         .split(" ")
         .map((n: string) => n[0])
         .join("")
         .toUpperCase()
-        .slice(0, 2)}</span>`;
+        .slice(0, 2)
+        .replace(/</g, "&lt;")}</span>`;
 
   container.innerHTML = `
     <style>
@@ -1103,9 +1108,7 @@ export function renderDetailView(
             </button>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-            <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0;transition:color 0.3s ease;">${
-              birthday.name
-            }</h2>
+            <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0;transition:color 0.3s ease;">${esc(birthday.name)}</h2>
           </div>
           ${
             ageStr
@@ -1169,9 +1172,7 @@ export function renderDetailView(
           ? `
         <div class="detail-section-card">
           <p class="detail-stat-label">${t("birthdays_detail_notes")}</p>
-          <p style="color:var(--muted);font-size:0.88rem;margin:0;line-height:1.6;transition:color 0.3s ease;">${
-            birthday.notes
-          }</p>
+          <p style="color:var(--muted);font-size:0.88rem;margin:0;line-height:1.6;transition:color 0.3s ease;">${esc(birthday.notes)}</p>
         </div>
       `
           : ""
@@ -1187,9 +1188,7 @@ export function renderDetailView(
           <label class="detail-field-label">${t(
             "birthdays_detail_name_label",
           )}</label>
-          <input id="edit-name" class="detail-input" type="text" value="${
-            birthday.name
-          }" autocomplete="off" />
+          <input id="edit-name" class="detail-input" type="text" value="${esc(birthday.name)}" autocomplete="off" />
         </div>
 
         <div>
@@ -1211,9 +1210,9 @@ export function renderDetailView(
         </div>
 
         <div>
-          <label class="detail-field-label">${t(
-            "add_date_label_event",
-          )} <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">${t(
+          <label class="detail-field-label"><span id="edit-date-label">${dateLabelFor(
+            birthday.type,
+          )}</span> <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;">${t(
     "birthdays_detail_year_optional",
   )}</span></label>
           <div style="display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;">
@@ -1250,7 +1249,7 @@ export function renderDetailView(
           )}</label>
           <textarea id="edit-notes" class="detail-textarea" placeholder="${t(
             "birthdays_detail_notes_placeholder",
-          )}">${birthday.notes || ""}</textarea>
+          )}">${esc(birthday.notes)}</textarea>
         </div>
 
         <div>
@@ -1265,7 +1264,7 @@ export function renderDetailView(
                   (g) =>
                     `<option value="${g.id}" ${
                       birthday.group_id === g.id ? "selected" : ""
-                    }>${g.name}</option>`,
+                    }>${esc(g.name)}</option>`,
                 )
                 .join("")}
             </select>
@@ -1598,6 +1597,17 @@ export function renderDetailView(
       }
     }
   }
+
+  const editTypeSelect = document.getElementById(
+    "edit-type",
+  ) as HTMLSelectElement | null;
+  const syncEditDateLabel = () => {
+    const el = document.getElementById("edit-date-label");
+    if (el && editTypeSelect)
+      el.textContent = dateLabelFor(editTypeSelect.value);
+  };
+  editTypeSelect?.addEventListener("change", syncEditDateLabel);
+  syncEditDateLabel();
 
   document
     .getElementById("edit-save-btn")
