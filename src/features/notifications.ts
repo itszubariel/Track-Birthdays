@@ -1,4 +1,5 @@
 import { Capacitor } from "@capacitor/core";
+import { showToast } from "./toast";
 
 const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY;
 
@@ -14,63 +15,67 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   return view;
 }
 
-async function initCapacitorPush(userId: string) {
+async function saveSubscription(
+  userId: string,
+  key: "token" | "endpoint",
+  subscription: { token?: string; endpoint?: string; platform?: string },
+): Promise<void> {
+  const { supabase } = await import("../services/supabase");
+  const { data: existing, error } = await supabase
+    .from("push_subscriptions")
+    .select("id")
+    .eq("user_id", userId)
+    .eq(`subscription->>${key}`, subscription[key]!)
+    .limit(1);
+  if (error) throw error;
+  if (existing.length > 0) return;
+  const { error: insertError } = await supabase
+    .from("push_subscriptions")
+    .insert({ user_id: userId, subscription });
+  if (insertError) throw insertError;
+}
+
+async function initCapacitorPush(userId: string, ask: boolean) {
   const { PushNotifications } = await import("@capacitor/push-notifications");
 
-  let permResult = await PushNotifications.checkPermissions();
-  if (
-    permResult.receive === "prompt" ||
-    permResult.receive === "prompt-with-rationale"
-  ) {
-    permResult = await PushNotifications.requestPermissions();
+  let permission = (await PushNotifications.checkPermissions()).receive;
+  if (ask && permission !== "granted" && permission !== "denied") {
+    permission = (await PushNotifications.requestPermissions()).receive;
   }
-  if (permResult.receive !== "granted") {
-    return;
+  if (permission !== "granted") throw new Error("permission-denied");
+
+  await PushNotifications.removeAllListeners();
+
+  if (ask) {
+    await PushNotifications.unregister();
+    await new Promise((resolve) => setTimeout(resolve, 2000));
   }
 
   PushNotifications.addListener("pushNotificationReceived", (notification) => {
-    const title =
-      notification.title || notification.data?.title || "Track Birthdays";
-    const body = notification.body || notification.data?.body || "";
-    if (title || body) {
-      try {
-        new Notification(title, { body });
-      } catch {}
-    }
-  });
-
-  const registrationPromise = new Promise<void>((resolve) => {
-    PushNotifications.addListener("registration", async (token) => {
-      const { supabase } = await import("../services/supabase");
-      const subscription = { token: token.value, platform: "android" };
-      const { data: existing } = await supabase
-        .from("push_subscriptions")
-        .select("id")
-        .eq("user_id", userId)
-        .eq("subscription->>token", token.value)
-        .maybeSingle();
-
-      if (!existing) {
-        await supabase.from("push_subscriptions").insert({
-          user_id: userId,
-          subscription,
-        });
-      }
-      resolve();
-    });
+    showToast(notification.title || notification.data?.title || "", "info");
   });
 
   await PushNotifications.createChannel({
-    id: "default",
+    id: "birthdays",
     name: "Birthday Notifications",
     importance: 5,
     visibility: 1,
-    sound: "default",
     vibration: true,
   }).catch(() => {});
+  await PushNotifications.deleteChannel({ id: "default" }).catch(() => {});
 
+  let timer: ReturnType<typeof setTimeout>;
+  const registered = new Promise<string>((resolve, reject) => {
+    timer = setTimeout(() => reject(new Error("registration-timeout")), 15000);
+    PushNotifications.addListener("registration", (t) => resolve(t.value));
+    PushNotifications.addListener("registrationError", (e) =>
+      reject(new Error(`registration failed: ${e.error}`)),
+    );
+  });
   await PushNotifications.register();
-  await registrationPromise;
+  const token = await registered.finally(() => clearTimeout(timer));
+
+  await saveSubscription(userId, "token", { token, platform: "android" });
 }
 
 async function registerServiceWorker() {
@@ -84,69 +89,62 @@ async function registerServiceWorker() {
   }
 }
 
-async function requestNotificationPermission(): Promise<boolean> {
-  if (!("Notification" in window)) return false;
-  if (Notification.permission === "granted") return true;
-  if (Notification.permission === "denied") return false;
-  const permission = await Notification.requestPermission();
-  return permission === "granted";
-}
+async function initWebPush(userId: string, ask: boolean) {
+  if (!("Notification" in window)) throw new Error("unsupported");
+  let permission = Notification.permission;
+  if (ask && permission === "default") {
+    permission = await Notification.requestPermission();
+  }
+  if (permission !== "granted") throw new Error("permission-denied");
 
-async function subscribeToWebPush(userId: string) {
+  if (!(await registerServiceWorker())) throw new Error("no-service-worker");
   const reg = await navigator.serviceWorker.ready;
-  try {
-    const existing = await reg.pushManager.getSubscription();
-    if (existing) {
-      await saveWebSubscription(existing, userId);
-      return existing;
-    }
-
-    const subscription = await reg.pushManager.subscribe({
+  const subscription =
+    (await reg.pushManager.getSubscription()) ??
+    (await reg.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
-    });
+    }));
+  await saveSubscription(userId, "endpoint", subscription.toJSON());
+}
 
-    await saveWebSubscription(subscription, userId);
-    return subscription;
+export async function removePushSubscription(userId: string): Promise<void> {
+  try {
+    const { supabase } = await import("../services/supabase");
+    if (Capacitor.isNativePlatform()) {
+      const { PushNotifications } = await import(
+        "@capacitor/push-notifications"
+      );
+      if ((await PushNotifications.checkPermissions()).receive !== "granted") {
+        return;
+      }
+      await PushNotifications.unregister();
+    } else {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      const sub = await reg?.pushManager.getSubscription();
+      if (!sub) return;
+      await supabase
+        .from("push_subscriptions")
+        .delete()
+        .eq("user_id", userId)
+        .eq("subscription->>endpoint", sub.endpoint);
+      await sub.unsubscribe();
+    }
   } catch (err) {
-    console.error("Push subscription failed:", err);
-    return null;
+    console.error("Failed to remove push subscription:", err);
   }
 }
 
-async function saveWebSubscription(
-  subscription: PushSubscription,
-  userId: string,
-) {
-  const { supabase } = await import("../services/supabase");
-  const sub = subscription.toJSON();
-  const endpoint = sub.endpoint;
-
-  const { data: existing } = await supabase
-    .from("push_subscriptions")
-    .select("id")
-    .eq("user_id", userId)
-    .eq("subscription->>endpoint", endpoint)
-    .maybeSingle();
-
-  if (!existing) {
-    await supabase.from("push_subscriptions").insert({
-      user_id: userId,
-      subscription: sub,
-    });
+export async function syncPushSubscription(userId: string): Promise<void> {
+  try {
+    if (Capacitor.isNativePlatform()) await initCapacitorPush(userId, false);
+    else await initWebPush(userId, false);
+  } catch (err) {
+    console.warn("Push not registered:", err);
   }
 }
 
-export async function initNotifications(userId: string) {
-  if (Capacitor.isNativePlatform()) {
-    await initCapacitorPush(userId);
-  } else {
-    const reg = await registerServiceWorker();
-    if (!reg) return;
-
-    const granted = await requestNotificationPermission();
-    if (!granted) return;
-
-    await subscribeToWebPush(userId);
-  }
+export async function initNotifications(userId: string): Promise<void> {
+  if (Capacitor.isNativePlatform()) await initCapacitorPush(userId, true);
+  else await initWebPush(userId, true);
 }
