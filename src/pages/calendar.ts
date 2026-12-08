@@ -1,6 +1,6 @@
 import { getNavGeneration, setSubView, updateFABVisibility } from "../core/app";
 import { getStore } from "../services/store";
-import { getLetterColor } from "../utils/utils";
+import { getLetterColor, esc } from "../utils/utils";
 import {
   animatePageEnter,
   animateSheetIn,
@@ -31,7 +31,7 @@ function getDayNames(): string[] {
 }
 
 let cachedCalendarHTML: string = "";
-let cachedStoreVersion: number = -1;
+let cachedStoreVersion: string = "";
 let cachedScrollPosition: number = 0;
 let cachedMonth: number = -1;
 let cachedYear: number = -1;
@@ -61,12 +61,15 @@ function closeAllSheets() {
   document.getElementById("birthday-sheet")?.remove();
   document.getElementById("add-sheet")?.remove();
 }
-function getStoreVersion(): number {
-  const store = getStore();
-  return (
-    store.birthdays.length +
-    store.birthdays.reduce((sum, b) => sum + b.id.length + b.date.length, 0) +
-    store.birthdays.filter((b) => b.archived).length
+function getStoreVersion(): string {
+  return JSON.stringify(
+    getStore().birthdays.map((b) => [
+      b.id,
+      b.name,
+      b.date,
+      b.avatar_url,
+      b.archived,
+    ]),
   );
 }
 
@@ -339,7 +342,7 @@ function renderMonthGrid(month: number, year: number, today: Date): string {
                       .map((b) => {
                         const color = getLetterColor(b.name);
                         return b.avatar_url
-                          ? `<div style="width:7px;height:7px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid var(--ink);"><img src="${b.avatar_url}" style="width:100%;height:100%;object-fit:cover;" /></div>`
+                          ? `<div style="width:7px;height:7px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid var(--ink);"><img src="${esc(b.avatar_url)}" style="width:100%;height:100%;object-fit:cover;" /></div>`
                           : `<div style="width:7px;height:7px;border-radius:50%;background:${color};border:1px solid var(--ink);flex-shrink:0;"></div>`;
                       })
                       .join("")}
@@ -478,9 +481,9 @@ function showBirthdaySheet(container: HTMLElement, date: Date, gen: number) {
           .map((b) => {
             const color = getLetterColor(b.name);
             const avatarInner = b.avatar_url
-              ? `<img src="${b.avatar_url}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-              : `<span style="font-family:'Inter',sans-serif;font-weight:800;font-size:0.75rem;">${getInitials(
-                  b.name,
+              ? `<img src="${esc(b.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+              : `<span style="font-family:'Inter',sans-serif;font-weight:800;font-size:0.75rem;">${esc(
+                  getInitials(b.name),
                 )}</span>`;
             return `
             <div data-birthday-id="${b.id}" class="sheet-card">
@@ -489,9 +492,7 @@ function showBirthdaySheet(container: HTMLElement, date: Date, gen: number) {
                   ${avatarInner}
                 </div>
                 <div>
-                  <h4 style="font-weight:700;color:var(--ink);font-size:0.9rem;margin:0 0 2px;transition:color 0.3s ease;">${
-                    b.name
-                  }</h4>
+                  <h4 style="font-weight:700;color:var(--ink);font-size:0.9rem;margin:0 0 2px;transition:color 0.3s ease;">${esc(b.name)}</h4>
                   <p style="color:var(--muted);font-size:0.72rem;margin:0;transition:color 0.3s ease;">${getZodiac(
                     b.date,
                   )}</p>
