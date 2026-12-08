@@ -10,7 +10,8 @@ export interface SlideConfig {
   accentDark: string;
 }
 
-export const SLIDES: SlideConfig[] = [
+function getSlides(): SlideConfig[] {
+  return [
   {
     icon: "cake",
     title: t("onboarding_slide0_title"),
@@ -46,9 +47,11 @@ export const SLIDES: SlideConfig[] = [
     accent: "--orange",
     accentDark: "--on-accent-light",
   },
-];
+  ];
+}
 
 export function renderOnboarding(root: HTMLElement): void {
+  const SLIDES = getSlides();
   let currentIndex = 0;
   let transitioning = false;
 
@@ -414,6 +417,7 @@ export function renderOnboarding(root: HTMLElement): void {
         .update({ onboarding_complete: true })
         .eq("id", user.id);
     }
+    await supabase.auth.updateUser({ data: { onboarding_complete: true } });
     localStorage.setItem("onboarding_complete", Date.now().toString());
     renderApp();
   }
