@@ -1,6 +1,9 @@
 import { supabase } from "../services/supabase";
 import { showToast } from "../features/toast";
 import { t } from "../services/i18n";
+import { apiPost, appOrigin } from "../services/api";
+import { signInWithGoogle } from "../services/google-auth";
+import { langPicker, bindLangPicker } from "../features/lang-picker";
 
 function getTheme(): string {
   return document.documentElement.getAttribute("data-theme") || "dark";
@@ -83,6 +86,14 @@ function bindThemeToggle(): void {
   });
 }
 
+function agreement(key: string): string {
+  const link = (path: string, label: string) =>
+    `<a href="https://trackbirthdays.zubs.me/${path}" target="_blank" rel="noopener">${t(label)}</a>`;
+  return t(key)
+    .replace("{terms}", link("terms", "auth_terms"))
+    .replace("{privacy}", link("privacy", "auth_privacy"));
+}
+
 const AUTH_STYLES = `
   <style>
     .auth-root {
@@ -104,6 +115,12 @@ const AUTH_STYLES = `
       justify-content: space-between;
       padding: 1rem 1.25rem;
       flex-shrink: 0;
+    }
+
+    .auth-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
 
     .auth-logo {
@@ -163,10 +180,11 @@ const AUTH_STYLES = `
 
     .auth-title {
       font-family: 'Archivo Black', sans-serif;
-      font-size: 2.2rem;
+      font-size: min(2.2rem, 7.2vw);
       text-transform: uppercase;
       letter-spacing: -0.06em;
       line-height: 0.9;
+      overflow-wrap: anywhere;
       color: var(--ink);
       margin-bottom: 0.6rem;
       transition: color 0.3s ease;
@@ -347,6 +365,38 @@ const AUTH_STYLES = `
       box-shadow: 5px 5px 0 var(--ink);
     }
 
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      border-top: 2px solid var(--ink);
+    }
+
+    .auth-btn-google {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: var(--paper);
+      color: var(--ink);
+      margin-top: 0;
+    }
+
+    .auth-google-terms {
+      text-align: center;
+      margin-top: -0.4rem;
+    }
+
     .auth-switch {
       text-align: center;
       margin-top: 1.5rem;
@@ -390,29 +440,29 @@ function renderForgotPassword(): void {
 
       <div class="auth-topbar">
         <span class="auth-logo">Track Birthdays</span>
-        ${themeToggleBtn()}
+        <div class="auth-topbar-actions">${langPicker()}${themeToggleBtn()}</div>
       </div>
 
       <div class="auth-body">
         <div class="auth-card">
 
           <div class="auth-card-header">
-            <span class="auth-eyebrow">Password Reset</span>
-            <h1 class="auth-title">FORGOT<br>PASSWORD</h1>
-            <p class="auth-subtitle">Enter your email and we'll send you a reset link.</p>
+            <span class="auth-eyebrow">${t("auth_reset_eyebrow")}</span>
+            <h1 class="auth-title">${t("auth_forgot_title")}</h1>
+            <p class="auth-subtitle">${t("auth_forgot_subtitle")}</p>
           </div>
 
           <div class="auth-fields">
             <div>
-              <label class="auth-label" for="reset-email">Email</label>
-              <input id="reset-email" class="auth-input" type="email" placeholder="your@email.com" autocomplete="email" />
+              <label class="auth-label" for="reset-email">${t("auth_email")}</label>
+              <input id="reset-email" class="auth-input" type="email" placeholder="${t("auth_email_placeholder")}" autocomplete="email" />
             </div>
 
-            <button id="reset-btn" class="auth-btn-primary">Send Reset Link</button>
+            <button id="reset-btn" class="auth-btn-primary">${t("auth_send_reset")}</button>
 
             <div class="auth-switch">
-              Remember it after all?
-              <span id="back-to-login" class="auth-switch-link">Back to Log In</span>
+              ${t("auth_remember")}
+              <span id="back-to-login" class="auth-switch-link">${t("auth_back_to_login")}</span>
             </div>
           </div>
 
@@ -423,6 +473,7 @@ function renderForgotPassword(): void {
   `;
 
   bindThemeToggle();
+  bindLangPicker(renderForgotPassword);
 
   document.getElementById("reset-btn")!.addEventListener("click", async () => {
     const email = (
@@ -437,7 +488,7 @@ function renderForgotPassword(): void {
     btn.textContent = t("toast_sending");
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/`,
+        redirectTo: `${appOrigin()}/`,
       });
       if (error) {
         showToast(t("toast_error_generic"), "error");
@@ -446,7 +497,7 @@ function renderForgotPassword(): void {
       }
     } finally {
       btn.disabled = false;
-      btn.textContent = "Send Reset Link";
+      btn.textContent = t("auth_send_reset");
     }
   });
 
@@ -455,13 +506,36 @@ function renderForgotPassword(): void {
   });
 }
 
+async function signInWithUsername(
+  username: string,
+  password: string,
+): Promise<void> {
+  try {
+    const res = await apiPost("/api/login", { username, password });
+    const body = await res.json();
+    if (res.ok) {
+      const { error } = await supabase.auth.setSession(body);
+      if (error) throw error;
+      showToast(t("toast_welcome_back"), "success");
+    } else if (body.code === "email_not_confirmed") {
+      showToast(t("toast_verify_email"), "error");
+    } else if (body.code === "invalid_credentials") {
+      showToast(t("toast_incorrect_credentials"), "error");
+    } else {
+      showToast(t("toast_error_generic"), "error");
+    }
+  } catch {
+    showToast(t("toast_error_generic"), "error");
+  }
+}
+
 export function renderAuth(): void {
   let isLogin = true;
   let showPassword = false;
   let passwordValue = "";
 
   function validatePassword(p: string): { valid: boolean; error: string } {
-    if (p.length < 8) return { valid: false, error: "Minimum 8 characters" };
+    if (p.length < 8) return { valid: false, error: t("auth_min_password") };
     return { valid: true, error: "" };
   }
 
@@ -472,7 +546,7 @@ export function renderAuth(): void {
 
         <div class="auth-topbar">
           <span class="auth-logo">Track Birthdays</span>
-          ${themeToggleBtn()}
+          <div class="auth-topbar-actions">${langPicker()}${themeToggleBtn()}</div>
         </div>
 
         <div class="auth-body">
@@ -480,13 +554,13 @@ export function renderAuth(): void {
 
             <div class="auth-card-header">
               <span class="auth-eyebrow">${
-                isLogin ? "Welcome Back" : "Get Started"
+                isLogin ? t("auth_welcome_back") : t("auth_get_started")
               }</span>
-              <h1 class="auth-title">${isLogin ? "LOG IN" : "SIGN UP"}</h1>
+              <h1 class="auth-title">${isLogin ? t("auth_login_title") : t("auth_signup_title")}</h1>
               <p class="auth-subtitle">${
                 isLogin
-                  ? "Sign in to your birthday tracker."
-                  : "Create your account and never miss a birthday."
+                  ? t("auth_login_subtitle")
+                  : t("auth_signup_subtitle")
               }</p>
             </div>
 
@@ -496,8 +570,8 @@ export function renderAuth(): void {
                 !isLogin
                   ? `
                 <div>
-                  <label class="auth-label" for="username">Username</label>
-                  <input id="username" class="auth-input" type="text" placeholder="Choose a username" autocomplete="username" />
+                  <label class="auth-label" for="username">${t("auth_username")}</label>
+                  <input id="username" class="auth-input" type="text" placeholder="${t("auth_username_placeholder")}" autocomplete="username" />
                 </div>
               `
                   : ""
@@ -505,25 +579,25 @@ export function renderAuth(): void {
 
               <div>
                 <label class="auth-label" for="email">${
-                  isLogin ? "Email or Username" : "Email"
+                  isLogin ? t("auth_email_or_username") : t("auth_email")
                 }</label>
                 <input id="email" class="auth-input" type="${
                   isLogin ? "text" : "email"
                 }"
-                  placeholder="your@email.com"
+                  placeholder="${t("auth_email_placeholder")}"
                   autocomplete="${isLogin ? "username" : "email"}" />
               </div>
 
               <div>
-                <label class="auth-label" for="password">Password</label>
+                <label class="auth-label" for="password">${t("auth_password")}</label>
                 <div class="auth-input-wrap">
                   <input id="password" class="auth-input" type="${
                     showPassword ? "text" : "password"
                   }"
                     placeholder="${
                       isLogin
-                        ? "Enter your password"
-                        : "Choose a password (min. 8 chars)"
+                        ? t("auth_password_placeholder")
+                        : t("auth_new_password_placeholder")
                     }"
                     value="${passwordValue}"
                     autocomplete="${
@@ -537,7 +611,7 @@ export function renderAuth(): void {
                 </div>
                 ${
                   isLogin
-                    ? `<a id="forgot-pw" class="auth-forgot" role="button" tabindex="0">Forgot Password?</a>`
+                    ? `<a id="forgot-pw" class="auth-forgot" role="button" tabindex="0">${t("auth_forgot_link")}</a>`
                     : ""
                 }
               </div>
@@ -546,19 +620,16 @@ export function renderAuth(): void {
                 !isLogin
                   ? `
                 <div>
-                  <label class="auth-label" for="confirm-password">Confirm Password</label>
+                  <label class="auth-label" for="confirm-password">${t("auth_confirm_password")}</label>
                   <input id="confirm-password" class="auth-input" type="password"
-                    placeholder="Re-enter your password"
+                    placeholder="${t("auth_confirm_password_placeholder")}"
                     autocomplete="new-password" />
                 </div>
 
                 <label class="auth-tos-row">
                   <input id="tos" class="auth-checkbox" type="checkbox" />
                   <span class="auth-tos-text">
-                    I agree to the
-                    <a href="https://trackbirthdays.zubs.me/terms.html" target="_blank" rel="noopener">Terms of Service</a>
-                    and
-                    <a href="https://trackbirthdays.zubs.me/policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+                    ${agreement("auth_agree")}
                   </span>
                 </label>
               `
@@ -566,15 +637,37 @@ export function renderAuth(): void {
               }
 
               <button id="auth-btn" class="auth-btn-primary">
-                ${isLogin ? "Log In" : "Create Account"}
+                ${isLogin ? t("auth_login_title") : t("auth_create_account")}
               </button>
+
+              ${
+                isLogin
+                  ? `
+              <div class="auth-divider">${t("auth_or")}</div>
+
+              <button id="google-btn" class="auth-btn-primary auth-btn-google" type="button">
+                <svg style="width:1.1rem;height:1.1rem;" viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                ${t("auth_google")}
+              </button>
+
+              <p class="auth-tos-text auth-google-terms">
+                ${agreement("auth_google_agree")}
+              </p>
+              `
+                  : ""
+              }
 
             </div>
 
             <div class="auth-switch">
-              ${isLogin ? "Don't have an account?" : "Already have an account?"}
+              ${isLogin ? t("auth_no_account") : t("auth_have_account")}
               <span id="toggle-btn" class="auth-switch-link">${
-                isLogin ? "Create one" : "Log in"
+                isLogin ? t("auth_create_one") : t("auth_login_link")
               }</span>
             </div>
 
@@ -587,21 +680,21 @@ export function renderAuth(): void {
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                     <polyline points="9 12 11 14 15 10"/>
                   </svg>
-                  Secured
+                  ${t("auth_secured")}
                 </span>
                 <span class="auth-trust-item">
                   <svg style="width:0.9rem;height:0.9rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/>
                     <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
                   </svg>
-                  Synced
+                  ${t("auth_synced")}
                 </span>
                 <span class="auth-trust-item">
                   <svg style="width:0.9rem;height:0.9rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                   </svg>
-                  Private
+                  ${t("auth_private")}
                 </span>
               </div>
             `
@@ -617,6 +710,7 @@ export function renderAuth(): void {
 
   function bindEvents(): void {
     bindThemeToggle();
+    bindLangPicker(render);
 
     document.getElementById("toggle-btn")!.addEventListener("click", () => {
       isLogin = !isLogin;
@@ -647,6 +741,10 @@ export function renderAuth(): void {
       if ((e as KeyboardEvent).key === "Enter") renderForgotPassword();
     });
 
+    document
+      .getElementById("google-btn")
+      ?.addEventListener("click", () => signInWithGoogle());
+
     document.getElementById("auth-btn")!.addEventListener("click", async () => {
       const email = (
         document.getElementById("email") as HTMLInputElement
@@ -660,7 +758,9 @@ export function renderAuth(): void {
       }
 
       const btn = document.getElementById("auth-btn") as HTMLButtonElement;
-      const originalText = isLogin ? "Log In" : "Create Account";
+      const originalText = isLogin
+        ? t("auth_login_title")
+        : t("auth_create_account");
       btn.disabled = true;
       btn.textContent = isLogin
         ? t("toast_signin")
@@ -668,22 +768,13 @@ export function renderAuth(): void {
 
       try {
         if (isLogin) {
-          let loginEmail = email;
           if (!email.includes("@")) {
-            const { data: profiles } = await supabase
-              .from("profiles")
-              .select("email")
-              .ilike("username", email.trim())
-              .limit(1);
-            if (!profiles || profiles.length === 0) {
-              showToast(t("toast_username_not_found"), "error");
-              return;
-            }
-            loginEmail = profiles[0].email;
+            await signInWithUsername(email, password);
+            return;
           }
 
           const { data, error } = await supabase.auth.signInWithPassword({
-            email: loginEmail,
+            email,
             password,
           });
           if (error) {
@@ -732,7 +823,7 @@ export function renderAuth(): void {
           const { data: existingUsers } = await supabase
             .from("profiles")
             .select("username")
-            .eq("username", username)
+            .ilike("username", username.replace(/[\\%_]/g, "\\$&"))
             .limit(1);
           if (existingUsers && existingUsers.length > 0) {
             showToast(t("toast_username_taken"), "error");
