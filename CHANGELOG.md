@@ -4,6 +4,36 @@ All notable changes to Track Birthdays will be documented here.
 
 ---
 
+## [1.9.0] - 2026-12-08
+
+### Sign-in & Account
+
+- Continue with Google: sign in with one tap, with your name and profile picture filled in. If you already have an account with the same email, you get that account
+- Choose your language right on the login, sign-up and password reset screens
+- Change your email from Profile, confirmed with a link sent to the new address
+- Redesigned account emails that match the look of the app
+
+### Notifications
+
+- Fixed Android reminders never arriving even though notifications showed as enabled. Tapping Enable again now repairs the connection
+- Reminders now pop up in their own Birthday Notifications category, and a failed setup tells you why
+- The 7-day, 1-day and same-day reminders now follow your time zone
+- Signing out stops that device receiving the account's reminders
+
+### Security & Fixes
+
+- Stronger protection for accounts and personal data
+- Fixed onboarding showing up again after it was skipped or finished
+- Fixed account deletion, backup export on Android with non-Latin names, and the Terms and Privacy links
+- The calendar now updates when a name, date or photo changes
+
+### App Icon & Website
+
+- New Android icon that fills its shape, supports themed icons, and has a proper status bar icon
+- Updated Help Center, home page, Terms and Privacy Policy
+
+---
+
 ## [1.8.2] - 2026-10-14
 
 ### Added
