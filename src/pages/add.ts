@@ -26,8 +26,8 @@ function addHeaderTitle(type: string): string {
   return t("add_header_title");
 }
 
-function addDateLabel(_type: string): string {
-  return t("add_date_label_event");
+function addDateLabel(type: string): string {
+  return type === "birthday" ? t("add_date_label") : t("add_date_label_event");
 }
 
 export async function renderAdd(
@@ -204,7 +204,9 @@ export async function renderAdd(
       <!-- Live preview -->
       <div id="preview-card" class="add-preview" style="border-left:4px solid var(--ink);">
         <div style="display:flex;align-items:center;gap:10px;">
-          <div id="preview-avatar" style="width:38px;height:38px;flex-shrink:0;border-radius:50%;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--paper);display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-weight:800;font-size:0.78rem;color:var(--orange);">?</div>
+          <div id="preview-avatar" style="width:38px;height:38px;flex-shrink:0;border-radius:50%;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--paper);display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-weight:800;font-size:0.78rem;color:${
+            initialType === "birthday" ? "var(--orange)" : "var(--pink)"
+          };">?</div>
           <div>
             <p style="font-size:0.62rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--brown);margin:0 0 2px;transition:color 0.3s ease;">${t(
               "add_preview_label",
@@ -275,7 +277,7 @@ export async function renderAdd(
                 (g: any) =>
                   `<option value="${g.id}" ${
                     v.group === g.id ? "selected" : ""
-                  }>${g.name}</option>`,
+                  }>${esc(g.name)}</option>`,
               )
               .join("")}
           </select>
@@ -361,6 +363,10 @@ export async function renderAdd(
     const iconEl = document.getElementById("add-hero-icon");
     if (iconEl)
       iconEl.textContent = normalized === "birthday" ? "cake" : "favorite";
+    const avatarEl = document.getElementById("preview-avatar");
+    if (avatarEl)
+      avatarEl.style.color =
+        normalized === "birthday" ? "var(--orange)" : "var(--pink)";
   };
   typeSelect?.addEventListener("change", () => applyType(typeSelect.value));
 
