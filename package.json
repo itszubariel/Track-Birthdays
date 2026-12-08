@@ -1,7 +1,7 @@
 {
   "name": "track-birthdays",
   "private": true,
-  "version": "1.8.2",
+  "version": "1.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,6 +14,7 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
+    "@types/node": "^26.6.11",
     "@types/web-push": "^3.6.4",
     "@vitest/coverage-v8": "^4.1.4",
     "fast-check": "^4.6.0",
@@ -27,6 +28,8 @@
   "dependencies": {
     "@capacitor-community/contacts": "^8.0.0",
     "@capacitor/android": "^8.4.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/browser": "^8.0.5",
     "@capacitor/cli": "^8.4.1",
     "@capacitor/core": "^8.4.1",
     "@capacitor/filesystem": "^8.1.2",
