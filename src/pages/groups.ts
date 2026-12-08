@@ -12,7 +12,7 @@ import {
   restoreGroupAt,
 } from "../services/store";
 import { t } from "../services/i18n";
-import { LETTER_COLORS } from "../utils/utils";
+import { LETTER_COLORS, esc } from "../utils/utils";
 import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type { GroupDetailSubview, GroupsAddSubview } from "../core/nav-state";
 import {
@@ -317,9 +317,9 @@ export async function renderGroups(
 
 function groupCard(group: any): string {
   const count = group.birthdays?.[0]?.count || 0;
-  const color = group.color || "var(--orange)";
+  const color = esc(group.color || "var(--orange)");
   const avatarInner = group.avatar_url
-    ? `<img src="${group.avatar_url}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    ? `<img src="${esc(group.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
     : `<span class="material-symbols-outlined" style="color:${color};font-variation-settings:'FILL' 1;">group</span>`;
 
   return `
@@ -331,9 +331,7 @@ function groupCard(group: any): string {
           ${avatarInner}
         </div>
         <div>
-          <h3 style="font-weight:700;font-size:0.92rem;margin:0 0 2px;color:var(--ink);transition:color 0.3s ease;">${
-            group.name
-          }</h3>
+          <h3 style="font-weight:700;font-size:0.92rem;margin:0 0 2px;color:var(--ink);transition:color 0.3s ease;">${esc(group.name)}</h3>
           <p style="font-size:0.72rem;color:var(--muted);margin:0;transition:color 0.3s ease;">${
             count === 1
               ? t("groups_member_count").replace("{count}", count)
@@ -372,10 +370,10 @@ export function renderGroupDetail(
   };
   setSubviewStack("groups", [detailState]);
 
-  const color = group.color || "var(--orange)";
+  const color = esc(group.color || "var(--orange)");
   const count = group.birthdays?.[0]?.count || 0;
   const avatarInner = group.avatar_url
-    ? `<img src="${group.avatar_url}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    ? `<img src="${esc(group.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
     : `<span class="material-symbols-outlined" style="color:${color};font-size:1.75rem;font-variation-settings:'FILL' 1;">group</span>`;
 
   container.innerHTML = `
@@ -477,9 +475,7 @@ export function renderGroupDetail(
               <span class="material-symbols-outlined" style="font-size:10px;color:var(--orange);">photo_camera</span>
             </button>
           </div>
-          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0 0 4px;transition:color 0.3s ease;">${
-            group.name
-          }</h2>
+          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0 0 4px;transition:color 0.3s ease;">${esc(group.name)}</h2>
           <p style="color:var(--muted);font-size:0.8rem;margin:0;transition:color 0.3s ease;">${
             count === 1
               ? t("groups_member_count").replace("{count}", count)
@@ -495,9 +491,7 @@ export function renderGroupDetail(
         )}</p>
         <div>
           <label class="gd-field-label">Name</label>
-          <input id="gd-name" class="gd-input" type="text" value="${
-            group.name
-          }" autocomplete="off" />
+          <input id="gd-name" class="gd-input" type="text" value="${esc(group.name)}" autocomplete="off" />
         </div>
         <div>
           <label class="gd-field-label">${t(
