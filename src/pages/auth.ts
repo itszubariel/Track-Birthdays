@@ -139,10 +139,22 @@ const AUTH_STYLES = `
       background: var(--paper);
       padding: 0.45rem 1rem;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 0;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease,
         background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .auth-logo::before {
+      content: '';
+      flex-shrink: 0;
+      width: 1.5em;
+      height: 1.5em;
+      background: currentColor;
+      -webkit-mask: url('/icons/notification-icon.svg') center / contain no-repeat;
+      mask: url('/icons/notification-icon.svg') center / contain no-repeat;
     }
     .auth-logo:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 
