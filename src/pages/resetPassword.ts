@@ -3,6 +3,7 @@ import { showToast } from "../features/toast";
 import { t } from "../services/i18n";
 import { useAccountLang } from "../services/lang-sync";
 import { langPicker, bindLangPicker } from "../features/lang-picker";
+import { showError } from "../services/errors";
 
 export function renderResetPassword() {
   let showPassword = false;
@@ -34,7 +35,7 @@ export function renderResetPassword() {
         }
         .rp-logo {
           font-family:'Archivo Black',sans-serif;
-          font-size:1rem;font-weight:400;
+          font-size:min(1rem, 3.4vw);line-height:1.2;font-weight:400;
           text-transform:uppercase;letter-spacing:-0.04em;
           color:var(--ink);
           border:2px solid var(--ink);border-radius:999px;
@@ -132,7 +133,7 @@ export function renderResetPassword() {
 
       <div class="rp-root">
         <div class="rp-topbar">
-          <span class="rp-logo">Track Birthdays</span>
+          <span class="rp-logo">${t("splash_title")}</span>
           <div style="display:flex;align-items:center;gap:0.6rem;">
           ${langPicker()}
           <button id="rp-theme-toggle" class="rp-theme-btn" type="button" aria-label="Toggle dark mode">
@@ -266,7 +267,7 @@ export function renderResetPassword() {
             password: newPassword,
           });
           if (error) {
-            showToast(t("toast_error_generic"), "error");
+            showError("err_password", error);
           } else {
             showToast(t("reset_password_updated"), "success");
             await supabase.auth.signOut();
