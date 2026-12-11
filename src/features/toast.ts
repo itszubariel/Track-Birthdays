@@ -28,7 +28,7 @@ export function showToast(
     container.id = TOAST_CONTAINER_ID;
     Object.assign(container.style, {
       position: "absolute",
-      top: "1rem",
+      top: "calc(1rem + var(--sat))",
       right: "1rem",
       display: "flex",
       flexDirection: "column",
