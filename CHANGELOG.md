@@ -4,6 +4,35 @@ All notable changes to Track Birthdays will be documented here.
 
 ---
 
+## [1.9.1] - 2026-12-12
+
+### Translations
+
+- The delete confirmation, appearance settings and group name label are now translated
+- Gift ideas are written in your language
+- The app name, website statistics and Privacy Policy are now translated
+
+### Reminders
+
+- Reminders stay at your chosen time when the clocks change
+- If you never picked a time, reminders now arrive at 9:00 your time
+
+### Sign-up & Messages
+
+- A clear "Check your email" screen after signing up, and a show-password button on the confirm field
+- Error messages now say what went wrong, and saves are only reported once they succeed
+- Press Enter to submit forms
+
+### Fixes
+
+- Fixed gift ideas not working
+- Fixed grey bars on Android and a cut-off screen on smaller laptops
+- The New Group popup closes when you tap outside it
+- Deleting a birthday or group now deletes its photo
+- Security updates to the Android app and server logs no longer record names
+
+---
+
 ## [1.9.0] - 2026-12-08
 
 ### Sign-in & Account
