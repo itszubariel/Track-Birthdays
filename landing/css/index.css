@@ -1278,3 +1278,12 @@ footer {
 .hover-orange:hover span {
   color: var(--orange) !important;
 }
+
+@media (max-width: 520px) {
+  .nav-inner .nav-logo {
+    font-size: min(0.8rem, 3vw);
+    line-height: 1.2;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
