@@ -39,6 +39,7 @@ import type {
   DetailSubview,
   DetailEditValues,
 } from "../core/nav-state";
+import { showError } from "../services/errors";
 
 let activeGroupFilter: string = "all";
 let cachedScrollPosition: number = 0;
@@ -1459,10 +1460,6 @@ export function renderDetailView(
       : `<span class="material-symbols-outlined" style="font-size:1rem;">celebration</span> ${t(
           "birthdays_detail_wished_button",
         )}`;
-    showBdayToast(
-      birthday.wished ? t("toast_marked_wished") : t("toast_unmarked"),
-      "success",
-    );
     try {
       const { error } = await supabase
         .from("birthdays")
@@ -1475,7 +1472,7 @@ export function renderDetailView(
           wished: originalWished,
           wished_at: originalWishedAt,
         });
-        showBdayToast(t("toast_failed_update"), "error");
+        showError("toast_failed_update", error);
         const {
           data: { session },
         } = await supabase.auth.getSession();
@@ -1483,19 +1480,23 @@ export function renderDetailView(
         const updated = getStore().birthdays.find((b) => b.id === birthday.id);
         if (updated) renderDetailView(container, updated, groups, gen);
       } else {
+        showBdayToast(
+          birthday.wished ? t("toast_marked_wished") : t("toast_unmarked"),
+          "success",
+        );
         const {
           data: { session },
         } = await supabase.auth.getSession();
         if (session) await refreshAll(session.user.id);
       }
-    } catch {
+    } catch (err) {
       birthday.wished = originalWished;
       birthday.wished_at = originalWishedAt;
       updateBirthday(birthday.id, {
         wished: originalWished,
         wished_at: originalWishedAt,
       });
-      showBdayToast(t("toast_failed_update"), "error");
+      showError("toast_failed_update", err);
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -1536,7 +1537,7 @@ export function renderDetailView(
         if (knob) knob.style.left = originalNotify ? "22px" : "2px";
         updateBirthday(birthday.id, { notify: originalNotify });
         notifyToggle.checked = originalNotify;
-        showBdayToast(t("toast_error_generic"), "error");
+        showError("toast_failed_update");
         const {
           data: { session },
         } = await supabase.auth.getSession();
@@ -1658,7 +1659,6 @@ export function renderDetailView(
       birthday.notes = notes || null;
       birthday.group_id = groupId || null;
       replaceBirthday(birthday.id, { ...birthday });
-      showBdayToast(t("toast_birthday_updated"), "success");
       const grps = getStore().groups;
       renderDetailView(container, birthday, grps, gen);
       try {
@@ -1674,7 +1674,7 @@ export function renderDetailView(
           .eq("id", birthday.id);
         if (error) {
           replaceBirthday(birthday.id, originalBirthday);
-          showBdayToast(t("toast_failed_save_changes"), "error");
+          showError("toast_failed_save_changes", error);
           const {
             data: { session },
           } = await supabase.auth.getSession();
@@ -1684,14 +1684,15 @@ export function renderDetailView(
           );
           if (updated) renderDetailView(container, updated, grps, gen);
         } else {
+          showBdayToast(t("toast_birthday_updated"), "success");
           const {
             data: { session },
           } = await supabase.auth.getSession();
           if (session) await refreshAll(session.user.id);
         }
-      } catch {
+      } catch (err) {
         replaceBirthday(birthday.id, originalBirthday);
-        showBdayToast(t("toast_failed_save_changes"), "error");
+        showError("toast_failed_save_changes", err);
         const {
           data: { session },
         } = await supabase.auth.getSession();
@@ -1729,12 +1730,6 @@ export function renderDetailView(
       const originalArchived = birthday.archived;
       birthday.archived = !birthday.archived;
       updateBirthday(birthday.id, { archived: birthday.archived });
-      showBdayToast(
-        birthday.archived
-          ? t("toast_birthday_archived")
-          : t("toast_birthday_unarchived"),
-        "success",
-      );
       clearSubviewStack(detailState.returnTo);
       renderOriginPage(detailState.returnTo, container);
       try {
@@ -1745,22 +1740,28 @@ export function renderDetailView(
         if (error) {
           birthday.archived = originalArchived;
           updateBirthday(birthday.id, { archived: originalArchived });
-          showBdayToast(t("toast_failed_archive"), "error");
+          showError("toast_failed_archive", error);
           const {
             data: { session },
           } = await supabase.auth.getSession();
           if (session) await refreshAll(session.user.id);
           renderOriginPage(detailState.returnTo, container);
         } else {
+          showBdayToast(
+            birthday.archived
+              ? t("toast_birthday_archived")
+              : t("toast_birthday_unarchived"),
+            "success",
+          );
           const {
             data: { session },
           } = await supabase.auth.getSession();
           if (session) await refreshAll(session.user.id);
         }
-      } catch {
+      } catch (err) {
         birthday.archived = originalArchived;
         updateBirthday(birthday.id, { archived: originalArchived });
-        showBdayToast(t("toast_failed_archive"), "error");
+        showError("toast_failed_archive", err);
         const {
           data: { session },
         } = await supabase.auth.getSession();
@@ -1773,7 +1774,8 @@ export function renderDetailView(
     });
 
   document.getElementById("delete-btn")?.addEventListener("click", async () => {
-    if (!confirm(`Delete ${birthday.name}'s birthday?`)) return;
+    if (!confirm(t("birthdays_delete_confirm").replace("{name}", birthday.name)))
+      return;
     const btn = document.getElementById("delete-btn") as HTMLButtonElement;
     btn.disabled = true;
     btn.textContent = t("toast_deleting");
@@ -1782,7 +1784,6 @@ export function renderDetailView(
       (b) => b.id === birthday.id,
     );
     removeBirthday(birthday.id);
-    showBdayToast(t("toast_birthday_deleted"), "success");
     clearSubviewStack(detailState.returnTo);
     renderOriginPage(detailState.returnTo, container);
     try {
@@ -1792,21 +1793,25 @@ export function renderDetailView(
         .eq("id", birthday.id);
       if (error) {
         if (deleteIdx !== -1) restoreBirthdayAt(deleteIdx, deletedBirthday);
-        showBdayToast(t("toast_failed_delete"), "error");
+        showError("toast_failed_delete", error);
         const {
           data: { session },
         } = await supabase.auth.getSession();
         if (session) await refreshAll(session.user.id);
         renderOriginPage(detailState.returnTo, container);
       } else {
+        showBdayToast(t("toast_birthday_deleted"), "success");
+        await supabase.storage
+          .from("avatars")
+          .remove([`${deletedBirthday.user_id}/birthdays/${deletedBirthday.id}`]);
         const {
           data: { session },
         } = await supabase.auth.getSession();
         if (session) await refreshAll(session.user.id);
       }
-    } catch {
+    } catch (err) {
       if (deleteIdx !== -1) restoreBirthdayAt(deleteIdx, deletedBirthday);
-      showBdayToast(t("toast_failed_delete"), "error");
+      showError("toast_failed_delete", err);
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -1837,7 +1842,7 @@ export function renderDetailView(
       .from("avatars")
       .upload(path, file, { upsert: true, contentType: file.type });
     if (uploadError) {
-      showBdayToast(t("toast_upload_failed"), "error");
+      showError("toast_upload_failed", uploadError);
       return;
     }
     const { data: urlData } = supabase.storage
@@ -1849,7 +1854,7 @@ export function renderDetailView(
       .update({ avatar_url: publicUrl })
       .eq("id", birthday.id);
     if (updateError) {
-      showBdayToast(t("toast_failed_save_photo"), "error");
+      showError("toast_failed_save_photo", updateError);
       return;
     }
     if (session) await refreshAll(session.user.id);
