@@ -33,6 +33,10 @@ export function renderResetPassword() {
           display:flex;align-items:center;justify-content:space-between;
           padding:1rem 1.25rem;flex-shrink:0;
         }
+        .rp-logo::before {
+          content:'';flex-shrink:0;width:1.5em;height:1.5em;background:currentColor;
+          -webkit-mask:url('/icons/notification-icon.svg') center/contain no-repeat;mask:url('/icons/notification-icon.svg') center/contain no-repeat;
+        }
         .rp-logo {
           font-family:'Archivo Black',sans-serif;
           font-size:min(1rem, 3.4vw);line-height:1.2;font-weight:400;
@@ -42,7 +46,7 @@ export function renderResetPassword() {
           box-shadow:4px 4px 0 var(--ink);
           background:var(--paper);
           padding:0.45rem 1rem;
-          display:inline-block;
+          display:inline-flex;align-items:center;gap:0.4rem;min-width:0;
           cursor:pointer;
           transition:transform 0.15s ease, box-shadow 0.15s ease,
             background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
