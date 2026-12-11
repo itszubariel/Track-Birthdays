@@ -783,7 +783,7 @@ const translations: TranslationMap = {
     en: "Track Birthdays",
     es: "Rastreador de Cumpleaños",
     fr: "Suivi d'Anniversaires",
-    de: "Geburtstagstracker",
+    de: "Geburtstags\u00adtracker",
     da: "Fødselsdags-tracker",
     ja: "誕生日トラッカー",
     ko: "생일 트래커",
