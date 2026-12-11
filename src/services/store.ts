@@ -33,6 +33,7 @@ export interface Profile {
   avatar_url: string | null;
   birthday: string | null;
   notification_time: string | null;
+  notification_time_local: string | null;
   onboarding_complete: boolean | null;
 }
 
