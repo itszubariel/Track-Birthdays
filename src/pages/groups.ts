@@ -22,6 +22,7 @@ import {
   animateSheetIn,
   bindButtonFeedback,
 } from "../features/animations";
+import { showError } from "../services/errors";
 
 const GROUP_COLORS = Object.values(LETTER_COLORS);
 
@@ -245,6 +246,11 @@ export async function renderGroups(
       setSubView(false);
     }
   });
+  document.getElementById("add-group-modal")?.addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) {
+      document.getElementById("cancel-group-btn")?.click();
+    }
+  });
   document
     .getElementById("group-color-preview")
     ?.addEventListener("click", () => {
@@ -287,7 +293,6 @@ export async function renderGroups(
           avatar_url: null,
           birthdays: [{ count: 0 }],
         });
-        showToast(t("toast_group_created"), "success");
         (
           document.getElementById("add-group-modal") as HTMLElement
         ).style.display = "none";
@@ -300,10 +305,11 @@ export async function renderGroups(
           .select();
         if (error) {
           removeGroup(tempId);
-          showToast(t("toast_error_generic"), "error");
+          showError("err_group_create", error);
           await refreshAll(session.user.id);
           renderGroups(container, getNavGeneration());
         } else {
+          showToast(t("toast_group_created"), "success");
           if (data?.[0])
             replaceGroup(tempId, { ...data[0], birthdays: [{ count: 0 }] });
           await refreshAll(session.user.id);
@@ -490,7 +496,7 @@ export function renderGroupDetail(
           "groups_detail_edit_section",
         )}</p>
         <div>
-          <label class="gd-field-label">Name</label>
+          <label class="gd-field-label">${t("groups_name_label")}</label>
           <input id="gd-name" class="gd-input" type="text" value="${esc(group.name)}" autocomplete="off" />
         </div>
         <div>
@@ -543,17 +549,22 @@ export function renderGroupDetail(
       .from("avatars")
       .upload(path, file, { upsert: true, contentType: file.type });
     if (uploadError) {
-      showToast(t("toast_upload_failed"), "error");
+      showError("toast_upload_failed", uploadError);
       return;
     }
     const { data: urlData } = supabase.storage
       .from("avatars")
       .getPublicUrl(path);
     const publicUrl = urlData.publicUrl + `?t=${Date.now()}`;
-    await supabase
+    const { error: updateError } = await supabase
       .from("groups")
       .update({ avatar_url: publicUrl })
       .eq("id", group.id);
+    if (updateError) {
+      showError("toast_failed_save_photo", updateError);
+      return;
+    }
+    showToast(t("toast_photo_updated"), "success");
     if (session) await refreshAll(session.user.id);
     const updated = getStore().groups.find((g) => g.id === group.id);
     if (updated) renderGroupDetail(container, updated);
@@ -613,7 +624,6 @@ export function renderGroupDetail(
     group.name = name;
     group.color = newColor;
     updateGroup(group.id, { name, color: newColor });
-    showToast(t("toast_group_updated"), "success");
     renderGroups(container, getNavGeneration());
     try {
       const { error } = await supabase
@@ -624,13 +634,14 @@ export function renderGroupDetail(
         group.name = originalName;
         group.color = originalColor;
         updateGroup(group.id, { name: originalName, color: originalColor });
-        showToast(t("toast_error_generic"), "error");
+        showError("err_group_save", error);
         const {
           data: { session },
         } = await supabase.auth.getSession();
         if (session) await refreshAll(session.user.id);
         renderGroups(container, getNavGeneration());
       } else {
+        showToast(t("toast_group_updated"), "success");
         const {
           data: { session },
         } = await supabase.auth.getSession();
@@ -652,7 +663,6 @@ export function renderGroupDetail(
     const groupIdx = getStore().groups.findIndex((g) => g.id === group.id);
     removeGroup(group.id);
     clearGroupFromBirthdays(group.id);
-    showToast(t("toast_group_deleted"), "success");
     renderGroups(container, getNavGeneration());
     try {
       const { error: e1 } = await supabase
@@ -665,21 +675,25 @@ export function renderGroupDetail(
         .eq("id", group.id);
       if (e1 || e2) {
         if (groupIdx !== -1) restoreGroupAt(groupIdx, deletedGroup);
-        showToast(t("toast_failed_delete_group"), "error");
+        showError("toast_failed_delete_group", e1 || e2);
         const {
           data: { session },
         } = await supabase.auth.getSession();
         if (session) await refreshAll(session.user.id);
         renderGroups(container, getNavGeneration());
       } else {
+        showToast(t("toast_group_deleted"), "success");
+        await supabase.storage
+          .from("avatars")
+          .remove([`${deletedGroup.user_id}/groups/${deletedGroup.id}`]);
         const {
           data: { session },
         } = await supabase.auth.getSession();
         if (session) await refreshAll(session.user.id);
       }
-    } catch {
+    } catch (err) {
       if (groupIdx !== -1) restoreGroupAt(groupIdx, deletedGroup);
-      showToast(t("toast_failed_delete_group"), "error");
+      showError("toast_failed_delete_group", err);
       const {
         data: { session },
       } = await supabase.auth.getSession();
