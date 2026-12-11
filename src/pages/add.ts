@@ -19,6 +19,7 @@ import { animatePageEnter, bindButtonFeedback } from "../features/animations";
 import { getInitials, esc } from "../utils/utils";
 import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type { PageName, AddSubview } from "../core/nav-state";
+import { showError } from "../services/errors";
 
 function addHeaderTitle(type: string): string {
   if (type === "anniversary") return t("add_header_title_anniversary");
@@ -448,7 +449,6 @@ export async function renderAdd(
             : null,
         } as Birthday);
 
-        showToast(t("toast_birthday_added"), "success");
         nameInput.value = "";
         dayInput.value = "";
         monthInput.value = "";
@@ -473,8 +473,11 @@ export async function renderAdd(
           .select();
         if (error) {
           removeBirthday(tempId);
-          showToast(t("toast_error_generic"), "error");
-        } else if (data?.[0]) replaceBirthday(tempId, data[0]);
+          showError("err_add_birthday", error);
+        } else {
+          if (data?.[0]) replaceBirthday(tempId, data[0]);
+          showToast(t("toast_birthday_added"), "success");
+        }
         await refreshAll(session.user.id);
 
         if (!error) {
