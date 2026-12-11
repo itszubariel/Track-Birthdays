@@ -31,10 +31,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.8,
-        max_tokens: 1024,
+        max_completion_tokens: 3000,
+        reasoning_effort: 'low',
       }),
     });
 
