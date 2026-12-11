@@ -1287,3 +1287,13 @@ footer {
     padding-right: 0.75rem;
   }
 }
+
+.nav-inner .nav-logo::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.5em;
+  height: 1.5em;
+  background: currentColor;
+  -webkit-mask: url("/notification-icon.svg") center / contain no-repeat;
+  mask: url("/notification-icon.svg") center / contain no-repeat;
+}
