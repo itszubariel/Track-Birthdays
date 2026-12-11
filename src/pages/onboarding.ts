@@ -72,7 +72,8 @@ export function renderOnboarding(root: HTMLElement): void {
           flex-direction: column;
           align-items: center;
           justify-content: space-between;
-          overflow: hidden;
+          overflow-x: hidden;
+          overflow-y: auto;
           font-family: 'Inter', sans-serif;
           box-sizing: border-box;
           padding: 1.25rem 1.5rem 2rem;
