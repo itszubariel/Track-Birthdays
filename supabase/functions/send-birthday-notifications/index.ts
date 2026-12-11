@@ -30,6 +30,26 @@ function daysUntil(dateStr: string, timeZone?: string | null): number {
   return Math.round((next - today) / 86400000);
 }
 
+function isReminderTime(profile: {
+  notification_time?: string | null;
+  notification_time_local?: string | null;
+  timezone?: string | null;
+}) {
+  const utc = profile.notification_time?.slice(0, 5) ?? "09:00";
+  let local = profile.notification_time_local?.slice(0, 5);
+  if (!local && utc === "09:00") local = utc;
+  let timeZone = local ? profile.timezone || "UTC" : "UTC";
+  let now: string;
+  const options = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" } as const;
+  try {
+    now = new Date().toLocaleTimeString("en-GB", { ...options, timeZone });
+  } catch {
+    timeZone = "UTC";
+    now = new Date().toLocaleTimeString("en-GB", { ...options, timeZone });
+  }
+  return now === (local ?? utc);
+}
+
 function getNotificationMessage(name: string, days: number, type?: string) {
   const isBirthday = !type || type === "birthday";
   const eventWord = isBirthday ? "birthday" : "anniversary";
@@ -155,35 +175,29 @@ Deno.serve(async (req) => {
 
   for (const birthday of birthdays) {
     if (birthday.archived) {
-      console.log(`Archived, skipping ${birthday.name}`);
+      console.log(`Archived, skipping ${birthday.id}`);
       continue;
     }
     if (birthday.notify === false) {
-      console.log(`Notifications disabled for ${birthday.name}`);
+      console.log(`Notifications disabled for ${birthday.id}`);
       continue;
     }
 
     const days = daysUntil(birthday.date, birthday.profiles?.timezone);
     const msg = getNotificationMessage(birthday.name, days, birthday.type);
     if (!msg) {
-      console.log(`No notification needed for ${birthday.name}`);
+      console.log(`No notification needed for ${birthday.id}`);
       continue;
     }
 
     const profile = birthday.profiles;
     if (!profile) {
-      console.log(`No profile for ${birthday.name}`);
+      console.log(`No profile for ${birthday.id}`);
       continue;
     }
 
-    const currentUTCHour = new Date().getUTCHours();
-    const currentUTCMinute = new Date().getUTCMinutes();
-    const [notifHour, notifMinute] = (profile.notification_time ?? "09:00")
-      .split(":")
-      .map(Number);
-
-    if (currentUTCHour !== notifHour || currentUTCMinute !== notifMinute) {
-      console.log(`Not time yet for ${birthday.name}`);
+    if (!isReminderTime(profile)) {
+      console.log(`Not time yet for ${birthday.id}`);
       continue;
     }
 
@@ -198,7 +212,7 @@ Deno.serve(async (req) => {
     );
     const subs = await subRes.json();
     if (!subs?.length) {
-      console.log(`No subscriptions for ${birthday.name}`);
+      console.log(`No subscriptions for ${birthday.id}`);
       continue;
     }
 
@@ -210,13 +224,13 @@ Deno.serve(async (req) => {
             msg.title,
             msg.body,
           );
-          console.log("Sent FCM to", birthday.name);
+          console.log("Sent FCM to", birthday.id);
         } else {
           await webpush.sendNotification(sub.subscription, JSON.stringify(msg));
-          console.log("Sent web push to", birthday.name);
+          console.log("Sent web push to", birthday.id);
         }
       } catch (err: any) {
-        console.error("Failed:", birthday.name, err);
+        console.error("Failed:", birthday.id, err);
         if (err.statusCode === 404 || err.statusCode === 410) {
           await fetch(
             `${supabaseUrl}/rest/v1/push_subscriptions?id=eq.${sub.id}`,
@@ -228,7 +242,7 @@ Deno.serve(async (req) => {
               },
             },
           );
-          console.log("Deleted expired subscription for", birthday.name);
+          console.log("Deleted expired subscription for", birthday.id);
         }
       }
     }
