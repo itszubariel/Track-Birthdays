@@ -2,7 +2,7 @@ import { renderBirthdays } from "./birthdays";
 import { showToast } from "../features/toast";
 import { getNavGeneration, setSubView, updateFABVisibility } from "../core/app";
 import { animateSlideUp, bindButtonFeedback } from "../features/animations";
-import { t } from "../services/i18n";
+import { t, getLang, languages } from "../services/i18n";
 import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type { PageName, DetailSubview, GiftSubview } from "../core/nav-state";
 import { esc } from "../utils/utils";
@@ -299,7 +299,7 @@ Interests: ${interests}
 Dislikes: ${dislikes || "none mentioned"}
 Budget: ${budget}
 
-Return ONLY a JSON array of exactly 6 gift ideas. Each item should be an object with "name" (short gift name) and "reason" (one sentence why it's perfect for them). No other text, just the JSON array.
+Return ONLY a JSON array of exactly 6 gift ideas. Each item should be an object with "name" (short gift name) and "reason" (one sentence why it's perfect for them). No other text, just the JSON array. Write the "name" and "reason" values in ${languages.find((l) => l.code === getLang())?.name ?? "English"}, keeping the JSON keys in English.
 
 Example format:
 [{"name":"Gift name","reason":"Why it suits them perfectly."}]`;
