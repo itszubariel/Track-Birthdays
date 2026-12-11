@@ -21,12 +21,28 @@ import {
   parseHHMM,
   formatHHMM,
   utcToLocalMinutes,
-  localToUtcMinutes,
 } from "../utils/utils";
 import { readContactsWithBirthdays } from "../services/contacts";
 import { buildCandidates, pickBackupFile } from "../services/import";
+import { showError } from "../services/errors";
 
 let cachedScrollPosition = 0;
+
+function reminderTime(
+  profile:
+    | {
+        notification_time: string | null;
+        notification_time_local: string | null;
+      }
+    | null
+    | undefined,
+): string {
+  if (profile?.notification_time_local)
+    return profile.notification_time_local.slice(0, 5);
+  const utc = profile?.notification_time?.slice(0, 5);
+  if (!utc || utc === "09:00") return "09:00";
+  return formatHHMM(utcToLocalMinutes(parseHHMM(utc)));
+}
 
 export async function renderProfile(container: HTMLElement, gen = 0) {
   const {
@@ -371,11 +387,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             "profile_enable_button",
           )}</button>
         </div>
-        <input id="notif-time" type="time" value="${formatHHMM(
-          utcToLocalMinutes(
-            parseHHMM(profile?.notification_time?.slice(0, 5) || "09:00"),
-          ),
-        )}"
+        <input id="notif-time" type="time" value="${reminderTime(profile)}"
           class="prof-input" style="margin-bottom:8px;color-scheme:light dark;" />
         <button id="save-notif-btn" class="prof-save-btn">${t(
           "profile_save_time_button",
@@ -407,12 +419,12 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       <div class="prof-card" style="padding:1.1rem;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;">
           <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;">contrast</span>
-          <p class="prof-card-heading-label">Appearance</p>
+          <p class="prof-card-heading-label">${t("profile_appearance")}</p>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);" id="theme-icon">dark_mode</span>
-            <span style="font-size:0.88rem;font-weight:600;color:var(--ink);transition:color 0.3s ease;" id="theme-label">Dark mode</span>
+            <span style="font-size:0.88rem;font-weight:600;color:var(--ink);transition:color 0.3s ease;" id="theme-label">${t("profile_dark_mode")}</span>
           </div>
           <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;">
             <input type="checkbox" id="theme-toggle-profile" style="opacity:0;width:0;height:0;position:absolute;">
@@ -702,14 +714,11 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           { emailRedirectTo: `${appOrigin()}/` },
         );
         if (error) {
-          showToast(
-            t(
-              error.code === "email_exists"
-                ? "toast_email_exists"
-                : "toast_error_generic",
-            ),
-            "error",
-          );
+          if (error.code === "email_exists") {
+            showToast(t("toast_email_exists"), "error");
+          } else {
+            showError("err_email_change", error);
+          }
           return;
         }
         showToast(t("toast_email_change_sent"), "success");
@@ -759,7 +768,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         if (!error) {
           if (session) await refreshAll(session.user.id);
           showToast(t("toast_birthday_saved"), "success");
-        } else showToast(t("toast_error_generic"), "error");
+        } else showError("err_save_birthday", error);
       } finally {
         btn.disabled = false;
         btn.textContent = t("profile_save_birthday_button");
@@ -775,17 +784,18 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       btn.disabled = true;
       btn.textContent = t("toast_saving");
       try {
-        const utcTime = formatHHMM(
-          localToUtcMinutes(
-            parseHHMM(
-              (document.getElementById("notif-time") as HTMLInputElement).value,
-            ),
-          ),
-        );
-        await supabase
+        const { error } = await supabase
           .from("profiles")
-          .update({ notification_time: utcTime })
+          .update({
+            notification_time_local: (
+              document.getElementById("notif-time") as HTMLInputElement
+            ).value,
+          })
           .eq("id", session?.user.id);
+        if (error) {
+          showError("toast_failed_notif_time", error);
+          return;
+        }
         if (session) await refreshAll(session.user.id);
         showToast(t("toast_notif_time_saved"), "success");
       } finally {
@@ -851,7 +861,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       slider.style.background = isDark ? "var(--orange)" : "var(--muted)";
     if (knob) knob.style.left = isDark ? "22px" : "2px";
     if (icon) icon.textContent = isDark ? "dark_mode" : "light_mode";
-    if (label) label.textContent = isDark ? "Dark mode" : "Light mode";
+    if (label) label.textContent = t(isDark ? "profile_dark_mode" : "profile_light_mode");
   }
 
   syncThemeToggle();
@@ -880,7 +890,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           { redirectTo: `${appOrigin()}/reset` },
         );
         if (!error) showToast(t("toast_reset_link_sent"), "success");
-        else showToast(t("toast_error_generic"), "error");
+        else showError("err_reset_link", error);
       } finally {
         row.style.pointerEvents = "";
         row.style.opacity = "";
@@ -923,8 +933,8 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         signoutModal.remove();
         deleteModal.remove();
         renderAuth();
-      } catch {
-        showToast(t("toast_error_generic"), "error");
+      } catch (err) {
+        showError("err_delete_account", err);
       } finally {
         btn.disabled = false;
         btn.textContent = t("profile_delete_confirm_button");
@@ -982,7 +992,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       .from("avatars")
       .upload(path, file, { upsert: true, contentType: file.type });
     if (uploadError) {
-      showToast(t("toast_upload_failed"), "error");
+      showError("toast_upload_failed", uploadError);
       return;
     }
     const { data: urlData } = supabase.storage
@@ -994,7 +1004,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       .update({ avatar_url: publicUrl })
       .eq("id", session.user.id);
     if (updateError) {
-      showToast(t("toast_failed_save_photo"), "error");
+      showError("toast_failed_save_photo", updateError);
       return;
     }
     await refreshAll(session.user.id);
@@ -1020,8 +1030,8 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             directory: Directory.Cache,
           });
           await Share.share({ url: result.uri });
-        } catch {
-          showToast(t("toast_export_failed"), "error");
+        } catch (err) {
+          showError("toast_export_failed", err);
           return;
         }
       } else {
@@ -1056,8 +1066,8 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             directory: Directory.Cache,
           });
           await Share.share({ url: result.uri });
-        } catch {
-          showToast(t("toast_export_failed"), "error");
+        } catch (err) {
+          showError("toast_export_failed", err);
           return;
         }
       } else {
