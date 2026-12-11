@@ -1,4 +1,4 @@
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import "../style.css";
 import { supabase } from "../services/supabase";
 import { renderAuth } from "../pages/auth";
@@ -11,14 +11,26 @@ import { loadAll, clearStore } from "../services/store";
 import { checkForUpdate } from "../features/update-check";
 import { resetSubviewStacks } from "./nav-state";
 import { initGoogleRedirect } from "../services/google-auth";
-import { showToast } from "../features/toast";
-import { t } from "../services/i18n";
+import { showError } from "../services/errors";
 import { saveLangToAccount } from "../services/lang-sync";
 import { syncPushSubscription } from "../features/notifications";
+import { bindEnterKey } from "../features/enter-key";
 
 registerSW({ immediate: true });
+bindEnterKey();
 
 if (Capacitor.isNativePlatform()) {
+  const matchSystemBars = () =>
+    SystemBars.setStyle({
+      style:
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? SystemBarsStyle.Dark
+          : SystemBarsStyle.Light,
+    }).catch(console.warn);
+  new MutationObserver(matchSystemBars).observe(document.documentElement, {
+    attributeFilter: ["data-theme"],
+  });
+  matchSystemBars();
   document.querySelector<HTMLDivElement>(
     "#app",
   )!.innerHTML = `<div id="phone-screen" style="width:100%;height:100dvh;border-radius:0;overflow:hidden;position:relative;"></div>`;
@@ -107,7 +119,7 @@ async function init() {
     await hideSplash();
     renderAuth();
     if (oauthFailed) {
-      showToast(t("toast_error_generic"), "error");
+      showError("err_google");
       history.replaceState(null, "", window.location.pathname);
     }
   }
