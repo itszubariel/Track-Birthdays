@@ -1,9 +1,11 @@
+import { Capacitor } from "@capacitor/core";
 import { supabase } from "../services/supabase";
 import { showToast } from "../features/toast";
 import { t } from "../services/i18n";
 import { apiPost, appOrigin } from "../services/api";
 import { signInWithGoogle } from "../services/google-auth";
 import { langPicker, bindLangPicker } from "../features/lang-picker";
+import { showError } from "../services/errors";
 
 function getTheme(): string {
   return document.documentElement.getAttribute("data-theme") || "dark";
@@ -125,7 +127,8 @@ const AUTH_STYLES = `
 
     .auth-logo {
       font-family: 'Archivo Black', sans-serif;
-      font-size: 1rem;
+      font-size: min(1rem, 3.4vw);
+      line-height: 1.2;
       font-weight: 400;
       text-transform: uppercase;
       letter-spacing: -0.04em;
@@ -439,7 +442,7 @@ function renderForgotPassword(): void {
     <div class="auth-root">
 
       <div class="auth-topbar">
-        <span class="auth-logo">Track Birthdays</span>
+        <span class="auth-logo">${t("splash_title")}</span>
         <div class="auth-topbar-actions">${langPicker()}${themeToggleBtn()}</div>
       </div>
 
@@ -491,7 +494,7 @@ function renderForgotPassword(): void {
         redirectTo: `${appOrigin()}/`,
       });
       if (error) {
-        showToast(t("toast_error_generic"), "error");
+        showError("err_reset_link", error);
       } else {
         showToast(t("toast_reset_sent"), "success");
       }
@@ -522,10 +525,10 @@ async function signInWithUsername(
     } else if (body.code === "invalid_credentials") {
       showToast(t("toast_incorrect_credentials"), "error");
     } else {
-      showToast(t("toast_error_generic"), "error");
+      showError("err_login", { code: body.code, status: res.status });
     }
-  } catch {
-    showToast(t("toast_error_generic"), "error");
+  } catch (err) {
+    showError("err_login", err);
   }
 }
 
@@ -533,19 +536,44 @@ export function renderAuth(): void {
   let isLogin = true;
   let showPassword = false;
   let passwordValue = "";
+  let pendingEmail = "";
 
   function validatePassword(p: string): { valid: boolean; error: string } {
     if (p.length < 8) return { valid: false, error: t("auth_min_password") };
     return { valid: true, error: "" };
   }
 
+  function checkEmailHTML(): string {
+    return `
+      ${AUTH_STYLES}
+      <div class="auth-root">
+        <div class="auth-topbar">
+          <span class="auth-logo">${t("splash_title")}</span>
+          <div class="auth-topbar-actions">${langPicker()}${themeToggleBtn()}</div>
+        </div>
+        <div class="auth-body">
+          <div class="auth-card">
+            <div class="auth-card-header">
+              <h1 class="auth-title">${t("auth_check_title")}</h1>
+              <p class="auth-subtitle">${t("auth_check_body")}</p>
+              <p class="auth-subtitle" id="pending-email" style="font-weight:800;color:var(--ink);word-break:break-all;"></p>
+              <p class="auth-subtitle">${t(Capacitor.isNativePlatform() ? "auth_check_app" : "auth_check_spam")}</p>
+            </div>
+            <button id="back-to-login" class="auth-btn-primary" type="button">${t("auth_back_to_login")}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function getHTML(): string {
+    if (pendingEmail) return checkEmailHTML();
     return `
       ${AUTH_STYLES}
       <div class="auth-root">
 
         <div class="auth-topbar">
-          <span class="auth-logo">Track Birthdays</span>
+          <span class="auth-logo">${t("splash_title")}</span>
           <div class="auth-topbar-actions">${langPicker()}${themeToggleBtn()}</div>
         </div>
 
@@ -621,9 +649,18 @@ export function renderAuth(): void {
                   ? `
                 <div>
                   <label class="auth-label" for="confirm-password">${t("auth_confirm_password")}</label>
-                  <input id="confirm-password" class="auth-input" type="password"
-                    placeholder="${t("auth_confirm_password_placeholder")}"
-                    autocomplete="new-password" />
+                  <div class="auth-input-wrap">
+                    <input id="confirm-password" class="auth-input" type="${
+                      showPassword ? "text" : "password"
+                    }"
+                      placeholder="${t("auth_confirm_password_placeholder")}"
+                      autocomplete="new-password" />
+                    <button id="toggle-pw-confirm" class="auth-pw-toggle" type="button" aria-label="Toggle password visibility">
+                      <span class="material-symbols-outlined" style="font-size:1.1rem;">${
+                        showPassword ? "visibility_off" : "visibility"
+                      }</span>
+                    </button>
+                  </div>
                 </div>
 
                 <label class="auth-tos-row">
@@ -712,21 +749,39 @@ export function renderAuth(): void {
     bindThemeToggle();
     bindLangPicker(render);
 
+    if (pendingEmail) {
+      document.getElementById("pending-email")!.textContent = pendingEmail;
+      document.getElementById("back-to-login")!.addEventListener("click", () => {
+        const email = pendingEmail;
+        pendingEmail = "";
+        isLogin = true;
+        render();
+        (document.getElementById("email") as HTMLInputElement).value = email;
+      });
+      return;
+    }
+
     document.getElementById("toggle-btn")!.addEventListener("click", () => {
       isLogin = !isLogin;
       passwordValue = "";
       render();
     });
 
-    document.getElementById("toggle-pw")?.addEventListener("click", () => {
-      showPassword = !showPassword;
-      const pwInput = document.getElementById("password") as HTMLInputElement;
-      if (pwInput) pwInput.type = showPassword ? "text" : "password";
-      const icon = document.querySelector(
-        "#toggle-pw .material-symbols-outlined",
-      ) as HTMLElement;
-      if (icon)
-        icon.textContent = showPassword ? "visibility_off" : "visibility";
+    ["toggle-pw", "toggle-pw-confirm"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("click", () => {
+        showPassword = !showPassword;
+        document
+          .querySelectorAll<HTMLInputElement>("#password, #confirm-password")
+          .forEach((input) => (input.type = showPassword ? "text" : "password"));
+        document
+          .querySelectorAll(".auth-pw-toggle .material-symbols-outlined")
+          .forEach(
+            (icon) =>
+              (icon.textContent = showPassword
+                ? "visibility_off"
+                : "visibility"),
+          );
+      });
     });
 
     document.getElementById("password")?.addEventListener("input", (e) => {
@@ -785,7 +840,7 @@ export function renderAuth(): void {
             ) {
               showToast(t("toast_verify_email"), "error");
             } else {
-              showToast(t("toast_error_generic"), "error");
+              showError("err_login", error);
             }
           } else if (data.user && !data.user.email_confirmed_at) {
             showToast(t("toast_verify_email"), "error");
@@ -839,12 +894,16 @@ export function renderAuth(): void {
             if (error.message.toLowerCase().includes("already registered")) {
               showToast(t("toast_email_exists"), "error");
             } else {
-              showToast(t("toast_error_generic"), "error");
+              showError("err_signup", error);
             }
             return;
           }
-          if (data.user) {
-            showToast(t("toast_account_created"), "success");
+          if (data.user?.identities?.length === 0) {
+            showToast(t("toast_email_exists"), "error");
+          } else if (data.user) {
+            pendingEmail = email;
+            passwordValue = "";
+            render();
           }
         }
       } finally {
