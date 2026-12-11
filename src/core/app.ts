@@ -93,7 +93,7 @@ export function renderApp() {
         flex-shrink: 0;
         display: flex;
         align-items: center;
-        padding: 0.6rem 0.75rem env(safe-area-inset-bottom, 0.75rem);
+        padding: 0.6rem 0.75rem var(--sab);
         gap: 4px;
         background: var(--paper);
         border-top: 3px solid var(--ink);
