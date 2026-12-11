@@ -12,6 +12,7 @@ import {
 } from "../utils/utils";
 import { importBirthdays, importBackup } from "../services/import";
 import type { BackupBirthday } from "../services/import";
+import { showError } from "../services/errors";
 
 interface RenderImportOptions {
   mode: "contacts" | "backup";
@@ -281,7 +282,7 @@ export function renderImport(
         data: { session },
       } = await supabase.auth.getSession();
       if (!session) {
-        showToast(t("toast_error_generic"), "error");
+        showError("toast_import_failed", { status: 401 });
         return;
       }
       if (mode === "contacts") {
@@ -317,12 +318,12 @@ export function renderImport(
       clearSubviewStack(returnTo);
       const { renderProfile } = await import("./profile");
       renderProfile(container, gen);
-    } catch {
+    } catch (err) {
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = original;
       }
-      showToast(t("toast_import_failed"), "error");
+      showError("toast_import_failed", err);
     }
   });
 
