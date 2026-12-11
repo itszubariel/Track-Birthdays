@@ -10,6 +10,10 @@
   --muted: #7c6456;
   --on-accent-dark: #211713;
   --on-accent-light: #fff8f0;
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
 }
 
 [data-theme="dark"] {
@@ -53,13 +57,12 @@ body {
 
 #phone-shell {
   width: 402px;
-  height: 844px;
+  height: min(844px, calc(100dvh - 32px));
   background: #0f0f0f;
   border-radius: 44px;
   overflow: hidden;
   position: relative;
   box-shadow: 0 0 0 1px #222, 0 32px 80px rgba(0, 0, 0, 0.8);
-  padding-bottom: env(safe-area-inset-bottom);
 }
 
 #phone-screen {
@@ -68,6 +71,16 @@ body {
   overflow: hidden;
   position: relative;
   border-radius: 44px;
+  padding: var(--sat) var(--sar) var(--sab) var(--sal);
+  background: var(--cream);
+}
+
+#phone-screen:has(#app-nav) {
+  padding-bottom: 0;
+}
+
+#phone-screen .groups-modal-sheet {
+  border-bottom: var(--sab) solid var(--paper);
 }
 
 #phone-screen::after {
