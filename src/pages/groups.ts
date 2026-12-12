@@ -190,15 +190,17 @@ export async function renderGroups(
             "groups_modal_color_label",
           )}</label>
           <div style="display:flex;align-items:center;gap:10px;">
-            <div id="group-color-preview" style="width:34px;height:34px;border-radius:50%;background:${
+            <div style="position:relative;width:34px;height:34px;flex-shrink:0;">
+              <div id="group-color-preview" style="width:34px;height:34px;border-radius:50%;background:${
               GROUP_COLORS[0]
-            };border:2px solid var(--ink);box-shadow:none;flex-shrink:0;cursor:pointer;transition:border-color 0.3s ease;"></div>
+            };border:2px solid var(--ink);box-shadow:none;flex-shrink:0;transition:border-color 0.3s ease;"></div>
+              <input id="group-color" type="color" value="${
+              GROUP_COLORS[0]
+            }" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
+            </div>
             <span id="group-color-label" style="font-size:0.82rem;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600;transition:color 0.3s ease;">${
               GROUP_COLORS[0]
             }</span>
-            <input id="group-color" type="color" value="${
-              GROUP_COLORS[0]
-            }" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none;">
           </div>
         </div>
         <div style="display:flex;gap:8px;">
@@ -251,11 +253,6 @@ export async function renderGroups(
       document.getElementById("cancel-group-btn")?.click();
     }
   });
-  document
-    .getElementById("group-color-preview")
-    ?.addEventListener("click", () => {
-      document.getElementById("group-color")?.click();
-    });
   document.getElementById("group-color")?.addEventListener("input", (e) => {
     const val = (e.target as HTMLInputElement).value;
     const preview = document.getElementById("group-color-preview");
@@ -504,9 +501,11 @@ export function renderGroupDetail(
             "groups_detail_color_label",
           )}</label>
           <div style="display:flex;align-items:center;gap:10px;">
-            <div id="gd-color-preview" style="width:34px;height:34px;border-radius:50%;background:${color};border:2px solid var(--ink);box-shadow:none;flex-shrink:0;cursor:pointer;transition:border-color 0.3s ease;"></div>
+            <div style="position:relative;width:34px;height:34px;flex-shrink:0;">
+              <div id="gd-color-preview" style="width:34px;height:34px;border-radius:50%;background:${color};border:2px solid var(--ink);box-shadow:none;flex-shrink:0;transition:border-color 0.3s ease;"></div>
+              <input id="gd-color" type="color" value="${color}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
+            </div>
             <span id="gd-color-label" style="font-size:0.82rem;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600;transition:color 0.3s ease;">${color}</span>
-            <input id="gd-color" type="color" value="${color}" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none;">
           </div>
         </div>
         <button id="gd-save" class="gd-save-btn">${t(
@@ -576,11 +575,6 @@ export function renderGroupDetail(
       renderGroups(container, getNavGeneration()),
     );
 
-  document
-    .getElementById("gd-color-preview")
-    ?.addEventListener("click", () =>
-      document.getElementById("gd-color")?.click(),
-    );
   document.getElementById("gd-color")?.addEventListener("input", (e) => {
     const val = (e.target as HTMLInputElement).value;
     const preview = document.getElementById("gd-color-preview");
