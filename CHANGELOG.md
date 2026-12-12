@@ -4,6 +4,30 @@ All notable changes to Track Birthdays will be documented here.
 
 ---
 
+## [1.10.0] - 2026-12-12
+
+### New
+
+- Send wishes from a birthday: write your own or let AI draft it, then share it
+- Choose when you're reminded for each person, from 30 days before to the day itself
+- Save gift ideas to a person and find them on their page
+- Tapping a reminder opens that person
+- Confetti on the big day, and swipe between everyone celebrating today
+
+### Improvements
+
+- Better gift ideas that fit the budget and interests
+- All confirmation popups now look the same and stay centred
+- Tapping the current tab takes you back to its main page
+
+### Fixes
+
+- The add button no longer sits under the bottom bar
+- Fixed the group colour picker on iOS
+- No more blue flash when you tap things
+
+---
+
 ## [1.9.1] - 2026-12-12
 
 ### Translations
