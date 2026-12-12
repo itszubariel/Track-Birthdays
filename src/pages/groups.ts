@@ -1,5 +1,6 @@
 import { supabase } from "../services/supabase";
 import { showToast } from "../features/toast";
+import { confirmDialog } from "../features/confirm-dialog";
 import { getNavGeneration, setSubView, updateFABVisibility } from "../core/app";
 import {
   getStore,
@@ -81,7 +82,7 @@ export async function renderGroups(
       .group-card:hover { transform:translate(-2px, -2px); box-shadow:6px 6px 0 var(--ink); }
 
       .groups-modal-overlay {
-        display:none;position:fixed;inset:0;
+        display:none;position:absolute;inset:0;touch-action:none;
         background:rgba(0,0,0,0.55);
         z-index:100;align-items:flex-end;justify-content:center;
       }
@@ -214,6 +215,15 @@ export async function renderGroups(
       </div>
     </div>
   `;
+
+  document.querySelector(".app-shell > #add-group-modal")?.remove();
+  const newGroupSheet = container.querySelector<HTMLElement>("#add-group-modal");
+  const shell = document.querySelector(".app-shell");
+  if (newGroupSheet && shell) {
+    newGroupSheet.style.display = "none";
+    shell.appendChild(newGroupSheet);
+    bindButtonFeedback(newGroupSheet);
+  }
 
   animatePageEnter(container);
   bindButtonFeedback(container);
@@ -648,8 +658,14 @@ export function renderGroupDetail(
   });
 
   document.getElementById("gd-delete")?.addEventListener("click", async () => {
-    if (!confirm(t("groups_delete_confirm").replace("{name}", group.name)))
-      return;
+    const confirmed = await confirmDialog({
+      icon: "delete",
+      title: t("groups_detail_delete_button"),
+      message: t("groups_delete_confirm").replace("{name}", () => group.name),
+      confirm: t("groups_detail_delete_button"),
+      danger: true,
+    });
+    if (!confirmed) return;
     const btn = document.getElementById("gd-delete") as HTMLButtonElement;
     btn.disabled = true;
     btn.textContent = t("toast_deleting");
