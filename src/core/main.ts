@@ -15,6 +15,10 @@ import { showError } from "../services/errors";
 import { saveLangToAccount } from "../services/lang-sync";
 import { syncPushSubscription } from "../features/notifications";
 import { bindEnterKey } from "../features/enter-key";
+import {
+  applyPendingBirthday,
+  initOpenBirthday,
+} from "../features/open-birthday";
 
 registerSW({ immediate: true });
 bindEnterKey();
@@ -81,6 +85,7 @@ async function routeAuthenticatedUser() {
     renderOnboarding((window as any).__root());
   } else {
     await hideSplash();
+    applyPendingBirthday();
     renderApp();
     checkForUpdate();
     syncPushSubscription(user.id);
@@ -90,6 +95,7 @@ async function routeAuthenticatedUser() {
 async function init() {
   if (authListenerRegistered) return;
   authListenerRegistered = true;
+  initOpenBirthday();
 
   const hashParams = new URLSearchParams(window.location.hash.substring(1));
   const isRecovery = hashParams.get("type") === "recovery";
