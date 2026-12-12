@@ -62,7 +62,7 @@ export function renderApp() {
       /* ── FAB ── */
       #fab-add {
         position: absolute;
-        bottom: 76px;
+        bottom: calc(76px + var(--sab));
         right: 1.25rem;
         width: 52px;
         height: 52px;
