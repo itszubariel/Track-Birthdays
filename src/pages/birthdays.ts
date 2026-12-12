@@ -21,7 +21,6 @@ import {
   animatePageEnter,
   animateSlideUp,
   animateListItems,
-  animateModalIn,
   animateSpotlight,
   bindButtonFeedback,
 } from "../features/animations";
@@ -40,6 +39,11 @@ import type {
   DetailEditValues,
 } from "../core/nav-state";
 import { showError } from "../services/errors";
+import { openWishSheet } from "../features/send-wishes";
+import { bindReminderChips, reminderChips } from "../features/reminders";
+import { confirmDialog } from "../features/confirm-dialog";
+import { bindSavedGiftsCard, savedGiftsCard } from "../features/saved-gifts";
+import { celebrate } from "../features/confetti";
 
 let activeGroupFilter: string = "all";
 let cachedScrollPosition: number = 0;
@@ -55,7 +59,7 @@ function getListCacheKey(): string {
           b.archived ? 1 : 0
         }:${b.wished ? 1 : 0}:${b.wished_at ?? ""}:${b.gift_status ?? ""}:${
           b.avatar_url ?? ""
-        }:${b.notify ? 1 : 0}`,
+        }:${b.notify ? 1 : 0}:${b.reminder_days?.join(",") ?? ""}`,
     )
     .join("|");
   const groups = store.groups
@@ -278,14 +282,19 @@ function birthdayCard(birthday: any, days: number, archived = false): string {
   `;
 }
 
-function spotlightCard(birthday: any, days: number): string {
+function spotlightCard(
+  birthday: any,
+  days: number,
+  slide = false,
+): string {
   const ageStr = ageLine(birthday.date, birthday.type, days);
   const isBirthday = normalizeType(birthday.type) === "birthday";
   const accent = accentFor(birthday.type);
 
   return `
-    <section style="margin-bottom:1.25rem;" data-birthday-id="${birthday.id}">
+    <section style="${slide ? "box-sizing:border-box;padding:0 4px 6px 0;scroll-snap-align:start;" : "margin-bottom:1.25rem;"}" data-birthday-id="${birthday.id}">
       <div style="
+        ${slide ? "box-sizing:border-box;" : ""}
         position:relative;overflow:hidden;
         border-radius:1.5rem;
         background:var(--paper);
@@ -318,7 +327,7 @@ function spotlightCard(birthday: any, days: number): string {
                 : t("birthdays_spotlight_coming")
             }</span>
           </div>
-          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.75rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;line-height:0.95;transition:color 0.3s ease;">${esc(birthday.name)}</h2>
+          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.75rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;line-height:0.95;transition:color 0.3s ease;${slide ? "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;" : ""}">${esc(birthday.name)}</h2>
           ${
             ageStr
               ? `<p style="color:${accent};font-size:0.8rem;font-weight:700;margin:0 0 2px;transition:color 0.3s ease;">${ageStr}</p>`
@@ -338,6 +347,49 @@ function spotlightCard(birthday: any, days: number): string {
       </div>
     </section>
   `;
+}
+
+function spotlightSection(list: any[]): string {
+  if (list.length < 2)
+    return list.map((b) => spotlightCard(b, b.days)).join("");
+  return `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:1.25rem;">
+      <div id="spotlight-scroll" style="flex:1;min-width:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;">
+        ${list.map((b) => spotlightCard(b, b.days, true)).join("")}
+      </div>
+      <div aria-hidden="true" style="display:flex;flex-direction:column;gap:6px;">
+        ${list
+          .map(
+            (_, i) =>
+              `<span data-spotlight-dot style="width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink);background:${i === 0 ? "var(--orange)" : "transparent"};"></span>`,
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+}
+
+function bindSpotlightScroll(container: HTMLElement): void {
+  const scroller = container.querySelector<HTMLElement>("#spotlight-scroll");
+  if (!scroller) return;
+  const cards = [...scroller.querySelectorAll<HTMLElement>("section > div")];
+  const fit = () => {
+    cards.forEach((card) => (card.style.height = ""));
+    const height = Math.max(...cards.map((card) => card.offsetHeight));
+    if (!height) return;
+    cards.forEach((card) => (card.style.height = `${height}px`));
+    scroller.style.height = `${height + 6}px`;
+  };
+  fit();
+  document.fonts.ready.then(fit);
+  scroller.addEventListener("scroll", () => {
+    const index = Math.round(scroller.scrollTop / scroller.clientHeight);
+    container
+      .querySelectorAll<HTMLElement>("[data-spotlight-dot]")
+      .forEach((dot, i) => {
+        dot.style.background = i === index ? "var(--orange)" : "transparent";
+      });
+  });
 }
 
 function groupFilterBtn(id: string, name: string, color: string): string {
@@ -566,6 +618,7 @@ export async function renderBirthdays(
 }
 
 function bindBirthdaysEvents(container: HTMLElement): void {
+  bindSpotlightScroll(container);
   bindGroupFilterEvents(container);
   bindSearchEvent(container);
   bindCardClick(container);
@@ -817,6 +870,9 @@ function renderList(list: HTMLElement, birthdays: any[], archived: any[] = []) {
   }
 
   const spotlight = birthdays.find((b) => b.days <= 7);
+  const spotlights = spotlight
+    ? birthdays.filter((b) => b.days === spotlight.days)
+    : [];
 
   const today = new Date();
   const currentMonth = today.getMonth();
@@ -850,7 +906,7 @@ function renderList(list: HTMLElement, birthdays: any[], archived: any[] = []) {
   ];
 
   list.innerHTML = `
-    ${spotlight ? spotlightCard(spotlight, spotlight.days) : ""}
+    ${spotlightSection(spotlights)}
     ${monthOrder
       .map(
         (m) => `
@@ -882,6 +938,8 @@ function renderList(list: HTMLElement, birthdays: any[], archived: any[] = []) {
         : ""
     }
   `;
+  bindSpotlightScroll(list);
+  if (spotlight?.days === 0) celebrate(`list:${spotlight.id}`);
 }
 
 async function renderOriginPage(
@@ -1147,7 +1205,8 @@ export function renderDetailView(
       </div>
 
       <!-- Notify toggle -->
-      <div class="detail-section-card" style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="detail-section-card" id="notify-card" style="cursor:${birthday.notify !== false ? "pointer" : "default"};">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:8px;">
           <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">notifications</span>
           <span style="font-size:0.88rem;font-weight:700;color:var(--ink);transition:color 0.3s ease;">${t(
@@ -1166,7 +1225,13 @@ export function renderDetailView(
             };transition:left 0.3s ease;"></span>
           </span>
         </label>
+        </div>
+        <div id="reminder-card" style="display:${birthday.notify !== false ? "block" : "none"};">
+          ${reminderChips(birthday)}
+        </div>
       </div>
+
+      ${savedGiftsCard(birthday.id)}
 
       ${
         birthday.notes
@@ -1281,6 +1346,20 @@ export function renderDetailView(
 
       <!-- Action buttons -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+        <button id="send-wishes-btn" style="
+          grid-column:1 / -1;height:50px;
+          background:var(--orange);
+          border:2px solid var(--ink);border-radius:1rem;
+          box-shadow:4px 4px 0 var(--ink);
+          color:var(--on-accent-light);
+          font-weight:800;font-family:'Inter',sans-serif;font-size:0.85rem;
+          cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
+          transition:transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;
+        ">
+          <span class="material-symbols-outlined" style="font-size:1.1rem;">send</span>
+          ${t("wish_button")}
+        </button>
+
         <button id="wished-btn" data-wished="${birthday.wished}" style="
           height:50px;
           background:${birthday.wished ? "var(--lime)" : "var(--paper)"};
@@ -1351,37 +1430,6 @@ export function renderDetailView(
       </div>
 
     </div>
-
-    <!-- Archive confirmation modal -->
-    <div id="archive-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center;padding:1.5rem;">
-      <div style="background:var(--paper);border:3px solid var(--ink);border-radius:1.5rem;box-shadow:8px 8px 0 var(--ink);padding:1.75rem;width:100%;max-width:360px;transition:background-color 0.3s ease, border-color 0.3s ease;">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.6rem;">
-          <span class="material-symbols-outlined" style="color:var(--orange);font-size:1.25rem;font-variation-settings:'FILL' 1;">${
-            birthday.archived ? "unarchive" : "archive"
-          }</span>
-          <h3 style="font-family:'Archivo Black',sans-serif;font-size:1rem;text-transform:uppercase;letter-spacing:-0.04em;color:var(--ink);margin:0;transition:color 0.3s ease;">${
-            birthday.archived
-              ? t("birthdays_detail_unarchive_title")
-              : t("birthdays_detail_archive_title")
-          }</h3>
-        </div>
-        <p style="font-size:0.85rem;color:var(--muted);margin:0 0 1.25rem;line-height:1.55;transition:color 0.3s ease;">${
-          birthday.archived
-            ? t("birthdays_detail_unarchive_desc")
-            : t("birthdays_detail_archive_desc")
-        }</p>
-        <div style="display:flex;gap:8px;">
-          <button id="archive-cancel" style="flex:1;height:44px;background:var(--cream);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);color:var(--muted);font-weight:700;font-family:'Inter',sans-serif;font-size:0.85rem;cursor:pointer;transition:transform 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;">${t(
-            "birthdays_detail_cancel_button",
-          )}</button>
-          <button id="archive-confirm" style="flex:2;height:44px;background:var(--orange);border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);color:var(--on-accent-light);font-weight:900;font-family:'Inter',sans-serif;font-size:0.85rem;cursor:pointer;transition:transform 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;">${
-            birthday.archived
-              ? t("birthdays_detail_unarchive_button")
-              : t("birthdays_detail_archive_button")
-          }</button>
-        </div>
-      </div>
-    </div>
   `;
 
   document.getElementById("back-btn")?.addEventListener("click", async () => {
@@ -1417,21 +1465,46 @@ export function renderDetailView(
     });
   }
 
-  ["gift-ideas-btn", "archive-btn", "delete-btn"].forEach((id) => {
+  [
+    "send-wishes-btn",
+    "gift-ideas-btn",
+    "archive-btn",
+    "delete-btn",
+  ].forEach((id) => {
     const btn = document.getElementById(id) as HTMLButtonElement;
     if (!btn) return;
     const originalColor = btn.style.color;
     const hoverColor = id === "delete-btn" ? "var(--pink)" : "var(--orange)";
+    const primary = id === "send-wishes-btn";
     btn.addEventListener("mouseenter", () => {
-      btn.style.transform = "translate(2px,2px)";
-      btn.style.boxShadow = "2px 2px 0 var(--ink)";
-      btn.style.color = hoverColor;
+      btn.style.transform = primary ? "translate(3px,3px)" : "translate(2px,2px)";
+      btn.style.boxShadow = primary
+        ? "1px 1px 0 var(--ink)"
+        : "2px 2px 0 var(--ink)";
+      btn.style.color = primary ? originalColor : hoverColor;
     });
     btn.addEventListener("mouseleave", () => {
       btn.style.transform = "";
       btn.style.boxShadow = "4px 4px 0 var(--ink)";
       btn.style.color = originalColor;
     });
+  });
+
+  document.getElementById("send-wishes-btn")?.addEventListener("click", () => {
+    const host = container.parentElement;
+    if (!host) return;
+    openWishSheet(
+      host,
+      { name: birthday.name, type: birthday.type },
+      () => {
+        if (
+          !birthday.wished &&
+          !birthday.archived &&
+          daysUntilBirthday(birthday.date) === 0
+        )
+          document.getElementById("wished-btn")?.click();
+      },
+    );
   });
 
   document.getElementById("wished-btn")?.addEventListener("click", async () => {
@@ -1506,6 +1579,10 @@ export function renderDetailView(
     }
   });
 
+  bindReminderChips(birthday);
+  bindSavedGiftsCard(birthday.id);
+  if (days === 0 && !birthday.archived) celebrate(`detail:${birthday.id}`);
+
   const notifyToggle = document.getElementById(
     "notify-toggle",
   ) as HTMLInputElement | null;
@@ -1523,6 +1600,10 @@ export function renderDetailView(
       if (slider)
         slider.style.background = newVal ? "var(--orange)" : "var(--muted)";
       if (knob) knob.style.left = newVal ? "22px" : "2px";
+      const reminderCard = document.getElementById("reminder-card");
+      if (reminderCard) reminderCard.style.display = newVal ? "block" : "none";
+      const notifyCard = document.getElementById("notify-card");
+      if (notifyCard) notifyCard.style.cursor = newVal ? "pointer" : "default";
       updateBirthday(birthday.id, { notify: newVal });
       const { error } = await supabase
         .from("birthdays")
@@ -1549,7 +1630,14 @@ export function renderDetailView(
   document.getElementById("gift-ideas-btn")?.addEventListener("click", () => {
     renderGift(
       container,
-      () => renderDetailView(container, birthday, groups, gen, returnTo),
+      () =>
+        renderDetailView(
+          container,
+          getStore().birthdays.find((b) => b.id === birthday.id) ?? birthday,
+          groups,
+          gen,
+          returnTo,
+        ),
       { parentDetail: detailState },
     );
   });
@@ -1705,22 +1793,28 @@ export function renderDetailView(
       }
     });
 
-  document.getElementById("archive-btn")?.addEventListener("click", () => {
-    const modal = document.getElementById("archive-modal");
-    if (modal) {
-      modal.style.display = "flex";
-      animateModalIn(modal);
-    }
-  });
-  document.getElementById("archive-cancel")?.addEventListener("click", () => {
-    const modal = document.getElementById("archive-modal");
-    if (modal) modal.style.display = "none";
-  });
   document
-    .getElementById("archive-confirm")
+    .getElementById("archive-btn")
     ?.addEventListener("click", async () => {
-      const modal = document.getElementById("archive-modal");
-      if (modal) modal.style.display = "none";
+      const confirmed = await confirmDialog({
+        icon: birthday.archived ? "unarchive" : "archive",
+        title: t(
+          birthday.archived
+            ? "birthdays_detail_unarchive_title"
+            : "birthdays_detail_archive_title",
+        ),
+        message: t(
+          birthday.archived
+            ? "birthdays_detail_unarchive_desc"
+            : "birthdays_detail_archive_desc",
+        ),
+        confirm: t(
+          birthday.archived
+            ? "birthdays_detail_unarchive_button"
+            : "birthdays_detail_archive_button",
+        ),
+      });
+      if (!confirmed) return;
       const btn = document.getElementById("archive-btn") as HTMLButtonElement;
       const originalText = birthday.archived
         ? t("birthdays_detail_unarchive_button")
@@ -1774,8 +1868,17 @@ export function renderDetailView(
     });
 
   document.getElementById("delete-btn")?.addEventListener("click", async () => {
-    if (!confirm(t("birthdays_delete_confirm").replace("{name}", birthday.name)))
-      return;
+    const confirmed = await confirmDialog({
+      icon: "delete",
+      title: t("birthdays_detail_delete_button"),
+      message: t("birthdays_delete_confirm").replace(
+        "{name}",
+        () => birthday.name,
+      ),
+      confirm: t("birthdays_detail_delete_button"),
+      danger: true,
+    });
+    if (!confirmed) return;
     const btn = document.getElementById("delete-btn") as HTMLButtonElement;
     btn.disabled = true;
     btn.textContent = t("toast_deleting");
