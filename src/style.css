@@ -171,3 +171,17 @@ body {
     display: none;
   }
 }
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+label,
+#notify-card,
+.group-card,
+[data-birthday-id],
+[data-group-id] {
+  -webkit-user-select: none;
+  user-select: none;
+}
