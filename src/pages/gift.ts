@@ -7,6 +7,36 @@ import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type { PageName, DetailSubview, GiftSubview } from "../core/nav-state";
 import { esc } from "../utils/utils";
 import { apiPost } from "../services/api";
+import { giftPrompt } from "../services/prompts";
+import {
+  isGiftSaved,
+  toggleSavedGift,
+  type SavedGift,
+} from "../features/saved-gifts";
+
+function bindSaveButtons(
+  results: HTMLElement,
+  birthdayId: string,
+  ideas: SavedGift[],
+): void {
+  results
+    .querySelectorAll<HTMLButtonElement>("[data-save-gift]")
+    .forEach((button) => {
+      const idea = ideas[Number(button.dataset.saveGift)];
+      const paint = (saved: boolean) => {
+        button.setAttribute("aria-pressed", String(saved));
+        button.style.background = saved ? "var(--lime)" : "var(--paper)";
+        button.style.color = saved ? "var(--on-accent-dark)" : "var(--ink)";
+        button.innerHTML = `<span class="material-symbols-outlined" style="font-size:0.95rem;font-variation-settings:'FILL' ${saved ? 1 : 0};">bookmark</span>${t(saved ? "saved_gifts_saved" : "saved_gifts_save")}`;
+      };
+      paint(isGiftSaved(birthdayId, idea.name));
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        paint(await toggleSavedGift(birthdayId, idea));
+        button.disabled = false;
+      });
+    });
+}
 
 export function renderGift(
   container: HTMLElement,
@@ -291,18 +321,15 @@ export function renderGift(
     `;
 
       try {
-        const prompt = `You are a thoughtful gift advisor. Suggest 6 specific, creative, and practical gift ideas for the following person:
-
-Who: ${person || "someone special"}
-Relationship: ${relationship}
-Interests: ${interests}
-Dislikes: ${dislikes || "none mentioned"}
-Budget: ${budget}
-
-Return ONLY a JSON array of exactly 6 gift ideas. Each item should be an object with "name" (short gift name) and "reason" (one sentence why it's perfect for them). No other text, just the JSON array. Write the "name" and "reason" values in ${languages.find((l) => l.code === getLang())?.name ?? "English"}, keeping the JSON keys in English.
-
-Example format:
-[{"name":"Gift name","reason":"Why it suits them perfectly."}]`;
+        const prompt = giftPrompt({
+          person,
+          relationship,
+          interests,
+          dislikes,
+          budget,
+          language:
+            languages.find((l) => l.code === getLang())?.name ?? "English",
+        });
 
         const response = await apiPost("/api/groq", { prompt });
 
@@ -332,9 +359,10 @@ Example format:
                 (idea, i) => `
               <div class="gift-result-card">
                 <div class="gift-result-num">${i + 1}</div>
-                <div>
+                <div style="flex:1;min-width:0;">
                   <p style="font-size:0.88rem;font-weight:700;color:var(--ink);margin:0 0 3px;transition:color 0.3s ease;">${esc(idea.name)}</p>
                   <p style="font-size:0.78rem;color:var(--muted);margin:0;line-height:1.55;transition:color 0.3s ease;">${esc(idea.reason)}</p>
+                  ${parentDetail ? `<button type="button" data-save-gift="${i}" style="margin-top:8px;display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);padding:0.35rem 0.8rem;font-family:'Inter',sans-serif;font-size:0.74rem;font-weight:700;cursor:pointer;"></button>` : ""}
                 </div>
               </div>
             `,
@@ -343,6 +371,7 @@ Example format:
           </div>
         </div>
       `;
+        if (parentDetail) bindSaveButtons(resultsEl, parentDetail.birthdayId, ideas);
       } catch {
         resultsEl.innerHTML = `<p style="color:var(--pink);text-align:center;padding:1rem;font-size:0.88rem;font-weight:600;">${t(
           "gift_error",
