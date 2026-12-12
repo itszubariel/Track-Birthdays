@@ -52,8 +52,12 @@ function isReminderTime(profile: {
 
 function getNotificationMessage(name: string, days: number, type?: string) {
   const isBirthday = !type || type === "birthday";
-  const eventWord = isBirthday ? "birthday" : "anniversary";
-  const icon = isBirthday ? "🎂" : "💍";
+  const eventWord = isBirthday
+    ? "birthday"
+    : type === "anniversary"
+      ? "anniversary"
+      : "special day";
+  const icon = isBirthday ? "🎂" : type === "anniversary" ? "💍" : "🎉";
   if (days === 0)
     return {
       title: `${icon} It's ${name}'s ${eventWord}!`,
@@ -68,6 +72,11 @@ function getNotificationMessage(name: string, days: number, type?: string) {
     return {
       title: `📅 ${name}'s ${eventWord} in a week`,
       body: `${name}'s ${eventWord} is in 7 days, plan ahead!`,
+    };
+  if (days === 14 || days === 30)
+    return {
+      title: `📅 ${name}'s ${eventWord} in ${days === 14 ? "2 weeks" : "30 days"}`,
+      body: `${name}'s ${eventWord} is in ${days} days, time to plan!`,
     };
   return null;
 }
@@ -124,6 +133,7 @@ async function sendFCMNotification(
   token: string,
   title: string,
   body: string,
+  birthdayId: string,
 ): Promise<void> {
   const sa = await getFCMServiceAccount();
   const accessToken = await getFCMAccessToken();
@@ -140,7 +150,7 @@ async function sendFCMNotification(
         message: {
           token,
           notification: { title, body },
-          data: { title, body },
+          data: { title, body, birthdayId },
           android: {
             priority: "high",
             notification: { channel_id: "birthdays" },
@@ -185,7 +195,7 @@ Deno.serve(async (req) => {
 
     const days = daysUntil(birthday.date, birthday.profiles?.timezone);
     const msg = getNotificationMessage(birthday.name, days, birthday.type);
-    if (!msg) {
+    if (!msg || !(birthday.reminder_days ?? [7, 1, 0]).includes(days)) {
       console.log(`No notification needed for ${birthday.id}`);
       continue;
     }
@@ -223,10 +233,14 @@ Deno.serve(async (req) => {
             sub.subscription.token,
             msg.title,
             msg.body,
+            birthday.id,
           );
           console.log("Sent FCM to", birthday.id);
         } else {
-          await webpush.sendNotification(sub.subscription, JSON.stringify(msg));
+          await webpush.sendNotification(
+            sub.subscription,
+            JSON.stringify({ ...msg, birthdayId: birthday.id }),
+          );
           console.log("Sent web push to", birthday.id);
         }
       } catch (err: any) {
