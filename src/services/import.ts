@@ -17,6 +17,8 @@ export interface BackupBirthday {
   avatar_url?: string | null;
   gift_status?: string | null;
   notify?: boolean;
+  reminder_days?: number[] | null;
+  saved_gifts?: { name: string; reason: string }[] | null;
 }
 
 export interface BackupPayload {
@@ -180,6 +182,17 @@ export async function importBackup(
       avatar_url: typeof b.avatar_url === "string" ? b.avatar_url : null,
       gift_status: typeof b.gift_status === "string" ? b.gift_status : null,
       notify: b.notify !== false,
+      reminder_days: Array.isArray(b.reminder_days)
+        ? b.reminder_days.filter((d) => [30, 14, 7, 1, 0].includes(d))
+        : null,
+      saved_gifts: Array.isArray(b.saved_gifts)
+        ? b.saved_gifts
+            .filter(
+              (g) =>
+                typeof g?.name === "string" && typeof g?.reason === "string",
+            )
+            .slice(0, 30)
+        : null,
     };
     rows.push(row);
   }
