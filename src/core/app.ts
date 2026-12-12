@@ -188,8 +188,10 @@ function bindNav(): void {
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       animateNavTab(btn as HTMLElement);
-      if (isInSubView) captureSubviewValues(currentPage);
-      currentPage = (btn as HTMLElement).dataset.page as Page;
+      const page = (btn as HTMLElement).dataset.page as Page;
+      if (page === currentPage) clearSubviewStack(page);
+      else if (isInSubView) captureSubviewValues(currentPage);
+      currentPage = page;
       renderApp();
     });
   });
