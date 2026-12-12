@@ -10,16 +10,17 @@
 [![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](#)
 [![Groq AI](https://img.shields.io/badge/Groq%20AI-orange?style=flat-square)](#)
 
-Track Birthdays is a fully-featured Progressive Web App (PWA) and native Android platform completely redesigned from the ground up. It trades standard glassmorphism gradients for a sharp, loud **Neobrutalist Design System** emphasizing extreme readability, tactile interaction feedback, and robust functionality.
+Track Birthdays remembers birthdays and anniversaries, reminds you before they arrive, and helps you with what to say and what to get. It runs as a Progressive Web App (PWA) and a native Android app, with a sharp, loud **Neobrutalist** design.
 
 - **Web App:** [app.trackbds.zubs.me](https://app.trackbds.zubs.me)
+- **Android APK:** [Download the latest version](https://apk.trackbds.zubs.me/latest)
 - **Landing Page:** [trackbirthdays.zubs.me](https://trackbirthdays.zubs.me)
 
 ---
 
 ## The Neobrutalist UI/UX
 
-The v1.7.0 overhaul establishes a solid, high-contrast aesthetic modeled after print design:
+A solid, high-contrast look modeled after print design:
 
 - **Ink-Shadow Aesthetics:** Every card, button, and popup features a flat `4px 4px 0` pitch-black ink shadow on a cream-colored paper background.
 - **Thick Borders:** Components are bounded by thick ink borders to define a robust and modern outline.
@@ -31,46 +32,50 @@ The v1.7.0 overhaul establishes a solid, high-contrast aesthetic modeled after p
 
 ---
 
-## Core Features
+## Features
 
-### Advanced Birthday Engine
+### Birthdays & Anniversaries
 
-- **Passed/Upcoming Partitioning:** Birthday lists are intelligently partitioned. Passed entries dynamically sink to the bottom, ensuring immediate visibility of upcoming dates.
-- **Calendar Matrix:** Rolling 12-month calendar featuring custom birthday indicators (up to 3 avatar bubbles per day) and a swipe-up neobrutalist bottom sheet.
-- **Group Filtering:** Color-code your contacts with a full-color hex picker and filter lists on-the-fly.
+- **Today's Spotlight:** Confetti on the big day, and swipe between everyone celebrating.
+- **Upcoming First:** Passed dates sink to the bottom of the list.
+- **Calendar:** A rolling 12-month view with photo bubbles on each date.
+- **Groups:** Color-code people and filter the list.
 
-### Groq AI Gift Ideas
+### Send Wishes
 
-- Stuck on a gift? Integrated serverless functions stream suggestions directly from **Groq AI**, personalizing suggestions by age, zodiac sign, group association, and specific preferences.
+- Write a message or let AI draft one, then share it through any app. The person is marked as wished.
 
-### Bulletproof Push Notifications
+### Gift Ideas
 
-- Supports reminders on the day, 1 day prior, 7 days prior, or up to 30 days ahead at a time you choose (interpreted in your local time).
-- **PWA/Web:** High-reliability Web Push Protocol.
-- **Android:** Native Capacitor implementation with foreground event dispatch and custom Android notification channels.
-- **Granular Mute:** Disable notifications for specific entries without turning off overall system updates.
+- AI suggestions based on interests, dislikes, relationship and budget, in your language.
+- Save the ones you like to a person and find them on their page.
 
-### Instant Multi-Language Support
+### Reminders
 
-- Translated natively across **8 languages** with instant hot-swapping:
-  - English, Spanish, French, German, Danish, Japanese, Korean, and Chinese.
-- Adaptive date-formatting and calendar labels that automatically match local locale standards.
+- Choose for each person: 30 days, 2 weeks, 1 week or 1 day before, or on the day.
+- Arrive at the time you pick, in your local time.
+- Tapping a reminder opens that person.
+- Web Push on the web app, native notifications on Android.
+- Mute any entry without turning off the rest.
 
-### Data Sovereignty
+### Languages
 
-- **ICS Export:** Download active calendars as standard recurring `.ics` files.
-- **JSON Portability:** Instant backups containing all birthdays and custom color-coded groups.
+- **8 languages:** English, Spanish, French, German, Danish, Japanese, Korean and Chinese, with matching date formats.
+
+### Your Data
+
+- **Sign in** with email or Google.
+- **ICS Export:** Download your calendar as a recurring `.ics` file.
+- **JSON Backup:** Export and import your birthdays and groups.
 
 ---
 
 ## Technical Overview
 
-Track Birthdays is built on a modern, decoupled cloud architecture designed for high availability and zero cold-start delay.
-
-- **Frontend Core:** Single Page Application (SPA) compiled using Vite and TypeScript, running fully client-side with dynamic asset caching.
-- **Native Shell:** Built using Capacitor to interface directly with native Android SDKs, including push receiver hooks and native sharing mechanics.
-- **Data Tier:** Supabase Postgres instances running with Row Level Security (RLS) policies to secure individual user spaces.
-- **Serverless Layer:** Vercel API routes hosting Groq AI endpoints and account-deletion workflows.
+- **Frontend:** TypeScript and Vite, with no UI framework.
+- **Android:** Capacitor, for push notifications and native sharing.
+- **Data:** Supabase (Postgres with Row Level Security, Auth, Storage).
+- **Server:** A Supabase Edge Function sends reminders, and Vercel API routes handle AI requests (Groq) and account deletion.
 
 ---
 
