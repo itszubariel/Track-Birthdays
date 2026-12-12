@@ -14,6 +14,8 @@ export interface Birthday {
   avatar_url: string | null;
   gift_status: string | null;
   notify: boolean;
+  reminder_days?: number[] | null;
+  saved_gifts?: { name: string; reason: string }[] | null;
   groups: { name: string; color: string } | null;
 }
 
