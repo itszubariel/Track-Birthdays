@@ -4,86 +4,165 @@ All notable changes to Track Birthdays will be documented here.
 
 ---
 
+## [1.11.0] - 2026-12-14
+
+### Major: A New Website
+
+The whole website has been redesigned, with something to play with on the home page and a new look on every other page.
+
+#### Home Page
+
+- **New hero**: a phone that tilts with your cursor, stickers you can drag around, sparkles that follow you and confetti when you tap the cake
+- **Scrolling ribbons** that speed up as you scroll
+- **Toy box**: grab the pieces and throw them around, or shake the whole thing
+- **Balloons** you can pop
+- **Birthday countdown**: pick any date to watch a live countdown, with the age they're turning
+- **Feature cards with small demos**, such as filtering groups and a wish typing itself out
+- Stats count up as they come into view, the three "how it works" steps stack as you scroll, and confetti goes off at the download section
+
+#### Every Page
+
+- **New navigation bar** with a sliding highlight, matching the page you're on
+- **New mobile menu** that stops the page scrolling behind it
+- **New footer** in the opposite colour of the theme, with a big TRACK BIRTHDAYS sign-off
+- Custom cursor, scroll progress bar, a wipe when switching between light and dark, and an opening curtain
+- Addresses no longer pick up a `#` when you jump to a section
+
+#### Other Pages
+
+- **All redesigned** with a colourful header card and a side panel
+- **Help Center**: search the questions
+- **Changelog**: filter by type, collapse entries, jump to any version and grab the latest download
+- **Legal pages**: a contents list that follows along
+- **Contact and Brand Assets**: copy the support email or any colour with one tap
+
+---
+
+### Christmas Theme
+
+- **In the app and on the website**: a Santa hat on the logo, falling snow, string lights, snow on the cards and festive colours
+- **Little extras**: a candy cane loading bar, a tree and snowman in the footer, baubles instead of balloons and a holiday greeting
+- **Your choice**: turn it off in your profile on the app, where the snow has its own switch, or in the footer on the website
+- **Brand Assets** has a new section with the Christmas icon, Santa hat and colours
+
+---
+
+### App
+
+- **Group members**: open a group to see everyone in it, sorted by whose birthday comes first
+- **Empty home screen**: buttons to add a birthday or import your contacts straight away
+- **Tab bar**: a sliding highlight shows which tab you're on
+
+---
+
+### Internal
+
+- One seasonal theme system shared by the app and the website, so a new theme is a small file plus its stylesheet
+- The default theme is set in `landing/season.json`; the Android app also checks it when it opens
+- AI API routes and page addresses now work when running the project locally
+
+---
+
 ## [1.10.0] - 2026-12-12
 
-### New
+### Major: Wishes, Reminders and Saved Gifts
 
-- Send wishes from a birthday: write your own or let AI draft it, then share it
-- Choose when you're reminded for each person, from 30 days before to the day itself
-- Save gift ideas to a person and find them on their page
-- Tapping a reminder opens that person
-- Confetti on the big day, and swipe between everyone celebrating today
+- **Send wishes**: a new button on every birthday opens a ready-made message you can edit
+- **Write with AI**: get a short, natural message in your language that suits a birthday, anniversary or other day
+- Share it through any app, or copy it on the web; sending on the day marks the person as wished
+- **Reminders per person**: choose 30 days, 2 weeks, 1 week or 1 day before, or on the day
+- **Saved gift ideas**: save the ones you like to a person, find them on their page and keep them in your backup
+- **Open from a reminder**: tapping a notification now takes you straight to that person
+- **Big day**: confetti when it's someone's birthday, and swipe between everyone celebrating today
 
-### Improvements
+### Improved
 
-- Better gift ideas that fit the budget and interests
-- All confirmation popups now look the same and stay centred
-- Tapping the current tab takes you back to its main page
+- **Better gift ideas**: real things within your budget that cover all their interests, avoid their dislikes and include a rough price
+- **Confirmation popups**: all match the app now and stay centred
+- **Tab bar**: tapping the tab you're on takes you back to its main page
 
-### Fixes
+### Fixed
 
-- The add button no longer sits under the bottom bar
-- Fixed the group colour picker on iOS
+- The add button no longer sits under the bottom bar on phones with a gesture area
+- The group colour picker now opens on iOS
 - No more blue flash when you tap things
+
+### Website
+
+- The app's icon now sits next to the name in the website's top bar, which also fits small phones better
+- Help Center and Privacy Policy updated for per-person reminders, with links that point to the web app
 
 ---
 
 ## [1.9.1] - 2026-12-12
 
-### Translations
+### Major: Translations Filled In
 
-- The delete confirmation, appearance settings and group name label are now translated
-- Gift ideas are written in your language
-- The app name, website statistics and Privacy Policy are now translated
+- **In the app**: the delete confirmation, appearance settings, group name label and app name are now translated
+- Gift ideas are now written in your language
+- **On the website**: the statistics and Privacy Policy are translated
 
 ### Reminders
 
-- Reminders stay at your chosen time when the clocks change
-- If you never picked a time, reminders now arrive at 9:00 your time
+- **Clock changes**: reminders stay at your chosen time when daylight saving starts or ends
+- **Default time**: if you never picked one, reminders now arrive at 9:00 your time
 
 ### Sign-up & Messages
 
-- A clear "Check your email" screen after signing up, and a show-password button on the confirm field
-- Error messages now say what went wrong, and saves are only reported once they succeed
-- Press Enter to submit forms
+- **Check your email**: a clear screen after signing up shows where the link went, and takes you back with your email filled in
+- **Passwords**: a show-password button on the confirm field too, and a message if the email already has an account
+- **Clearer errors**: messages say what went wrong, such as no connection, too many attempts or a weak password
+- **Honest confirmations**: saves are only reported once they've actually succeeded
+- Press Enter to submit forms, from log in to adding a birthday or generating gift ideas
 
-### Fixes
+### Fixed
 
-- Fixed gift ideas not working
-- Fixed grey bars on Android and a cut-off screen on smaller laptops
+- Gift ideas work again
+- Grey bars on Android are gone and the system bars now follow light or dark mode
+- No more cut-off screen on smaller laptops, and the website's header fits small phones
 - The New Group popup closes when you tap outside it
-- Deleting a birthday or group now deletes its photo
-- Security updates to the Android app and server logs no longer record names
+- Deleting a birthday or group now deletes its photo too
+
+### Privacy & Security
+
+- Security updates to the Android app
+- Server logs no longer record names
+- The Privacy Policy now spells out what is collected and which services handle it
 
 ---
 
 ## [1.9.0] - 2026-12-08
 
-### Sign-in & Account
+### Major: Sign-in & Account
 
-- Continue with Google: sign in with one tap, with your name and profile picture filled in. If you already have an account with the same email, you get that account
-- Choose your language right on the login, sign-up and password reset screens
-- Change your email from Profile, confirmed with a link sent to the new address
-- Redesigned account emails that match the look of the app
+- **Continue with Google**: sign in with one tap, with your name and profile picture filled in
+- **Same email, same account**: if you already signed up with that address, Google opens that account
+- **Language before login**: pick it on the login, sign-up and password reset screens without losing what you've typed
+- Change your email from Profile, confirmed with a link sent to the new address; the old one works until then
+- Account emails have been redesigned to match the app
 
 ### Notifications
 
-- Fixed Android reminders never arriving even though notifications showed as enabled. Tapping Enable again now repairs the connection
-- Reminders now pop up in their own Birthday Notifications category, and a failed setup tells you why
-- The 7-day, 1-day and same-day reminders now follow your time zone
+- **Android reminders arrive again**: they could fail to show even though notifications looked enabled, and tapping Enable repairs it
+- **Own category**: reminders pop up under Birthday Notifications, at high priority
+- Failed setup explains itself, for example when notifications are blocked in your phone or browser
+- The 7-day, 1-day and same-day reminders follow your time zone
 - Signing out stops that device receiving the account's reminders
 
 ### Security & Fixes
 
 - Stronger protection for accounts and personal data
-- Fixed onboarding showing up again after it was skipped or finished
-- Fixed account deletion, backup export on Android with non-Latin names, and the Terms and Privacy links
-- The calendar now updates when a name, date or photo changes
+- Deleting your account now removes your photos, birthdays, groups and notification sign-ups
+- Onboarding no longer comes back after you skip or finish it
+- Backup export works on Android with non-Latin names, and the Terms and Privacy links open
+- The calendar updates as soon as a name, date or photo changes
+- Anniversaries and events show the right date label and pink accent while you add or edit them
 
-### App Icon & Website
+### App Icon, Website & AI
 
-- New Android icon that fills its shape, supports themed icons, and has a proper status bar icon
-- Updated Help Center, home page, Terms and Privacy Policy
+- New Android icon that fills its shape, supports themed icons and has a proper status bar icon
+- Help Center, home page, Terms and Privacy Policy updated, with new answers about Google sign-in and changing your email
+- Gift ideas moved to a newer AI model
 
 ---
 
