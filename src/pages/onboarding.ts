@@ -12,41 +12,41 @@ export interface SlideConfig {
 
 function getSlides(): SlideConfig[] {
   return [
-  {
-    icon: "cake",
-    title: t("onboarding_slide0_title"),
-    description: t("onboarding_slide0_desc"),
-    accent: "--orange",
-    accentDark: "--on-accent-light",
-  },
-  {
-    icon: "calendar_month",
-    title: t("onboarding_slide1_title"),
-    description: t("onboarding_slide1_desc"),
-    accent: "--pink",
-    accentDark: "--on-accent-light",
-  },
-  {
-    icon: "group",
-    title: t("onboarding_slide2_title"),
-    description: t("onboarding_slide2_desc"),
-    accent: "--lime",
-    accentDark: "--on-accent-dark",
-  },
-  {
-    icon: "redeem",
-    title: t("onboarding_slide3_title"),
-    description: t("onboarding_slide3_desc"),
-    accent: "--blue",
-    accentDark: "--on-accent-dark",
-  },
-  {
-    icon: "notifications_active",
-    title: t("onboarding_slide4_title"),
-    description: t("onboarding_slide4_desc"),
-    accent: "--orange",
-    accentDark: "--on-accent-light",
-  },
+    {
+      icon: "cake",
+      title: t("onboarding_slide0_title"),
+      description: t("onboarding_slide0_desc"),
+      accent: "--orange",
+      accentDark: "--on-accent-light",
+    },
+    {
+      icon: "calendar_month",
+      title: t("onboarding_slide1_title"),
+      description: t("onboarding_slide1_desc"),
+      accent: "--pink",
+      accentDark: "--on-accent-light",
+    },
+    {
+      icon: "group",
+      title: t("onboarding_slide2_title"),
+      description: t("onboarding_slide2_desc"),
+      accent: "--lime",
+      accentDark: "--on-accent-dark",
+    },
+    {
+      icon: "redeem",
+      title: t("onboarding_slide3_title"),
+      description: t("onboarding_slide3_desc"),
+      accent: "--blue",
+      accentDark: "--on-accent-dark",
+    },
+    {
+      icon: "notifications_active",
+      title: t("onboarding_slide4_title"),
+      description: t("onboarding_slide4_desc"),
+      accent: "--orange",
+      accentDark: "--on-accent-light",
+    },
   ];
 }
 
