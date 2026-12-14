@@ -10,7 +10,12 @@ import {
   getMonthName,
   parseStoredDate,
 } from "../utils/utils";
-import { importBirthdays, importBackup } from "../services/import";
+import {
+  buildCandidates,
+  importBirthdays,
+  importBackup,
+} from "../services/import";
+import { readContactsWithBirthdays } from "../services/contacts";
 import type { BackupBirthday } from "../services/import";
 import { showError } from "../services/errors";
 
@@ -26,6 +31,27 @@ function formatDate(dateStr: string): string {
   const { month, day, year } = parseStoredDate(dateStr);
   const base = `${getMonthName(month)} ${day}`;
   return year ? `${base}, ${year}` : base;
+}
+
+export async function importFromContacts(
+  container: HTMLElement,
+  gen: number,
+  returnTo: PageName,
+): Promise<void> {
+  try {
+    const people = await readContactsWithBirthdays();
+    const candidates = buildCandidates(
+      people.map((p) => ({ name: p.name, date: p.birthday })),
+    );
+    renderImport(container, gen, { mode: "contacts", returnTo, candidates });
+  } catch (err) {
+    if (err instanceof Error && err.message === "no-file") return;
+    const denied = err instanceof Error && err.message === "permission-denied";
+    showToast(
+      t(denied ? "toast_permission_denied" : "toast_import_failed"),
+      "error",
+    );
+  }
 }
 
 export function renderImport(
