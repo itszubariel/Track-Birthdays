@@ -1,0 +1,122 @@
+.season-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#phone-shell > .season-layer {
+  position: absolute;
+}
+
+.season-layer span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  opacity: 0.75;
+  animation: season-fall linear infinite;
+}
+
+.season-layer i {
+  display: block;
+  animation: season-sway ease-in-out infinite alternate;
+}
+
+.season-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes season-fall {
+  from {
+    transform: translateY(-4%);
+  }
+  to {
+    transform: translateY(104%);
+  }
+}
+
+@keyframes season-sway {
+  from {
+    transform: translateX(-14px) rotate(-18deg);
+  }
+  to {
+    transform: translateX(14px) rotate(22deg);
+  }
+}
+
+[data-season] .nav-logo,
+[data-season] .auth-logo,
+[data-season] .season-mark,
+[data-season] #splash-icon-wrap {
+  position: relative;
+}
+
+[data-season] .nav-logo::after,
+[data-season] .auth-logo::after,
+[data-season] .season-mark::after,
+[data-season] #splash-icon-wrap::after,
+[data-season] .intro span::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: -9px;
+  width: 30px;
+  height: 30px;
+  background: var(--season-hat) center / contain no-repeat;
+  rotate: -18deg;
+  pointer-events: none;
+}
+
+[data-season] #splash-icon-wrap::after,
+[data-season] .intro span::after {
+  top: -34px;
+  left: -24px;
+  width: 70px;
+  height: 70px;
+}
+
+[data-season] .nav-inner .nav-logo::after {
+  top: -17px;
+  left: -10px;
+  width: 38px;
+  height: 38px;
+}
+
+@keyframes season-blink {
+  50% {
+    filter: brightness(1.35) saturate(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-season] nav::after,
+  [data-season] #page-content header::after {
+    animation: none !important;
+  }
+}
+
+[data-season] .app-bar .season-mark::after {
+  top: -9px;
+  left: -7px;
+  width: 17px;
+  height: 17px;
+}
+
+[data-season] footer .footer-brand-name {
+  position: relative;
+  width: fit-content;
+}
+
+[data-season] footer .footer-brand-name::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: -13px;
+  width: 30px;
+  height: 30px;
+  background: var(--season-hat) center / contain no-repeat;
+  rotate: -20deg;
+}
