@@ -1,8 +1,22 @@
 import { defineConfig } from "vite";
 import { resolve } from "path";
+import vercel from "./vercel.json";
 
 export default defineConfig({
   root: ".",
+  plugins: [
+    {
+      name: "vercel-rewrites",
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          const path = req.url?.split("?")[0];
+          const rewrite = vercel.rewrites.find((r) => r.source === path);
+          if (rewrite) req.url = rewrite.destination;
+          next();
+        });
+      },
+    },
+  ],
   build: {
     outDir: "dist",
     rollupOptions: {
