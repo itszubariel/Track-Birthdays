@@ -173,7 +173,11 @@ export async function importBackup(
       user_id: userId,
       name: b.name.trim(),
       date: b.date,
-      type: typeof b.type === "string" && (b.type === "anniversary" || b.type === "other") ? b.type : "birthday",
+      type:
+        typeof b.type === "string" &&
+        (b.type === "anniversary" || b.type === "other")
+          ? b.type
+          : "birthday",
       group_id: groupId,
       notes: typeof b.notes === "string" && b.notes ? b.notes : null,
       archived: !!b.archived,
