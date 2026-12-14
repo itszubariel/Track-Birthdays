@@ -19,6 +19,8 @@ import {
   applyPendingBirthday,
   initOpenBirthday,
 } from "../features/open-birthday";
+import { initSeason, refreshDefault } from "../../landing/ts/season";
+import { getLang } from "../services/i18n";
 
 registerSW({ immediate: true });
 bindEnterKey();
@@ -46,6 +48,10 @@ if (Capacitor.isNativePlatform()) {
   `;
 }
 (window as any).__root = () => document.getElementById("phone-screen")!;
+
+initSeason(document.getElementById("phone-shell") ?? document.body, getLang);
+if (Capacitor.isNativePlatform())
+  refreshDefault("https://app.trackbds.zubs.me/season.json");
 
 showSplash();
 
