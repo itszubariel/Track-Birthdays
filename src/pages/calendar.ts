@@ -342,7 +342,9 @@ function renderMonthGrid(month: number, year: number, today: Date): string {
                       .map((b) => {
                         const color = getLetterColor(b.name);
                         return b.avatar_url
-                          ? `<div style="width:7px;height:7px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid var(--ink);"><img src="${esc(b.avatar_url)}" style="width:100%;height:100%;object-fit:cover;" /></div>`
+                          ? `<div style="width:7px;height:7px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid var(--ink);"><img src="${esc(
+                              b.avatar_url,
+                            )}" style="width:100%;height:100%;object-fit:cover;" /></div>`
                           : `<div style="width:7px;height:7px;border-radius:50%;background:${color};border:1px solid var(--ink);flex-shrink:0;"></div>`;
                       })
                       .join("")}
@@ -481,7 +483,9 @@ function showBirthdaySheet(container: HTMLElement, date: Date, gen: number) {
           .map((b) => {
             const color = getLetterColor(b.name);
             const avatarInner = b.avatar_url
-              ? `<img src="${esc(b.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+              ? `<img src="${esc(
+                  b.avatar_url,
+                )}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
               : `<span style="font-family:'Inter',sans-serif;font-weight:800;font-size:0.75rem;">${esc(
                   getInitials(b.name),
                 )}</span>`;
@@ -492,7 +496,9 @@ function showBirthdaySheet(container: HTMLElement, date: Date, gen: number) {
                   ${avatarInner}
                 </div>
                 <div>
-                  <h4 style="font-weight:700;color:var(--ink);font-size:0.9rem;margin:0 0 2px;transition:color 0.3s ease;">${esc(b.name)}</h4>
+                  <h4 style="font-weight:700;color:var(--ink);font-size:0.9rem;margin:0 0 2px;transition:color 0.3s ease;">${esc(
+                    b.name,
+                  )}</h4>
                   <p style="color:var(--muted);font-size:0.72rem;margin:0;transition:color 0.3s ease;">${getZodiac(
                     b.date,
                   )}</p>
