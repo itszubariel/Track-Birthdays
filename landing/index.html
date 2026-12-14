@@ -1,676 +1,732 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="site_title">
-      Track Birthdays | Never forget a birthday again!
-    </title>
-    <meta name="description" content="Never forget a birthday again. Track Birthdays is a free birthday and anniversary reminder for web and Android, with notifications, groups and AI gift ideas." />
-    <meta property="og:title" content="Track Birthdays" />
-    <meta
-      property="og:description"
-      content="Track Birthdays is a simple app to help you never forget a birthday again. Add your friends and family members, set reminders, and stay organized."
-    />
-    <meta property="og:image" content="/assets/logo.png" />
-    <meta property="og:url" content="https://trackbirthdays.zubs.me" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Track Birthdays" />
-    <meta name="theme-color" content="#ffb3b0" />
-    <meta name="author" content="Zubariel" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://app.trackbds.zubs.me/icons/icon.png"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="site_title">
+    Track Birthdays | Never forget a birthday again!
+  </title>
+  <meta name="description"
+    content="Never forget a birthday again. Track Birthdays is a free birthday and anniversary reminder for web and Android, with notifications, groups and AI gift ideas." />
+  <meta property="og:title" content="Track Birthdays" />
+  <meta property="og:description"
+    content="Track Birthdays is a simple app to help you never forget a birthday again. Add your friends and family members, set reminders, and stay organized." />
+  <meta property="og:image" content="/assets/logo.png" />
+  <meta property="og:url" content="https://trackbirthdays.zubs.me" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Track Birthdays" />
+  <meta name="theme-color" content="#ffb3b0" />
+  <meta name="author" content="Zubariel" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <script>
-      (function () {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        const theme = stored || (prefersDark ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
-    </script>
+  <link rel="icon" type="image/png" href="https://app.trackbds.zubs.me/icons/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
 
-    <link rel="stylesheet" href="css/index.css" />
-  </head>
+  <script>
+    (function () {
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      const theme = stored || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 
-  <body>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      style="display: none"
-      aria-hidden="true"
-    >
-      <symbol
-        id="icon-cake"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
+  <link rel="stylesheet" href="css/index.css" />
+  <script>
+    if (
+      performance.getEntriesByType("navigation")[0]?.type !== "reload" &&
+      document.referrer.startsWith(location.origin)
+    )
+      document.documentElement.classList.add("no-intro");
+  </script>
+  <link rel="stylesheet" href="css/intro.css" />
+</head>
+
+<body>
+  <div class="intro" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
         <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
         <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
-        <path d="M2 21h20" />
-        <path d="M7 8v2" />
-        <path d="M12 8v2" />
-        <path d="M17 8v2" />
-        <path d="M7 4h0.01" />
-        <path d="M12 4h0.01" />
-        <path d="M17 4h0.01" />
-      </symbol>
+        <path d="M2 21h20M7 8v2M12 8v2M17 8v2M7 4h.01M12 4h.01M17 4h.01" />
+      </svg></span>
+  </div>
+  <div class="intro" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <use href="#icon-cake" />
+      </svg></span>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+    <symbol id="icon-cake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+      <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+      <path d="M2 21h20" />
+      <path d="M7 8v2" />
+      <path d="M12 8v2" />
+      <path d="M17 8v2" />
+      <path d="M7 4h0.01" />
+      <path d="M12 4h0.01" />
+      <path d="M17 4h0.01" />
+    </symbol>
 
-      <symbol
-        id="icon-bell"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-      </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+    </symbol>
 
-      <symbol
-        id="icon-users"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-      </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </symbol>
 
-      <symbol
-        id="icon-sparkles"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path
-          d="M12 3l1.88 5.76a1 1 0 0 0 .95.69H21l-4.94 3.58a1 1 0 0 0-.36 1.12L17.59 20 12 16.42 6.41 20l1.89-5.85a1 1 0 0 0-.36-1.12L3 9.45h6.17a1 1 0 0 0 .95-.69L12 3z"
-        />
-      </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path
+        d="M12 3l1.88 5.76a1 1 0 0 0 .95.69H21l-4.94 3.58a1 1 0 0 0-.36 1.12L17.59 20 12 16.42 6.41 20l1.89-5.85a1 1 0 0 0-.36-1.12L3 9.45h6.17a1 1 0 0 0 .95-.69L12 3z" />
+    </symbol>
 
-      <symbol
-        id="icon-calendar"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-        <line x1="16" y1="2" x2="16" y2="6" />
-        <line x1="8" y1="2" x2="8" y2="6" />
-        <line x1="3" y1="10" x2="21" y2="10" />
-      </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+      <line x1="16" y1="2" x2="16" y2="6" />
+      <line x1="8" y1="2" x2="8" y2="6" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+    </symbol>
 
-      <symbol
-        id="icon-shield"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <polyline points="9 12 11 14 15 10" />
-      </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      <polyline points="9 12 11 14 15 10" />
+    </symbol>
 
-      <symbol
-        id="icon-export"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="17 8 12 3 7 8" />
-        <line x1="12" y1="3" x2="12" y2="15" />
-      </symbol>
+    <symbol id="icon-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" y1="3" x2="12" y2="15" />
+    </symbol>
 
-      <symbol
-        id="icon-download"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
-      </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </symbol>
 
-      <symbol
-        id="icon-globe"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <line x1="2" y1="12" x2="22" y2="12" />
-        <path
-          d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-        />
-      </symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="2" y1="12" x2="22" y2="12" />
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </symbol>
 
-      <symbol
-        id="icon-smartphone"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-        <line x1="12" y1="18" x2="12.01" y2="18" />
-      </symbol>
+    <symbol id="icon-smartphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+      <line x1="12" y1="18" x2="12.01" y2="18" />
+    </symbol>
 
-      <symbol
-        id="icon-pencil"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-      </symbol>
+    <symbol id="icon-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+    </symbol>
 
-      <symbol
-        id="icon-party"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M5.8 11.3 2 22l10.7-3.79" />
-        <path d="M4 3h.01" />
-        <path d="M22 8h.01" />
-        <path d="M15 2h.01" />
-        <path d="M22 20h.01" />
-        <path
-          d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"
-        />
-        <path
-          d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.2 1.08-1.31 1.7-2.33 1.32L15 15"
-        />
-        <path
-          d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.14 5 8.52 6.11 8.9 7.13L9 7.5"
-        />
-        <path
-          d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2z"
-        />
-      </symbol>
+    <symbol id="icon-party" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5.8 11.3 2 22l10.7-3.79" />
+      <path d="M4 3h.01" />
+      <path d="M22 8h.01" />
+      <path d="M15 2h.01" />
+      <path d="M22 20h.01" />
+      <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" />
+      <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.2 1.08-1.31 1.7-2.33 1.32L15 15" />
+      <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.14 5 8.52 6.11 8.9 7.13L9 7.5" />
+      <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2z" />
+    </symbol>
 
-      <symbol id="icon-android" viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84 1.3-1.3c.2-.2.2-.51 0-.71s-.51-.2-.71 0l-1.48 1.48A5.84 5.84 0 0 0 12 1C10.06 1 8.25 1.89 7 3.29l-1.48-1.48c-.2-.2-.51-.2-.71 0s-.2.51 0 .71l1.3 1.3C5.1 5.44 4.12 7.63 4.12 10h15.75c0-2.37-.97-4.56-2.34-5.84zM15.5 6.75c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75zm-7 0C8.09 6.75 7.75 6.41 7.75 6s.34-.75.75-.75.75.34.75.75-.34.75-.75.75z"
-        />
-      </symbol>
-      <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
-        />
-      </symbol>
+    <symbol id="icon-android" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84 1.3-1.3c.2-.2.2-.51 0-.71s-.51-.2-.71 0l-1.48 1.48A5.84 5.84 0 0 0 12 1C10.06 1 8.25 1.89 7 3.29l-1.48-1.48c-.2-.2-.51-.2-.71 0s-.2.51 0 .71l1.3 1.3C5.1 5.44 4.12 7.63 4.12 10h15.75c0-2.37-.97-4.56-2.34-5.84zM15.5 6.75c-.41 0-.75-.34-.75-.75s.34-.75.75-.75.75.34.75.75-.34.75-.75.75zm-7 0C8.09 6.75 7.75 6.41 7.75 6s.34-.75.75-.75.75.34.75.75-.34.75-.75.75z" />
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+    </symbol>
 
-      <symbol
-        id="icon-info"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <line x1="12" y1="16" x2="12" y2="12" />
-        <line x1="12" y1="8" x2="12.01" y2="8" />
-      </symbol>
-
-      <symbol
-        id="icon-sun"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="5" />
-        <line x1="12" y1="1" x2="12" y2="3" />
-        <line x1="12" y1="21" x2="12" y2="23" />
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-        <line x1="1" y1="12" x2="3" y2="12" />
-        <line x1="21" y1="12" x2="23" y2="12" />
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-      </symbol>
-
-      <symbol
-        id="icon-moon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-      </symbol>
-
-      <symbol
-        id="icon-chevron-down"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <polyline points="6 9 12 15 18 9" />
-      </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="16" x2="12" y2="12" />
       <line x1="12" y1="8" x2="12.01" y2="8" />
-    </svg>
+    </symbol>
 
-    <div class="noise" aria-hidden="true"></div>
-    <div class="blob blob-one" aria-hidden="true"></div>
-    <div class="blob blob-two" aria-hidden="true"></div>
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5" />
+      <line x1="12" y1="1" x2="12" y2="3" />
+      <line x1="12" y1="21" x2="12" y2="23" />
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+      <line x1="1" y1="12" x2="3" y2="12" />
+      <line x1="21" y1="12" x2="23" y2="12" />
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+    </symbol>
 
-    <nav>
-      <div class="nav-inner">
-        <a href="#" class="nav-logo" data-i18n="nav_logo"> Track Birthdays </a>
-        <ul class="nav-links" role="list">
-          <li><a href="#features" data-i18n="nav_features">Features</a></li>
-          <li>
-            <a href="#how-it-works" data-i18n="nav_how_it_works"
-              >How It Works</a
-            >
-          </li>
-          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
-          <li><a href="#download" data-i18n="nav_download">Download</a></li>
-          <li><a href="#footer" data-i18n="nav_about">About</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Toggle dark mode"
-            title="Toggle dark mode"
-          >
-            <svg class="icon icon-sun" aria-hidden="true">
-              <use href="#icon-sun" />
-            </svg>
-            <svg class="icon icon-moon" aria-hidden="true">
-              <use href="#icon-moon" />
-            </svg>
-          </button>
-          <a
-            href="https://apk.trackbds.zubs.me/latest"
-            class="nav-cta"
-            aria-label="Get APK"
-            ><svg class="icon nav-cta-icon" aria-hidden="true">
-              <use href="#icon-android" /></svg
-            ><span data-i18n="nav_get_apk">Get APK</span></a
-          >
-        </div>
-      </div>
-    </nav>
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </symbol>
 
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-left">
-            <span class="eyebrow" data-i18n="hero_eyebrow">
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-cake" />
-              </svg>
-              Built for Birthdays
-            </span>
-            <h1 data-i18n="hero_title">
-              NEVER<br />FORGET<br />A BIRTHDAY<br />AGAIN
-            </h1>
-            <p class="tagline" data-i18n="hero_tagline">
-              A beautiful birthday tracker with smart reminders, group
-              organization, AI gift suggestions, and multi-language support.
-              Free forever, no ads, source open.
-            </p>
-            <div class="hero-actions">
-              <a href="https://apk.trackbds.zubs.me/latest" class="btn btn-lime"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#icon-download" />
-                </svg>
-                <span data-i18n="hero_download_apk">Download APK</span></a
-              >
-              <a
-                href="https://app.trackbds.zubs.me"
-                class="btn btn-paper hover-orange"
-                target="_blank"
-                rel="noopener"
-                ><svg class="icon" aria-hidden="true">
-                  <use href="#icon-globe" />
-                </svg>
-                <span data-i18n="hero_try_web">Try Web App</span></a
-              >
-            </div>
-          </div>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9" />
+    </symbol>
+    <line x1="12" y1="8" x2="12.01" y2="8" />
+    <symbol id="icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M22 2 11 13" />
+      <path d="M22 2 15 22l-4-9-9-4 20-7z" />
+    </symbol>
+    <symbol id="icon-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M20 12v10H4V12" />
+      <path d="M2 7h20v5H2z" />
+      <path d="M12 22V7" />
+      <path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z" />
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </symbol>
+  </svg>
 
-          <div class="hero-right" aria-hidden="true">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="mega-cake">
-              <svg aria-hidden="true" style="width: 7rem; height: 7rem">
-                <use href="#icon-cake" />
-              </svg>
-            </div>
-            <div
-              class="floating-label label-one"
-              data-i18n="hero_label_reminders"
-            >
-              Smart Reminders
-            </div>
-            <div class="floating-label label-two" data-i18n="hero_label_no_ads">
-              No Ads
-            </div>
-            <div
-              class="floating-label label-three"
-              data-i18n="hero_label_open_source"
-            >
-              Source Open
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="blob blob-one" aria-hidden="true"></div>
+  <div class="blob blob-two" aria-hidden="true"></div>
 
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-inner">
-        <span data-i18n="marquee_never_forget">Never Forget</span
-        ><span>★</span>
-        <span data-i18n="marquee_smart_reminders">Smart Reminders</span
-        ><span>★</span> <span data-i18n="marquee_100_free">100% Free</span
-        ><span>★</span> <span data-i18n="marquee_ai_gift">AI Gift Ideas</span
-        ><span>★</span> <span data-i18n="marquee_source_open">Source Open</span
-        ><span>★</span> <span data-i18n="marquee_zero_ads">Zero Ads</span
-        ><span>★</span>
-        <span data-i18n="marquee_group_org">Group Organizer</span
-        ><span>★</span> <span data-i18n="marquee_android_app">Android App</span
-        ><span>★</span> <span data-i18n="marquee_web_app">Web App</span
-        ><span>★</span>
-        <span data-i18n="marquee_privacy_first">Privacy First</span
-        ><span>★</span>
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo" data-i18n="nav_logo">Track Birthdays</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#play" data-i18n="nav_play">Play</a></li>
+        <li>
+          <a href="#countdown" data-i18n="nav_countdown">Countdown</a>
+        </li>
+        <li><a href="#features" data-i18n="nav_features">Features</a></li>
+        <li>
+          <a href="#how-it-works" data-i18n="nav_how_it_works">How It Works</a>
+        </li>
+        <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+        <li><a href="#download" data-i18n="nav_download">Download</a></li>
+        <li><a href="#footer" data-i18n="nav_about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="icon icon-sun" aria-hidden="true">
+            <use href="#icon-sun" />
+          </svg>
+          <svg class="icon icon-moon" aria-hidden="true">
+            <use href="#icon-moon" />
+          </svg>
+        </button>
+        <a href="https://apk.trackbds.zubs.me/latest" class="nav-cta" aria-label="Get APK"><svg
+            class="icon nav-cta-icon" aria-hidden="true">
+            <use href="#icon-android" />
+          </svg><span data-i18n="nav_get_apk">Get APK</span></a>
       </div>
     </div>
+  </nav>
 
-    <section class="features" id="features">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow" data-i18n="features_eyebrow">Features</span>
-          <h2 data-i18n="features_title">EVERYTHING YOU NEED</h2>
+  <header class="hero" id="top">
+    <div class="balloons" aria-hidden="true">
+      <button type="button" tabindex="-1" class="balloon"
+        style="--x: 1%; --c: var(--pink); --t: 17s; --d: -2s"></button><button type="button" tabindex="-1"
+        class="balloon" style="--x: 50%; --c: var(--blue); --t: 23s; --d: -13s"></button><button type="button"
+        tabindex="-1" class="balloon" style="--x: 96%; --c: var(--lime); --t: 19s; --d: -7s"></button><button
+        type="button" tabindex="-1" class="balloon" style="--x: 92%; --c: var(--orange); --t: 26s; --d: -19s"></button>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <span class="chip-eyebrow"><svg class="icon" aria-hidden="true">
+            <use href="#icon-cake" />
+          </svg><span data-i18n="hero_eyebrow">Built for Birthdays</span></span>
+        <h1 class="hero-title" data-i18n="hero_title">
+          NEVER<br />FORGET<br />A BIRTHDAY<br />AGAIN
+        </h1>
+        <p class="tagline" data-i18n="hero_tagline">
+          A beautiful birthday tracker with smart reminders, group
+          organization, AI gift suggestions, and multi-language support. Free
+          forever, no ads, source open.
+        </p>
+        <div class="hero-actions">
+          <a href="https://apk.trackbds.zubs.me/latest" class="btn btn-lime btn-big"><svg class="icon"
+              aria-hidden="true">
+              <use href="#icon-download" />
+            </svg><span data-i18n="hero_download_apk">Download APK</span></a>
+          <a href="https://app.trackbds.zubs.me" class="btn btn-paper btn-big" target="_blank" rel="noopener"><svg
+              class="icon" aria-hidden="true">
+              <use href="#icon-globe" />
+            </svg><span data-i18n="hero_try_web">Try Web App</span></a>
         </div>
-        <div class="features-grid">
-          <div class="feature-card tilt-card reveal">
-            <div
-              class="icon-box"
-              style="background: var(--lime); color: var(--on-accent-dark)"
-            >
+        <div class="hero-pills">
+          <span data-i18n="marquee_100_free">100% Free</span><span data-i18n="marquee_zero_ads">Zero Ads</span><span
+            data-i18n="marquee_source_open">Source Open</span>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="burst-star" aria-hidden="true"></div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-bar">
+              <span class="season-mark"><svg class="icon" aria-hidden="true">
+                  <use href="#icon-cake" />
+                </svg></span><b data-i18n="nav_logo">Track Birthdays</b>
+            </div>
+            <div class="app-spot">
+              <span class="app-badge" data-i18n="demo_spotlight">Today's spotlight</span><strong>MIA</strong><small
+                data-i18n="demo_turned">Turned 21</small><button type="button" class="app-cake" tabindex="-1">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-party" />
+                </svg>
+              </button>
+            </div>
+            <div class="app-row">
+              <span class="app-avatar" style="--c: var(--blue)">A</span><span class="app-who"><b>Alex</b><small
+                  data-i18n="demo_turns">Turns 30</small></span><em data-i18n="demo_in_3">3 days</em>
+            </div>
+            <div class="app-row">
+              <span class="app-avatar" style="--c: var(--pink)">S</span><span class="app-who"><b>Sam</b><small
+                  data-i18n="demo_years">5 years</small></span><em data-i18n="demo_in_9">9 days</em>
+            </div>
+            <div class="app-row">
+              <span class="app-avatar" style="--c: var(--lime)">J</span><span class="app-who"><b>Jo</b><small
+                  data-i18n="demo_turns_18">Turns 18</small></span><em data-i18n="demo_in_21">21 days</em>
+            </div>
+            <div class="app-row">
+              <span class="app-avatar" style="--c: var(--orange)">K</span><span class="app-who"><b>Kim</b><small
+                  data-i18n="demo_turns">Turns 30</small></span><em data-i18n="demo_in_1m">1 month</em>
+            </div>
+            <div class="app-fab">+</div>
+            <div class="app-toast">
+              <span class="app-toast-bell"><svg class="icon" aria-hidden="true">
+                  <use href="#icon-bell" />
+                </svg></span><span><b data-i18n="demo_notif_title">Birthday today!</b><small
+                  data-i18n="demo_notif_body">Say happy birthday to Mia</small></span>
+            </div>
+          </div>
+        </div>
+        <div class="sticker sticker-one" data-depth="34">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-bell" />
+          </svg><span data-i18n="hero_label_reminders">Smart Reminders</span>
+        </div>
+        <div class="sticker sticker-two" data-depth="-26">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-sparkles" />
+          </svg><span data-i18n="marquee_ai_gift">AI Gift Ideas</span>
+        </div>
+        <div class="sticker sticker-three" data-depth="46">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-shield" />
+          </svg><span data-i18n="hero_label_no_ads">No Ads</span>
+        </div>
+        <div class="sticker sticker-round" data-depth="-40" aria-hidden="true">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-gift" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="play" id="play">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="chip-eyebrow" data-i18n="play_eyebrow">Go on, play</span>
+        <h2 data-i18n="play_title">GRAB ONE. THROW IT.</h2>
+      </div>
+      <div class="toybox">
+        <span class="toy" style="--c: var(--lime)"><span data-i18n="marquee_never_forget">Never Forget</span></span>
+        <span class="toy" style="--c: var(--orange)"><span data-i18n="marquee_smart_reminders">Smart
+            Reminders</span></span>
+        <span class="toy" style="--c: var(--pink)"><span data-i18n="marquee_100_free">100% Free</span></span>
+        <span class="toy" style="--c: var(--blue)"><span data-i18n="marquee_ai_gift">AI Gift Ideas</span></span>
+        <span class="toy" style="--c: var(--paper)"><span data-i18n="marquee_source_open">Source Open</span></span>
+        <span class="toy" style="--c: var(--orange)"><span data-i18n="marquee_zero_ads">Zero Ads</span></span>
+        <span class="toy" style="--c: var(--blue)"><span data-i18n="marquee_group_org">Group Organizer</span></span>
+        <span class="toy" style="--c: var(--lime)"><span data-i18n="marquee_android_app">Android App</span></span>
+        <span class="toy" style="--c: var(--pink)"><span data-i18n="marquee_web_app">Web App</span></span>
+        <span class="toy" style="--c: var(--paper)"><span data-i18n="marquee_privacy_first">Privacy First</span></span>
+        <span class="toy round" style="--c: var(--pink)" aria-hidden="true"><svg class="icon" aria-hidden="true">
+            <use href="#icon-cake" />
+          </svg></span>
+        <span class="toy round" style="--c: var(--lime)" aria-hidden="true"><svg class="icon" aria-hidden="true">
+            <use href="#icon-gift" />
+          </svg></span>
+        <span class="toy round" style="--c: var(--blue)" aria-hidden="true"><svg class="icon" aria-hidden="true">
+            <use href="#icon-party" />
+          </svg></span>
+        <button type="button" class="toy-shake btn btn-paper" data-i18n="play_shake">
+          Shake it
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="countdown" id="countdown">
+    <div class="container">
+      <div class="count-card reveal">
+        <div class="count-head">
+          <span class="chip-eyebrow" data-i18n="count_eyebrow">Try it</span>
+          <h2 data-i18n="count_title">HOW LONG UNTIL YOURS?</h2>
+          <p data-i18n="count_desc">
+            Pick your birthday and watch the countdown. Nothing is saved or
+            sent anywhere.
+          </p>
+          <label class="count-input"><span data-i18n="count_label">Your birthday</span><input type="date"
+              id="count-date" /></label>
+        </div>
+        <div class="count-board">
+          <div class="flips">
+            <div class="flip">
+              <span class="flip-num" data-unit="days">00</span><small data-i18n="count_days">Days</small>
+            </div>
+            <div class="flip">
+              <span class="flip-num" data-unit="hours">00</span><small data-i18n="count_hours">Hours</small>
+            </div>
+            <div class="flip">
+              <span class="flip-num" data-unit="mins">00</span><small data-i18n="count_mins">Minutes</small>
+            </div>
+            <div class="flip">
+              <span class="flip-num" data-unit="secs">00</span><small data-i18n="count_secs">Seconds</small>
+            </div>
+          </div>
+          <p class="count-message" id="count-message" aria-live="polite"></p>
+          <span hidden id="count-turn" data-i18n="count_turn">You'll turn {n}</span>
+          <span hidden id="count-today" data-i18n="count_today">It's today. Happy birthday!</span>
+          <span hidden id="count-empty" data-i18n="count_empty">Pick a date to start</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="chip-eyebrow" data-i18n="features_eyebrow">Features</span>
+        <h2 data-i18n="features_title">EVERYTHING YOU NEED</h2>
+      </div>
+      <div class="bento">
+        <article class="bento-card wide reveal" style="--accent: var(--lime)">
+          <div class="bento-demo" aria-hidden="true">
+            <div class="demo-bell">
               <svg class="icon" aria-hidden="true">
                 <use href="#icon-bell" />
               </svg>
             </div>
-            <h3 data-i18n="feature_1_title">Smart Reminders</h3>
-            <p data-i18n="feature_1_desc">
-              Get push notifications 7 days, 1 day, and on the day of birthdays.
-              Toggle notifications on or off for each person. These are the defaults; you can choose other reminder days for each person.
-            </p>
-          </div>
-
-          <div class="feature-card tilt-card reveal">
-            <div
-              class="icon-box"
-              style="background: var(--blue); color: var(--on-accent-dark)"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-users" />
-              </svg>
+            <div class="demo-chips">
+              <span style="--i: 0">30</span><span style="--i: 1">14</span><span style="--i: 2">7</span><span
+                style="--i: 3">1</span><span style="--i: 4">0</span>
             </div>
-            <h3 data-i18n="feature_2_title">Group Organization</h3>
-            <p data-i18n="feature_2_desc">
-              Organize contacts into custom groups with color coding. Filter by
-              Family, Friends, Work, or create your own.
-            </p>
           </div>
-
-          <div class="feature-card tilt-card reveal">
-            <div
-              class="icon-box"
-              style="background: var(--orange); color: var(--on-accent-light)"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-sparkles" />
-              </svg>
+          <div class="icon-box" style="color: var(--on-accent-dark)">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-bell" />
+            </svg>
+          </div>
+          <h3 data-i18n="feature_1_title">Smart Reminders</h3>
+          <p data-i18n="feature_1_desc">
+            Get push notifications 7 days, 1 day, and on the day of birthdays.
+            Toggle notifications on or off for each person. These are the
+            defaults; you can choose other reminder days for each person.
+          </p>
+        </article>
+        <article class="bento-card reveal" style="--accent: var(--blue)">
+          <div class="bento-demo" aria-hidden="true">
+            <div class="demo-filter">
+              <button type="button" tabindex="-1" data-group="all" class="on" data-i18n="demo_all">
+                All</button><button type="button" tabindex="-1" data-group="family" data-i18n="demo_family">
+                Family</button><button type="button" tabindex="-1" data-group="friends" data-i18n="demo_friends">
+                Friends</button><button type="button" tabindex="-1" data-group="work" data-i18n="demo_work">
+                Work
+              </button>
             </div>
-            <h3 data-i18n="feature_3_title">AI Gift Suggestions</h3>
-            <p data-i18n="feature_3_desc">
-              Powered by Groq AI to suggest thoughtful, personalized gift ideas
-              based on interests, relationship, and budget.
-            </p>
-          </div>
-
-          <div class="feature-card tilt-card reveal">
-            <div
-              class="icon-box"
-              style="background: var(--pink); color: var(--on-accent-light)"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-calendar" />
-              </svg>
+            <div class="demo-dots">
+              <span data-in="family">M</span><span data-in="friends">A</span><span data-in="work">R</span><span
+                data-in="friends">S</span><span data-in="family">J</span><span data-in="work">K</span><span
+                data-in="friends">L</span><span data-in="family">P</span>
             </div>
-            <h3 data-i18n="feature_4_title">Calendar View</h3>
-            <p data-i18n="feature_4_desc">
-              Browse all birthdays in a full calendar view. See the entire month
-              at a glance with birthday indicators on each date.
-            </p>
           </div>
-
-          <div class="feature-card tilt-card reveal">
-            <div
-              class="icon-box"
-              style="background: var(--lime); color: var(--on-accent-dark)"
-            >
+          <div class="icon-box" style="color: var(--on-accent-dark)">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-users" />
+            </svg>
+          </div>
+          <h3 data-i18n="feature_2_title">Group Organization</h3>
+          <p data-i18n="feature_2_desc">
+            Organize contacts into custom groups with color coding. Filter by
+            Family, Friends, Work, or create your own.
+          </p>
+        </article>
+        <article class="bento-card reveal" style="--accent: var(--orange)">
+          <div class="bento-demo" aria-hidden="true">
+            <div class="demo-gifts">
+              <div class="demo-gift" style="--i: 0">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-gift" />
+                </svg><span data-i18n="demo_gift_1">Film camera</span><b><svg class="icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg></b>
+              </div>
+              <div class="demo-gift" style="--i: 1">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-gift" />
+                </svg><span data-i18n="demo_gift_2">Pottery class</span><b><svg class="icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg></b>
+              </div>
+              <div class="demo-gift" style="--i: 2">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-gift" />
+                </svg><span data-i18n="demo_gift_3">Chalk bag</span><b><svg class="icon" aria-hidden="true">
+                    <use href="#icon-check" />
+                  </svg></b>
+              </div>
+            </div>
+          </div>
+          <div class="icon-box" style="color: var(--on-accent-light)">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-sparkles" />
+            </svg>
+          </div>
+          <h3 data-i18n="feature_3_title">AI Gift Suggestions</h3>
+          <p data-i18n="feature_3_desc">
+            Powered by Groq AI to suggest thoughtful, personalized gift ideas
+            based on interests, relationship, and budget.
+          </p>
+        </article>
+        <article class="bento-card wide reveal" style="--accent: var(--pink)">
+          <div class="bento-demo" aria-hidden="true">
+            <div class="demo-bubble">
+              <span id="wish-type"></span><i class="caret"></i>
+            </div>
+            <div class="demo-send">
               <svg class="icon" aria-hidden="true">
+                <use href="#icon-send" />
+              </svg><span data-i18n="demo_send">Send</span>
+            </div>
+            <span hidden id="wish-sample" data-i18n="demo_wish">Happy birthday, Mia! Hope today treats you brilliantly
+              🎉</span>
+          </div>
+          <div class="icon-box" style="color: var(--on-accent-light)">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-send" />
+            </svg>
+          </div>
+          <h3 data-i18n="feature_7_title">Send Wishes</h3>
+          <p data-i18n="feature_7_desc">
+            Write a message or let AI draft one, then share it through any
+            app. The person is marked as wished.
+          </p>
+        </article>
+        <article class="bento-card reveal" style="--accent: var(--pink)">
+          <div class="bento-demo" aria-hidden="true">
+            <div class="demo-cal">
+              <span>1</span><span>2</span><span class="hit"
+                style="--i: 0; --c: var(--pink)">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span
+                class="hit" style="--i: 1; --c: var(--lime)">9</span><span>10</span><span>11</span><span class="hit"
+                style="--i: 2; --c: var(--orange)">12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span
+                class="hit"
+                style="--i: 3; --c: var(--blue)">19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span
+                class="hit" style="--i: 4; --c: var(--pink)">26</span><span>27</span><span>28</span>
+            </div>
+          </div>
+          <div class="icon-box" style="color: var(--on-accent-light)">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-calendar" />
+            </svg>
+          </div>
+          <h3 data-i18n="feature_4_title">Calendar View</h3>
+          <p data-i18n="feature_4_desc">
+            Browse all birthdays in a full calendar view. See the entire month
+            at a glance with birthday indicators on each date.
+          </p>
+        </article>
+        <article class="bento-card reveal" style="--accent: var(--lime)">
+          <div class="bento-demo" aria-hidden="true">
+            <div class="demo-shield">
+              <span></span><span></span><svg class="icon" aria-hidden="true">
                 <use href="#icon-shield" />
               </svg>
             </div>
-            <h3 data-i18n="feature_5_title">Privacy First</h3>
-            <p data-i18n="feature_5_desc">
-              No ads, no tracking, and your data is never sold. It's encrypted
-              in transit and stored securely.
-            </p>
           </div>
-
-          <div class="feature-card tilt-card reveal">
-            <div
-              class="icon-box"
-              style="background: var(--blue); color: var(--on-accent-dark)"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-export" />
-              </svg>
+          <div class="icon-box" style="color: var(--on-accent-dark)">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-shield" />
+            </svg>
+          </div>
+          <h3 data-i18n="feature_5_title">Privacy First</h3>
+          <p data-i18n="feature_5_desc">
+            No ads, no tracking, and your data is never sold. It's encrypted
+            in transit and stored securely.
+          </p>
+        </article>
+        <article class="bento-card reveal" style="--accent: var(--blue)">
+          <div class="bento-demo" aria-hidden="true">
+            <div class="demo-files">
+              <span style="--i: 0">.vcf</span><span style="--i: 1">.ics</span><span style="--i: 2">.json</span>
             </div>
-            <h3 data-i18n="feature_6_title">Import &amp; Export</h3>
-            <p data-i18n="feature_6_desc">
-              Import birthdays from your contacts, .vcf files, or a backup, and
-              export them to .ics calendar or .json files. Syncs across devices.
-              Supports 8 languages.
-            </p>
           </div>
-        </div>
+          <div class="icon-box" style="color: var(--on-accent-dark)">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-export" />
+            </svg>
+          </div>
+          <h3 data-i18n="feature_6_title">Import &amp; Export</h3>
+          <p data-i18n="feature_6_desc">
+            Import birthdays from your contacts, .vcf files, or a backup, and
+            export them to .ics calendar or .json files. Syncs across devices.
+            Supports 8 languages.
+          </p>
+        </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <div class="stats-section">
-      <div class="stats-eyebrow-wrap">
-        <span class="eyebrow" data-i18n="stats_eyebrow">By The Numbers</span>
+  <section class="stats">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="chip-eyebrow" data-i18n="stats_eyebrow">By The Numbers</span>
       </div>
-      <div class="marquee-band" aria-label="App statistics">
-        <div class="marquee-inner-reverse">
-          <span data-stat="apk-downloads">—</span
-          ><span data-i18n="stat_apk_downloads"> APK Downloads</span
-          ><span>★</span> <span data-stat="web-users">—</span
-          ><span data-i18n="stat_web_users"> Web Users</span><span>★</span>
-          <span data-stat="birthdays-tracked">—</span
-          ><span data-i18n="stat_birthdays_tracked"> Birthdays Tracked</span
-          ><span>★</span> <span data-stat="active-month">—</span
-          ><span data-i18n="stat_active_month"> Active This Month</span
-          ><span>★</span> <span data-stat="notifications-sent">—</span
-          ><span data-i18n="stat_notifications_sent"> Notifications Sent</span
-          ><span>★</span> <span data-stat="groups-created">—</span
-          ><span data-i18n="stat_groups_created"> Groups Created</span
-          ><span>★</span> <span data-stat="user-rating">—</span
-          ><span data-i18n="stat_user_rating"> User Rating</span><span>★</span>
-          <span data-stat="uptime">—</span
-          ><span data-i18n="stat_uptime"> Uptime</span><span>★</span>
-          <span data-stat="countries">—</span
-          ><span data-i18n="stat_countries"> Countries</span><span>★</span>
-          <span data-stat="apk-downloads">—</span><span data-i18n="stat_apk_downloads"> APK Downloads</span
-          ><span>★</span> <span data-stat="web-users">—</span
-          ><span data-i18n="stat_web_users"> Web Users</span><span>★</span>
-          <span data-stat="birthdays-tracked">—</span
-          ><span data-i18n="stat_birthdays_tracked"> Birthdays Tracked</span><span>★</span>
-          <span data-stat="active-month">—</span><span data-i18n="stat_active_month"> Active This Month</span
-          ><span>★</span> <span data-stat="notifications-sent">—</span
-          ><span data-i18n="stat_notifications_sent"> Notifications Sent</span><span>★</span>
-          <span data-stat="groups-created">—</span><span data-i18n="stat_groups_created"> Groups Created</span
-          ><span>★</span> <span data-stat="user-rating">—</span
-          ><span data-i18n="stat_user_rating"> User Rating</span><span>★</span>
-          <span data-stat="uptime">—</span><span data-i18n="stat_uptime"> Uptime</span><span>★</span>
-          <span data-stat="countries">—</span><span data-i18n="stat_countries"> Countries</span
-          ><span>★</span>
+      <div class="stat-grid">
+        <div class="stat reveal" style="--accent: var(--lime)">
+          <strong data-stat="apk-downloads">—</strong><span data-i18n="stat_apk_downloads">APK Downloads</span>
+        </div>
+        <div class="stat reveal" style="--accent: var(--blue)">
+          <strong data-stat="web-users">—</strong><span data-i18n="stat_web_users">Web Users</span>
+        </div>
+        <div class="stat reveal" style="--accent: var(--orange)">
+          <strong data-stat="birthdays-tracked">—</strong><span data-i18n="stat_birthdays_tracked">Birthdays
+            Tracked</span>
+        </div>
+        <div class="stat reveal" style="--accent: var(--pink)">
+          <strong data-stat="active-month">—</strong><span data-i18n="stat_active_month">Active This Month</span>
+        </div>
+        <div class="stat reveal" style="--accent: var(--blue)">
+          <strong data-stat="notifications-sent">—</strong><span data-i18n="stat_notifications_sent">Notifications
+            Sent</span>
+        </div>
+        <div class="stat reveal" style="--accent: var(--pink)">
+          <strong data-stat="groups-created">—</strong><span data-i18n="stat_groups_created">Groups Created</span>
+        </div>
+        <div class="stat reveal" style="--accent: var(--lime)">
+          <strong data-stat="user-rating">—</strong><span data-i18n="stat_user_rating">User Rating</span>
+        </div>
+        <div class="stat reveal" style="--accent: var(--orange)">
+          <strong data-stat="uptime">—</strong><span data-i18n="stat_uptime">Uptime</span>
+        </div>
+        <div class="stat reveal" style="--accent: var(--lime)">
+          <strong data-stat="countries">—</strong><span data-i18n="stat_countries">Countries</span>
         </div>
       </div>
     </div>
+  </section>
 
-    <section class="how-it-works" id="how-it-works">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow" data-i18n="how_eyebrow">How It Works</span>
-          <h2 data-i18n="how_title">GET STARTED IN 3 STEPS</h2>
-          <p class="how-subhead" data-i18n="how_desc">
-            No complicated setup. Continue with Google or sign up with email and
-            start tracking birthdays.
-          </p>
-        </div>
-        <div class="steps-grid">
-          <div class="step reveal">
-            <div class="step-badge">1</div>
-            <span class="step-icon"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-smartphone" /></svg
-            ></span>
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="chip-eyebrow" data-i18n="how_eyebrow">How It Works</span>
+        <h2 data-i18n="how_title">GET STARTED IN 3 STEPS</h2>
+        <p class="how-subhead" data-i18n="how_desc">
+          No complicated setup. Continue with Google or sign up with email and
+          start tracking birthdays.
+        </p>
+      </div>
+      <div class="stack">
+        <article class="stack-card" style="--n: 1; --accent: var(--orange)">
+          <span class="stack-num">1</span>
+          <div class="stack-text">
             <h3 data-i18n="step_1_title">SIGN UP &amp; INSTALL</h3>
             <p data-i18n="step_1_desc">
               Sign in with Google or create an account, on the web app or the
               APK. Your data syncs across all platforms.
             </p>
           </div>
-
-          <div class="step reveal">
-            <div class="step-badge">2</div>
-            <span class="step-icon"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-pencil" /></svg
-            ></span>
+          <span class="stack-icon"><svg class="icon" aria-hidden="true">
+              <use href="#icon-smartphone" />
+            </svg></span>
+        </article>
+        <article class="stack-card" style="--n: 2; --accent: var(--blue)">
+          <span class="stack-num">2</span>
+          <div class="stack-text">
             <h3 data-i18n="step_2_title">ADD BIRTHDAYS</h3>
             <p data-i18n="step_2_desc">
-              Add people with their names and birthdays, assign them to groups.
-              Takes just seconds per person.
+              Add people with their names and birthdays, assign them to
+              groups. Takes just seconds per person.
             </p>
           </div>
-
-          <div class="step reveal">
-            <div class="step-badge">3</div>
-            <span class="step-icon"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-party" /></svg
-            ></span>
+          <span class="stack-icon"><svg class="icon" aria-hidden="true">
+              <use href="#icon-pencil" />
+            </svg></span>
+        </article>
+        <article class="stack-card" style="--n: 3; --accent: var(--lime)">
+          <span class="stack-num">3</span>
+          <div class="stack-text">
             <h3 data-i18n="step_3_title">NEVER FORGET</h3>
             <p data-i18n="step_3_desc">
               Receive smart push notifications before each birthday. Use AI to
               get gift ideas when you need them.
             </p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee-band" id="tech" aria-label="Tech stack">
-      <div class="marquee-inner-tech">
-        <span>TypeScript</span><span>★</span> <span>Vite</span><span>★</span>
-        <span>Supabase</span><span>★</span> <span>Cloudflare</span
-        ><span>★</span> <span>Web Push</span><span>★</span> <span>Vercel</span
-        ><span>★</span> <span>Capacitor</span><span>★</span> <span>Groq AI</span
-        ><span>★</span> <span>TypeScript</span><span>★</span> <span>Vite</span
-        ><span>★</span> <span>Supabase</span><span>★</span>
-        <span>Cloudflare</span><span>★</span> <span>Web Push</span
-        ><span>★</span> <span>Vercel</span><span>★</span> <span>Capacitor</span
-        ><span>★</span> <span>Groq AI</span><span>★</span>
+          <span class="stack-icon"><svg class="icon" aria-hidden="true">
+              <use href="#icon-party" />
+            </svg></span>
+        </article>
       </div>
     </div>
+  </section>
 
-    <section class="faq-section" id="faq">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow" data-i18n="faq_eyebrow">FAQ</span>
-          <h2 data-i18n="faq_title">QUESTIONS? ANSWERED.</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item reveal">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span data-i18n="faq_1_q">Does my data sync across devices?</span>
-              <svg class="faq-icon" aria-hidden="true">
-                <use href="#icon-chevron-down" />
-              </svg>
-            </button>
-            <div class="faq-answer">
+  <div class="ribbons ribbons-flat" id="tech" aria-label="Tech stack">
+    <div class="ribbon ribbon-tech" data-speed="-1">
+      <div class="ribbon-track">
+        <span>TypeScript</span><i>★</i><span>Vite</span><i>★</i><span>Supabase</span><i>★</i><span>Cloudflare</span><i>★</i><span>Web
+          Push</span><i>★</i><span>Vercel</span><i>★</i><span>Capacitor</span><i>★</i><span>Groq AI</span><i>★</i>
+      </div>
+    </div>
+  </div>
+
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="chip-eyebrow" data-i18n="faq_eyebrow">FAQ</span>
+        <h2 data-i18n="faq_title">QUESTIONS? ANSWERED.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span data-i18n="faq_1_q">Does my data sync across devices?</span>
+            <svg class="faq-icon" aria-hidden="true">
+              <use href="#icon-chevron-down" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div>
               <p data-i18n="faq_1_a">
                 Yes. All birthdays, groups, and profile data are stored in
                 Supabase. Sign in with the same account on any device and
@@ -678,76 +734,87 @@
               </p>
             </div>
           </div>
-          <div class="faq-item reveal">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span data-i18n="faq_2_q">How do I add a birthday?</span>
-              <svg class="faq-icon" aria-hidden="true">
-                <use href="#icon-chevron-down" />
-              </svg>
-            </button>
-            <div class="faq-answer">
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span data-i18n="faq_2_q">How do I add a birthday?</span>
+            <svg class="faq-icon" aria-hidden="true">
+              <use href="#icon-chevron-down" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div>
               <p data-i18n="faq_2_a">
-                Tap the + button at the bottom of the screen. Enter the name and
-                date, then optionally assign a group, add notes, or upload a
-                photo. The year is optional too.
+                Tap the + button at the bottom of the screen. Enter the name
+                and date, then optionally assign a group, add notes, or upload
+                a photo. The year is optional too.
               </p>
             </div>
           </div>
-          <div class="faq-item reveal">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span data-i18n="faq_3_q">When do I get notified?</span>
-              <svg class="faq-icon" aria-hidden="true">
-                <use href="#icon-chevron-down" />
-              </svg>
-            </button>
-            <div class="faq-answer">
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span data-i18n="faq_3_q">When do I get notified?</span>
+            <svg class="faq-icon" aria-hidden="true">
+              <use href="#icon-chevron-down" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div>
               <p data-i18n="faq_3_a">
                 Reminders are sent 7 days before, 1 day before, and on the
                 birthday itself, at whatever notification time you set in your
-                Profile. These are the defaults; you can choose other reminder days for each person.
+                Profile. These are the defaults; you can choose other reminder
+                days for each person.
               </p>
             </div>
           </div>
-          <div class="faq-item reveal">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span data-i18n="faq_4_q">How do groups work?</span>
-              <svg class="faq-icon" aria-hidden="true">
-                <use href="#icon-chevron-down" />
-              </svg>
-            </button>
-            <div class="faq-answer">
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span data-i18n="faq_4_q">How do groups work?</span>
+            <svg class="faq-icon" aria-hidden="true">
+              <use href="#icon-chevron-down" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div>
               <p data-i18n="faq_4_a">
-                Create color-coded groups like Family, Work, or Friends from the
-                Groups tab. Assign any birthday to a group when adding or
+                Create color-coded groups like Family, Work, or Friends from
+                the Groups tab. Assign any birthday to a group when adding or
                 editing it, then filter your list to show only one group at a
                 time.
               </p>
             </div>
           </div>
-          <div class="faq-item reveal">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span data-i18n="faq_5_q">How do AI gift suggestions work?</span>
-              <svg class="faq-icon" aria-hidden="true">
-                <use href="#icon-chevron-down" />
-              </svg>
-            </button>
-            <div class="faq-answer">
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span data-i18n="faq_5_q">How do AI gift suggestions work?</span>
+            <svg class="faq-icon" aria-hidden="true">
+              <use href="#icon-chevron-down" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div>
               <p data-i18n="faq_5_a">
-                Tap "Gift Ideas" from the Birthdays header or a birthday detail.
-                Fill in the person's interests, dislikes, your relationship to
-                them, and a budget range. Groq AI returns 6 tailored gift ideas
-                with a reason for each.
+                Tap "Gift Ideas" from the Birthdays header or a birthday
+                detail. Fill in the person's interests, dislikes, your
+                relationship to them, and a budget range. Groq AI returns 6
+                tailored gift ideas with a reason for each.
               </p>
             </div>
           </div>
-          <div class="faq-item reveal">
-            <button class="faq-question" type="button" aria-expanded="false">
-              <span data-i18n="faq_6_q">How do I import birthdays?</span>
-              <svg class="faq-icon" aria-hidden="true">
-                <use href="#icon-chevron-down" />
-              </svg>
-            </button>
-            <div class="faq-answer">
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-question" type="button" aria-expanded="false">
+            <span data-i18n="faq_6_q">How do I import birthdays?</span>
+            <svg class="faq-icon" aria-hidden="true">
+              <use href="#icon-chevron-down" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div>
               <p data-i18n="faq_6_a">
                 Go to Profile and find the Data section. You can scan your
                 device contacts on Android, upload a .vcf file, or restore a
@@ -757,19 +824,36 @@
             </div>
           </div>
         </div>
-
-        <p class="faq-cta reveal" data-i18n="faq_cta">
-          Have more questions? Visit our <a href="help.html">Help Center</a> for
-          detailed guides and troubleshooting.
-        </p>
       </div>
-    </section>
 
-    <section class="download-section" id="download">
-      <div class="container">
-        <span class="eyebrow" data-i18n="download_eyebrow"
-          >Available for Android</span
-        >
+      <p class="faq-cta reveal" data-i18n="faq_cta">
+        Have more questions? Visit our <a href="help.html">Help Center</a> for
+        detailed guides and troubleshooting.
+      </p>
+    </div>
+  </section>
+
+  <section class="download-section" id="download">
+    <div class="container">
+      <div class="download-panel reveal">
+        <div class="float-field" aria-hidden="true">
+          <span style="--x: 4%; --d: 0s; --t: 11s"><svg class="icon" aria-hidden="true">
+              <use href="#icon-cake" />
+            </svg></span><span style="--x: 16%; --d: -6s; --t: 14s"><svg class="icon" aria-hidden="true">
+              <use href="#icon-gift" />
+            </svg></span><span style="--x: 30%; --d: -3s; --t: 12s"><svg class="icon" aria-hidden="true">
+              <use href="#icon-party" />
+            </svg></span><span style="--x: 68%; --d: -8s; --t: 13s"><svg class="icon" aria-hidden="true">
+              <use href="#icon-sparkles" />
+            </svg></span><span style="--x: 82%; --d: -2s; --t: 15s"><svg class="icon" aria-hidden="true">
+              <use href="#icon-cake" />
+            </svg></span><span style="--x: 93%; --d: -9s; --t: 11s"><svg class="icon" aria-hidden="true">
+              <use href="#icon-gift" />
+            </svg></span><span style="--x: 52%; --d: -11s; --t: 16s"><svg class="icon" aria-hidden="true">
+              <use href="#icon-party" />
+            </svg></span>
+        </div>
+        <span class="chip-eyebrow" data-i18n="download_eyebrow">Available for Android</span>
         <h2 data-i18n="download_title">
           READY TO NEVER FORGET<br />ANOTHER BIRTHDAY?
         </h2>
@@ -778,580 +862,203 @@
           Play Store account needed. No ads. Just birthdays.
         </p>
         <div class="download-actions">
-          <a
-            href="https://apk.trackbds.zubs.me/latest"
-            class="btn btn-lime"
-            style="font-size: 1.05rem; padding: 0.9rem 1.75rem"
-            ><svg class="icon" aria-hidden="true">
+          <a href="https://apk.trackbds.zubs.me/latest" class="btn btn-lime btn-big"><svg class="icon"
+              aria-hidden="true">
               <use href="#icon-download" />
             </svg>
-            <span data-i18n="download_apk_btn">Download APK (v1.10.0)</span></a
-          >
-          <a
-            href="https://app.trackbds.zubs.me"
-            class="btn btn-paper hover-orange"
-            target="_blank"
-            rel="noopener"
-            style="font-size: 1.05rem; padding: 0.9rem 1.75rem"
-            ><svg class="icon" aria-hidden="true">
+            <span data-i18n="download_apk_btn">Download APK (v1.11.0)</span></a>
+          <a href="https://app.trackbds.zubs.me" class="btn btn-paper btn-big" target="_blank" rel="noopener"><svg
+              class="icon" aria-hidden="true">
               <use href="#icon-globe" />
             </svg>
-            <span data-i18n="download_web_btn">Try Web Version</span></a
-          >
+            <span data-i18n="download_web_btn">Try Web Version</span></a>
         </div>
-        <div class="install-card tilt-card">
-          <h4 data-i18n="install_title">Installation Instructions</h4>
-          <p data-i18n="install_desc">
-            To install this APK, enable "Install from unknown sources" in your
-            Android settings. Full source code is publicly viewable on GitHub
-            for anyone to audit:
-            <a
-              href="https://github.com/itszubariel/Track-Birthdays"
-              target="_blank"
-              rel="noopener"
-              >view the source code on GitHub</a
-            >.
-          </p>
-          <hr class="install-divider" />
+      </div>
+      <div class="install-card reveal">
+        <h4 data-i18n="install_title">Installation Instructions</h4>
+        <ol class="install-steps" role="list">
+          <li style="--accent: var(--lime)">
+            <span class="install-icon"><svg class="icon" aria-hidden="true">
+                <use href="#icon-download" />
+              </svg></span>
+            <b>1</b>
+            <p data-i18n="install_step_1">Download the APK</p>
+          </li>
+          <li style="--accent: var(--blue)">
+            <span class="install-icon"><svg class="icon" aria-hidden="true">
+                <use href="#icon-shield" />
+              </svg></span>
+            <b>2</b>
+            <p data-i18n="install_step_2">
+              Allow installs from unknown sources
+            </p>
+          </li>
+          <li style="--accent: var(--pink)">
+            <span class="install-icon"><svg class="icon" aria-hidden="true">
+                <use href="#icon-party" />
+              </svg></span>
+            <b>3</b>
+            <p data-i18n="install_step_3">Open the file and install</p>
+          </li>
+        </ol>
+        <p data-i18n="install_desc">
+          To install this APK, enable "Install from unknown sources" in your
+          Android settings. Full source code is publicly viewable on GitHub
+          for anyone to audit:
+          <a href="https://github.com/itszubariel/Track-Birthdays" target="_blank" rel="noopener">view the source code
+            on GitHub</a>.
+        </p>
+        <div class="install-why">
           <p class="why-note" data-i18n="download_why_not">
-            <strong>Why not on Play Store?</strong> To keep it 100% free with no
-            ads or tracking. Sideloading gives you complete control.
+            <strong>Why not on Play Store?</strong> To keep it 100% free with
+            no ads or tracking. Sideloading gives you complete control.
           </p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer id="footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <p class="footer-brand-name" data-i18n="footer_brand">
-              Track Birthdays
-            </p>
-            <p class="footer-tagline" data-i18n="footer_tagline">
-              Never forget a birthday again. Free, source open, privacy-first.
-            </p>
-            <div
-              style="
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand-name" data-i18n="footer_brand">
+            Track Birthdays
+          </p>
+          <p class="footer-tagline" data-i18n="footer_tagline">
+            Never forget a birthday again. Free, source open, privacy-first.
+          </p>
+          <div style="
                 display: flex;
                 align-items: center;
                 gap: 0.75rem;
                 flex-wrap: wrap;
-              "
-            >
-              <a
-                href="https://github.com/itszubariel/Track-Birthdays"
-                target="_blank"
-                rel="noopener"
-                class="footer-gh-link"
-              >
+              ">
+            <a href="https://github.com/itszubariel/Track-Birthdays" target="_blank" rel="noopener"
+              class="footer-gh-link">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-github" />
+              </svg>
+              <span data-i18n="footer_gh">GitHub</span>
+            </a>
+            <div class="lang">
+              <button id="lang-toggle" type="button" aria-label="Change language">
                 <svg class="icon" aria-hidden="true">
-                  <use href="#icon-github" />
+                  <use href="#icon-globe" />
                 </svg>
-                <span data-i18n="footer_gh">GitHub</span>
-              </a>
-              <div style="position: relative">
-                <button
-                  id="lang-toggle"
-                  class="hover-orange"
-                  aria-label="Change language"
-                  style="
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 5px;
-                    background: var(--paper);
-                    color: var(--muted);
-                    border: 2px solid var(--ink);
-                    border-radius: 999px;
-                    box-shadow: 3px 3px 0 var(--ink);
-                    padding: 0.3rem 0.8rem;
-                    font-family: 'Inter', sans-serif;
-                    font-size: 0.78rem;
-                    font-weight: 700;
-                    text-transform: uppercase;
-                    letter-spacing: 0.06em;
-                    cursor: pointer;
-                    transition: transform 0.15s ease, box-shadow 0.15s ease,
-                      color 0.15s ease, background-color 0.3s ease,
-                      border-color 0.3s ease;
-                  "
-                >
-                  <svg
-                    style="width: 0.85rem; height: 0.85rem; flex-shrink: 0"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="2" y1="12" x2="22" y2="12" />
-                    <path
-                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                    />
-                  </svg>
-                  <span id="lang-label">EN</span>
+                <span id="lang-label">EN</span>
+              </button>
+              <div id="lang-dropdown">
+                <button type="button" data-lang="en" data-label="EN">
+                  English
                 </button>
-                <div
-                  id="lang-dropdown"
-                  style="
-                    display: none;
-                    position: absolute;
-                    bottom: calc(100% + 8px);
-                    left: 0;
-                    background: var(--paper);
-                    border: 2px solid var(--ink);
-                    border-radius: 0.85rem;
-                    box-shadow: 4px 4px 0 var(--ink);
-                    overflow: hidden;
-                    min-width: 150px;
-                    z-index: 999;
-                  "
-                >
-                  <button
-                    data-lang="en"
-                    data-label="EN"
-                    style="
-                      display: block;
-                      width: 100%;
-                      padding: 0.55rem 1rem;
-                      background: none;
-                      border: none;
-                      border-bottom: 1px solid var(--cream);
-                      cursor: pointer;
-                      font-family: 'Inter', sans-serif;
-                      font-size: 0.82rem;
-                      font-weight: 600;
-                      color: var(--ink);
-                      text-align: left;
-                    "
-                  >
-                    English
-                  </button>
-                  <button
-                    data-lang="es"
-                    data-label="ES"
-                    style="
-                      display: block;
-                      width: 100%;
-                      padding: 0.55rem 1rem;
-                      background: none;
-                      border: none;
-                      border-bottom: 1px solid var(--cream);
-                      cursor: pointer;
-                      font-family: 'Inter', sans-serif;
-                      font-size: 0.82rem;
-                      font-weight: 600;
-                      color: var(--ink);
-                      text-align: left;
-                    "
-                  >
-                    Español
-                  </button>
-                  <button
-                    data-lang="fr"
-                    data-label="FR"
-                    style="
-                      display: block;
-                      width: 100%;
-                      padding: 0.55rem 1rem;
-                      background: none;
-                      border: none;
-                      border-bottom: 1px solid var(--cream);
-                      cursor: pointer;
-                      font-family: 'Inter', sans-serif;
-                      font-size: 0.82rem;
-                      font-weight: 600;
-                      color: var(--ink);
-                      text-align: left;
-                    "
-                  >
-                    Français
-                  </button>
-                  <button
-                    data-lang="de"
-                    data-label="DE"
-                    style="
-                      display: block;
-                      width: 100%;
-                      padding: 0.55rem 1rem;
-                      background: none;
-                      border: none;
-                      border-bottom: 1px solid var(--cream);
-                      cursor: pointer;
-                      font-family: 'Inter', sans-serif;
-                      font-size: 0.82rem;
-                      font-weight: 600;
-                      color: var(--ink);
-                      text-align: left;
-                    "
-                  >
-                    Deutsch
-                  </button>
-                  <button
-                    data-lang="da"
-                    data-label="DA"
-                    style="
-                      display: block;
-                      width: 100%;
-                      padding: 0.55rem 1rem;
-                      background: none;
-                      border: none;
-                      border-bottom: 1px solid var(--cream);
-                      cursor: pointer;
-                      font-family: 'Inter', sans-serif;
-                      font-size: 0.82rem;
-                      font-weight: 600;
-                      color: var(--ink);
-                      text-align: left;
-                    "
-                  >
-                    Dansk
-                  </button>
-                  <button
-                    data-lang="ja"
-                    data-label="JA"
-                    style="
-                      display: block;
-                      width: 100%;
-                      padding: 0.55rem 1rem;
-                      background: none;
-                      border: none;
-                      border-bottom: 1px solid var(--cream);
-                      cursor: pointer;
-                      font-family: 'Inter', sans-serif;
-                      font-size: 0.82rem;
-                      font-weight: 600;
-                      color: var(--ink);
-                      text-align: left;
-                    "
-                  >
-                    日本語
-                  </button>
-                  <button
-                    data-lang="ko"
-                    data-label="KO"
-                    style="
-                      display: block;
-                      width: 100%;
-                      padding: 0.55rem 1rem;
-                      background: none;
-                      border: none;
-                      border-bottom: 1px solid var(--cream);
-                      cursor: pointer;
-                      font-family: 'Inter', sans-serif;
-                      font-size: 0.82rem;
-                      font-weight: 600;
-                      color: var(--ink);
-                      text-align: left;
-                    "
-                  >
-                    한국어
-                  </button>
-                  <button
-                    data-lang="zh"
-                    data-label="ZH"
-                    style="
-                      display: block;
-                      width: 100%;
-                      padding: 0.55rem 1rem;
-                      background: none;
-                      border: none;
-                      cursor: pointer;
-                      font-family: 'Inter', sans-serif;
-                      font-size: 0.82rem;
-                      font-weight: 600;
-                      color: var(--ink);
-                      text-align: left;
-                    "
-                  >
-                    中文
-                  </button>
-                </div>
+                <button type="button" data-lang="es" data-label="ES">
+                  Español
+                </button>
+                <button type="button" data-lang="fr" data-label="FR">
+                  Français
+                </button>
+                <button type="button" data-lang="de" data-label="DE">
+                  Deutsch
+                </button>
+                <button type="button" data-lang="da" data-label="DA">
+                  Dansk
+                </button>
+                <button type="button" data-lang="ja" data-label="JA">
+                  日本語
+                </button>
+                <button type="button" data-lang="ko" data-label="KO">
+                  한국어
+                </button>
+                <button type="button" data-lang="zh" data-label="ZH">
+                  中文
+                </button>
               </div>
             </div>
           </div>
-
-          <div>
-            <span class="footer-col-heading" data-i18n="footer_col_product"
-              >Product</span
-            >
-            <ul class="footer-links" role="list">
-              <li><a href="#features" data-i18n="nav_features">Features</a></li>
-              <li>
-                <a href="#how-it-works" data-i18n="nav_how_it_works"
-                  >How It Works</a
-                >
-              </li>
-              <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
-              <li><a href="#download" data-i18n="nav_download">Download</a></li>
-              <li><a href="#footer" data-i18n="nav_about">About</a></li>
-              <li>
-                <a href="/changelog" data-i18n="footer_changelog">Changelog</a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <span class="footer-col-heading" data-i18n="footer_col_legal"
-              >Legal</span
-            >
-            <ul class="footer-links" role="list">
-              <li>
-                <a href="/license" data-i18n="footer_license">License</a>
-              </li>
-              <li>
-                <a href="/privacy" data-i18n="footer_policy">Privacy Policy</a>
-              </li>
-              <li>
-                <a href="/terms" data-i18n="footer_terms">Terms of Service</a>
-              </li>
-              <li>
-                <a href="/assets" data-i18n="footer_assets">Brand Assets</a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <span class="footer-col-heading" data-i18n="footer_col_support"
-              >Support</span
-            >
-            <ul class="footer-links" role="list">
-              <li>
-                <a href="/help" data-i18n="footer_help">Help Center</a>
-              </li>
-              <li>
-                <a href="/contact" data-i18n="footer_contact">Contact Us</a>
-              </li>
-              <li>
-                <a
-                  href="mailto:contact.trackbirthdays@gmail.com"
-                  data-i18n="footer_email"
-                  >Email Us</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/itszubariel/Track-Birthdays/issues"
-                  target="_blank"
-                  rel="noopener"
-                  data-i18n="footer_report"
-                  >Report an Issue</a
-                >
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <div class="footer-bottom">
-          <p>
-            <span data-i18n="footer_copyright"
-              >© 2026 Track Birthdays. Made with</span
-            >
-            <svg
-              aria-label="love"
-              role="img"
-              style="
+        <div>
+          <span class="footer-col-heading" data-i18n="footer_col_product">Product</span>
+          <ul class="footer-links" role="list">
+            <li><a href="#features" data-i18n="nav_features">Features</a></li>
+            <li>
+              <a href="#how-it-works" data-i18n="nav_how_it_works">How It Works</a>
+            </li>
+            <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+            <li><a href="#download" data-i18n="nav_download">Download</a></li>
+            <li><a href="#footer" data-i18n="nav_about">About</a></li>
+            <li>
+              <a href="/changelog" data-i18n="footer_changelog">Changelog</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-col-heading" data-i18n="footer_col_legal">Legal</span>
+          <ul class="footer-links" role="list">
+            <li>
+              <a href="/license" data-i18n="footer_license">License</a>
+            </li>
+            <li>
+              <a href="/privacy" data-i18n="footer_policy">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="/terms" data-i18n="footer_terms">Terms of Service</a>
+            </li>
+            <li>
+              <a href="/assets" data-i18n="footer_assets">Brand Assets</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-col-heading" data-i18n="footer_col_support">Support</span>
+          <ul class="footer-links" role="list">
+            <li>
+              <a href="/help" data-i18n="footer_help">Help Center</a>
+            </li>
+            <li>
+              <a href="/contact" data-i18n="footer_contact">Contact Us</a>
+            </li>
+            <li>
+              <a href="mailto:contact.trackbirthdays@gmail.com" data-i18n="footer_email">Email Us</a>
+            </li>
+            <li>
+              <a href="https://github.com/itszubariel/Track-Birthdays/issues" target="_blank" rel="noopener"
+                data-i18n="footer_report">Report an Issue</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          <span data-i18n="footer_copyright">© 2026 Track Birthdays. Made with</span>
+          <svg aria-label="love" role="img" style="
                 width: 0.9em;
                 height: 0.9em;
                 vertical-align: middle;
                 color: var(--pink);
-              "
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
-              />
+              " viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span data-i18n="footer_people_who_care">for people who care.</span>
+        </p>
+        <div style="display: flex; align-items: center; gap: 0.75rem">
+          <a href="https://github.com/itszubariel" target="_blank" rel="noopener" class="footer-bottom-gh"
+            aria-label="GitHub profile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <use href="#icon-github" />
             </svg>
-            <span data-i18n="footer_people_who_care">for people who care.</span>
-          </p>
-          <div style="display: flex; align-items: center; gap: 0.75rem">
-            <a
-              href="https://github.com/itszubariel"
-              target="_blank"
-              rel="noopener"
-              class="footer-bottom-gh"
-              aria-label="GitHub profile"
-            >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <use href="#icon-github" />
-              </svg>
-            </a>
-          </div>
+          </a>
         </div>
       </div>
-    </footer>
+    </div>
+  </footer>
 
-    <script>
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible");
-              revealObserver.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.12 },
-      );
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => revealObserver.observe(el));
+  <script type="module" src="./ts/shared.ts"></script>
+  <script type="module" src="./ts/home.ts"></script>
+</body>
 
-      document.querySelectorAll(".tilt-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty(
-            "--rx",
-            `${((e.clientY - r.top) / r.height - 0.5) * -8}deg`,
-          );
-          card.style.setProperty(
-            "--ry",
-            `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`,
-          );
-        });
-        card.addEventListener("mouseleave", () => {
-          card.style.setProperty("--rx", "0deg");
-          card.style.setProperty("--ry", "0deg");
-        });
-      });
-
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", (e) => {
-          e.preventDefault();
-          const t = document.querySelector(a.getAttribute("href"));
-          if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-
-      fetch("https://api.trackbds.zubs.me/api/stats", {
-        cache: "no-cache",
-      })
-        .then((r) => r.json())
-        .then((data) => {
-          const fmt = (n) => n.toLocaleString("en-US");
-          const map = {
-            "apk-downloads": (d) => fmt(d.apkDownloads),
-            "web-users": (d) => fmt(d.webUsers),
-            "birthdays-tracked": (d) => fmt(d.birthdaysTracked),
-            "active-month": (d) => fmt(d.activeThisMonth),
-            "user-rating": (d) => d.userRating + "★",
-            uptime: (d) => d.uptime + "%",
-            "notifications-sent": (d) => fmt(d.notificationsSent),
-            "groups-created": (d) => fmt(d.groupsCreated),
-            countries: (d) => fmt(d.countries),
-          };
-          document.querySelectorAll("[data-stat]").forEach((el) => {
-            const key = el.getAttribute("data-stat");
-            if (map[key]) el.textContent = map[key](data);
-          });
-        })
-        .catch(() => {});
-    </script>
-
-    <script>
-      (function () {
-        const btn = document.querySelector(".theme-toggle");
-        const html = document.documentElement;
-
-        function setTheme(theme) {
-          html.setAttribute("data-theme", theme);
-          localStorage.setItem("theme", theme);
-        }
-
-        btn.addEventListener("click", function () {
-          const current = html.getAttribute("data-theme");
-          setTheme(current === "dark" ? "light" : "dark");
-        });
-      })();
-    </script>
-
-    <script type="module">
-      import { setLanguage } from "./ts/shared.ts";
-
-      (function () {
-        const toggle = document.getElementById("lang-toggle");
-        const dropdown = document.getElementById("lang-dropdown");
-        if (!toggle || !dropdown) return;
-
-        toggle.addEventListener("mouseenter", () => {
-          toggle.style.transform = "translate(2px,2px)";
-          toggle.style.boxShadow = "1px 1px 0 var(--ink)";
-        });
-        toggle.addEventListener("mouseleave", () => {
-          toggle.style.transform = "";
-          toggle.style.boxShadow = "3px 3px 0 var(--ink)";
-        });
-
-        toggle.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const open = dropdown.style.display === "block";
-          dropdown.style.display = open ? "none" : "block";
-        });
-
-        dropdown.querySelectorAll("[data-lang]").forEach((btn) => {
-          btn.addEventListener("mouseenter", () => {
-            btn.style.background = "var(--cream)";
-          });
-          btn.addEventListener("mouseleave", () => {
-            btn.style.background = "none";
-          });
-          btn.addEventListener("click", () => {
-            const lang = btn.getAttribute("data-lang");
-            if (lang) {
-              setLanguage(lang);
-            }
-            document.getElementById("lang-label").textContent =
-              btn.getAttribute("data-label");
-            dropdown.style.display = "none";
-          });
-        });
-
-        document.addEventListener("click", () => {
-          dropdown.style.display = "none";
-        });
-      })();
-    </script>
-
-    <script>
-      (function () {
-        const faqItems = document.querySelectorAll(".faq-item");
-
-        faqItems.forEach((item) => {
-          const question = item.querySelector(".faq-question");
-          const answer = item.querySelector(".faq-answer");
-
-          question.addEventListener("click", function () {
-            const isActive = item.classList.contains("active");
-
-            faqItems.forEach((otherItem) => {
-              if (otherItem !== item) {
-                otherItem.classList.remove("active");
-                otherItem
-                  .querySelector(".faq-question")
-                  .setAttribute("aria-expanded", "false");
-              }
-            });
-
-            if (isActive) {
-              item.classList.remove("active");
-              question.setAttribute("aria-expanded", "false");
-            } else {
-              item.classList.add("active");
-              question.setAttribute("aria-expanded", "true");
-            }
-          });
-        });
-      })();
-    </script>
-  </body>
 </html>
