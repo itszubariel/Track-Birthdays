@@ -1,0 +1,99 @@
+:root {
+  --intro: 1100ms;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+  animation: intro-gone 0s linear 1.9s forwards;
+}
+
+.intro i {
+  background: #ff7a1a;
+  border-inline: 2px solid #211713;
+  animation: intro-up 0.7s cubic-bezier(0.7, 0, 0.2, 1) 0.85s forwards;
+}
+
+.intro i:nth-child(2) {
+  background: #ff4fa3;
+  animation-delay: 0.93s;
+}
+
+.intro i:nth-child(3) {
+  background: #60d7ff;
+  animation-delay: 1.01s;
+}
+
+.intro i:nth-child(4) {
+  background: #c7ff4d;
+  animation-delay: 1.09s;
+}
+
+.intro span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8rem;
+  height: 8rem;
+  margin: -4rem 0 0 -4rem;
+  display: grid;
+  place-items: center;
+  border: 4px solid #211713;
+  border-radius: 2rem;
+  background: #fffaf0;
+  color: #211713;
+  box-shadow: 10px 10px 0 #211713;
+  animation: intro-cake 1.15s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.intro svg {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+@keyframes intro-up {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes intro-cake {
+  0% {
+    transform: scale(0) rotate(-200deg);
+  }
+  55%,
+  75% {
+    transform: none;
+  }
+  100% {
+    transform: scale(0) rotate(90deg);
+  }
+}
+
+@keyframes intro-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+html.no-intro {
+  --intro: 0ms;
+}
+
+html.no-intro .intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --intro: 0ms;
+  }
+
+  .intro {
+    display: none;
+  }
+}
