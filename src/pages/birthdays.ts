@@ -44,6 +44,7 @@ import { bindReminderChips, reminderChips } from "../features/reminders";
 import { confirmDialog } from "../features/confirm-dialog";
 import { bindSavedGiftsCard, savedGiftsCard } from "../features/saved-gifts";
 import { celebrate } from "../features/confetti";
+import { importFromContacts } from "./import";
 
 let activeGroupFilter: string = "all";
 let cachedScrollPosition: number = 0;
@@ -101,7 +102,7 @@ async function resetStaleWishedFlags(): Promise<void> {
   }
 }
 
-function daysUntilBirthday(dateStr: string): number {
+export function daysUntilBirthday(dateStr: string): number {
   const { month, day } = parseStoredDate(dateStr);
   const today = new Date();
   const todayMidnight = new Date(
@@ -191,7 +192,11 @@ function nextBirthdayMonth(dateStr: string): number {
   return next.getMonth();
 }
 
-function birthdayCard(birthday: any, days: number, archived = false): string {
+export function birthdayCard(
+  birthday: any,
+  days: number,
+  archived = false,
+): string {
   const daysLabel =
     days === 0
       ? t("birthdays_today_label")
@@ -204,7 +209,9 @@ function birthdayCard(birthday: any, days: number, archived = false): string {
   const accent = accentFor(birthday.type);
 
   const avatarInner = birthday.avatar_url
-    ? `<img src="${esc(birthday.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    ? `<img src="${esc(
+        birthday.avatar_url,
+      )}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
     : `<span style="font-family:'Inter',sans-serif;font-weight:800;font-size:0.8rem;">${esc(
         getInitials(birthday.name),
       )}</span>`;
@@ -245,7 +252,9 @@ function birthdayCard(birthday: any, days: number, archived = false): string {
         ">${avatarInner}</div>
         <div style="min-width:0;">
           <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-            <h3 style="font-family:'Inter',sans-serif;font-weight:700;color:var(--ink);font-size:0.92rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 0.3s ease;">${esc(birthday.name)}</h3>
+            <h3 style="font-family:'Inter',sans-serif;font-weight:700;color:var(--ink);font-size:0.92rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 0.3s ease;">${esc(
+              birthday.name,
+            )}</h3>
           </div>
           ${
             ageStr
@@ -282,17 +291,17 @@ function birthdayCard(birthday: any, days: number, archived = false): string {
   `;
 }
 
-function spotlightCard(
-  birthday: any,
-  days: number,
-  slide = false,
-): string {
+function spotlightCard(birthday: any, days: number, slide = false): string {
   const ageStr = ageLine(birthday.date, birthday.type, days);
   const isBirthday = normalizeType(birthday.type) === "birthday";
   const accent = accentFor(birthday.type);
 
   return `
-    <section style="${slide ? "box-sizing:border-box;padding:0 4px 6px 0;scroll-snap-align:start;" : "margin-bottom:1.25rem;"}" data-birthday-id="${birthday.id}">
+    <section style="${
+      slide
+        ? "box-sizing:border-box;padding:0 4px 6px 0;scroll-snap-align:start;"
+        : "margin-bottom:1.25rem;"
+    }" data-birthday-id="${birthday.id}">
       <div style="
         ${slide ? "box-sizing:border-box;" : ""}
         position:relative;overflow:hidden;
@@ -327,7 +336,11 @@ function spotlightCard(
                 : t("birthdays_spotlight_coming")
             }</span>
           </div>
-          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.75rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;line-height:0.95;transition:color 0.3s ease;${slide ? "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;" : ""}">${esc(birthday.name)}</h2>
+          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.75rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;line-height:0.95;transition:color 0.3s ease;${
+            slide
+              ? "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;"
+              : ""
+          }">${esc(birthday.name)}</h2>
           ${
             ageStr
               ? `<p style="color:${accent};font-size:0.8rem;font-weight:700;margin:0 0 2px;transition:color 0.3s ease;">${ageStr}</p>`
@@ -361,7 +374,9 @@ function spotlightSection(list: any[]): string {
         ${list
           .map(
             (_, i) =>
-              `<span data-spotlight-dot style="width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink);background:${i === 0 ? "var(--orange)" : "transparent"};"></span>`,
+              `<span data-spotlight-dot style="width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink);background:${
+                i === 0 ? "var(--orange)" : "transparent"
+              };"></span>`,
           )
           .join("")}
       </div>
@@ -410,7 +425,9 @@ function groupFilterBtn(id: string, name: string, color: string): string {
       <span style="width:7px;height:7px;border-radius:50%;background:${color};display:inline-block;flex-shrink:0;pointer-events:none;"></span>
       <span style="font-size:0.72rem;font-weight:700;color:${
         active ? color : "var(--muted)"
-      };font-family:'Inter',sans-serif;pointer-events:none;text-transform:uppercase;letter-spacing:0.06em;">${esc(name)}</span>
+      };font-family:'Inter',sans-serif;pointer-events:none;text-transform:uppercase;letter-spacing:0.06em;">${esc(
+    name,
+  )}</span>
     </button>
   `;
 }
@@ -534,7 +551,7 @@ export async function renderBirthdays(
     </style>
 
     <header class="bday-header">
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="season-mark" style="display:flex;align-items:center;gap:8px;">
         <span class="material-symbols-outlined" style="font-size:1.5rem;color:var(--orange);">cake</span>
         <h1 class="bday-header-title">${t("birthdays_header_title")}</h1>
       </div>
@@ -853,6 +870,40 @@ function bindCardClick(container: HTMLElement) {
   });
 }
 
+function emptyActions(): string {
+  const style = (background: string, color: string) =>
+    `display:flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:16rem;height:48px;border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);background:${background};color:${color};font-family:'Inter',sans-serif;font-weight:900;font-size:0.9rem;cursor:pointer;`;
+  return `
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:1.5rem;">
+      <button type="button" data-empty="add" style="${style(
+        "var(--lime)",
+        "var(--on-accent-dark)",
+      )}">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">add</span>${t(
+          "add_header_title",
+        )}
+      </button>
+      <button type="button" data-empty="import" style="${style(
+        "var(--paper)",
+        "var(--ink)",
+      )}">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">contacts</span>${t(
+          "profile_import_contacts",
+        )}
+      </button>
+    </div>`;
+}
+
+function bindEmptyActions(list: HTMLElement): void {
+  list.querySelector('[data-empty="add"]')?.addEventListener("click", () => {
+    document.getElementById("fab-add")?.click();
+  });
+  list.querySelector('[data-empty="import"]')?.addEventListener("click", () => {
+    const content = document.getElementById("page-content");
+    if (content) importFromContacts(content, getNavGeneration(), "birthdays");
+  });
+}
+
 function renderList(list: HTMLElement, birthdays: any[], archived: any[] = []) {
   if (birthdays.length === 0 && archived.length === 0) {
     list.innerHTML = `
@@ -864,8 +915,10 @@ function renderList(list: HTMLElement, birthdays: any[], archived: any[] = []) {
         <p style="margin:6px 0 0;font-size:0.82rem;color:var(--muted);">${t(
           "birthdays_empty_subtitle",
         )}</p>
+        ${getStore().birthdays.length === 0 ? emptyActions() : ""}
       </div>
     `;
+    bindEmptyActions(list);
     return;
   }
 
@@ -950,6 +1003,10 @@ async function renderOriginPage(
     setCurrentPage("calendar" as any);
     const { renderCalendar } = await import("./calendar");
     renderCalendar(container, getNavGeneration(), true);
+  } else if (returnTo === "groups") {
+    setCurrentPage("groups" as any);
+    const { renderOpenGroup } = await import("./groups");
+    renderOpenGroup(container);
   } else {
     renderBirthdays(container, getNavGeneration(), true);
   }
@@ -989,7 +1046,9 @@ export function renderDetailView(
   const ageStr = ageLine(birthday.date, birthday.type, days);
 
   const avatarInner = birthday.avatar_url
-    ? `<img src="${esc(birthday.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    ? `<img src="${esc(
+        birthday.avatar_url,
+      )}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
     : `<span style="font-family:'Inter',sans-serif;font-weight:800;font-size:1.25rem;">${birthday.name
         .split(" ")
         .map((n: string) => n[0])
@@ -1167,7 +1226,9 @@ export function renderDetailView(
             </button>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-            <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0;transition:color 0.3s ease;">${esc(birthday.name)}</h2>
+            <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0;transition:color 0.3s ease;">${esc(
+              birthday.name,
+            )}</h2>
           </div>
           ${
             ageStr
@@ -1205,7 +1266,9 @@ export function renderDetailView(
       </div>
 
       <!-- Notify toggle -->
-      <div class="detail-section-card" id="notify-card" style="cursor:${birthday.notify !== false ? "pointer" : "default"};">
+      <div class="detail-section-card" id="notify-card" style="cursor:${
+        birthday.notify !== false ? "pointer" : "default"
+      };">
         <div style="display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:8px;">
           <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">notifications</span>
@@ -1226,7 +1289,9 @@ export function renderDetailView(
           </span>
         </label>
         </div>
-        <div id="reminder-card" style="display:${birthday.notify !== false ? "block" : "none"};">
+        <div id="reminder-card" style="display:${
+          birthday.notify !== false ? "block" : "none"
+        };">
           ${reminderChips(birthday)}
         </div>
       </div>
@@ -1238,7 +1303,9 @@ export function renderDetailView(
           ? `
         <div class="detail-section-card">
           <p class="detail-stat-label">${t("birthdays_detail_notes")}</p>
-          <p style="color:var(--muted);font-size:0.88rem;margin:0;line-height:1.6;transition:color 0.3s ease;">${esc(birthday.notes)}</p>
+          <p style="color:var(--muted);font-size:0.88rem;margin:0;line-height:1.6;transition:color 0.3s ease;">${esc(
+            birthday.notes,
+          )}</p>
         </div>
       `
           : ""
@@ -1254,7 +1321,9 @@ export function renderDetailView(
           <label class="detail-field-label">${t(
             "birthdays_detail_name_label",
           )}</label>
-          <input id="edit-name" class="detail-input" type="text" value="${esc(birthday.name)}" autocomplete="off" />
+          <input id="edit-name" class="detail-input" type="text" value="${esc(
+            birthday.name,
+          )}" autocomplete="off" />
         </div>
 
         <div>
@@ -1434,13 +1503,7 @@ export function renderDetailView(
 
   document.getElementById("back-btn")?.addEventListener("click", async () => {
     clearSubviewStack(detailState.returnTo);
-    if (returnTo === "calendar") {
-      setCurrentPage("calendar" as any);
-      const { renderCalendar } = await import("./calendar");
-      renderCalendar(container, getNavGeneration(), true);
-    } else {
-      renderBirthdays(container, getNavGeneration(), true);
-    }
+    await renderOriginPage(returnTo, container);
   });
 
   animateSlideUp(container);
@@ -1465,46 +1528,41 @@ export function renderDetailView(
     });
   }
 
-  [
-    "send-wishes-btn",
-    "gift-ideas-btn",
-    "archive-btn",
-    "delete-btn",
-  ].forEach((id) => {
-    const btn = document.getElementById(id) as HTMLButtonElement;
-    if (!btn) return;
-    const originalColor = btn.style.color;
-    const hoverColor = id === "delete-btn" ? "var(--pink)" : "var(--orange)";
-    const primary = id === "send-wishes-btn";
-    btn.addEventListener("mouseenter", () => {
-      btn.style.transform = primary ? "translate(3px,3px)" : "translate(2px,2px)";
-      btn.style.boxShadow = primary
-        ? "1px 1px 0 var(--ink)"
-        : "2px 2px 0 var(--ink)";
-      btn.style.color = primary ? originalColor : hoverColor;
-    });
-    btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "";
-      btn.style.boxShadow = "4px 4px 0 var(--ink)";
-      btn.style.color = originalColor;
-    });
-  });
+  ["send-wishes-btn", "gift-ideas-btn", "archive-btn", "delete-btn"].forEach(
+    (id) => {
+      const btn = document.getElementById(id) as HTMLButtonElement;
+      if (!btn) return;
+      const originalColor = btn.style.color;
+      const hoverColor = id === "delete-btn" ? "var(--pink)" : "var(--orange)";
+      const primary = id === "send-wishes-btn";
+      btn.addEventListener("mouseenter", () => {
+        btn.style.transform = primary
+          ? "translate(3px,3px)"
+          : "translate(2px,2px)";
+        btn.style.boxShadow = primary
+          ? "1px 1px 0 var(--ink)"
+          : "2px 2px 0 var(--ink)";
+        btn.style.color = primary ? originalColor : hoverColor;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+        btn.style.boxShadow = "4px 4px 0 var(--ink)";
+        btn.style.color = originalColor;
+      });
+    },
+  );
 
   document.getElementById("send-wishes-btn")?.addEventListener("click", () => {
     const host = container.parentElement;
     if (!host) return;
-    openWishSheet(
-      host,
-      { name: birthday.name, type: birthday.type },
-      () => {
-        if (
-          !birthday.wished &&
-          !birthday.archived &&
-          daysUntilBirthday(birthday.date) === 0
-        )
-          document.getElementById("wished-btn")?.click();
-      },
-    );
+    openWishSheet(host, { name: birthday.name, type: birthday.type }, () => {
+      if (
+        !birthday.wished &&
+        !birthday.archived &&
+        daysUntilBirthday(birthday.date) === 0
+      )
+        document.getElementById("wished-btn")?.click();
+    });
   });
 
   document.getElementById("wished-btn")?.addEventListener("click", async () => {
@@ -1906,7 +1964,9 @@ export function renderDetailView(
         showBdayToast(t("toast_birthday_deleted"), "success");
         await supabase.storage
           .from("avatars")
-          .remove([`${deletedBirthday.user_id}/birthdays/${deletedBirthday.id}`]);
+          .remove([
+            `${deletedBirthday.user_id}/birthdays/${deletedBirthday.id}`,
+          ]);
         const {
           data: { session },
         } = await supabase.auth.getSession();
