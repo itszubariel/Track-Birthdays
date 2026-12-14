@@ -1,5 +1,19 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+import season from "./landing/season.json";
+
+function seasonDefault(): Plugin {
+  return {
+    name: "season-default",
+    generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "season.json",
+        source: JSON.stringify(season),
+      });
+    },
+  };
+}
 
 function localApi(): Plugin {
   return {
@@ -36,6 +50,7 @@ function localApi(): Plugin {
 export default defineConfig({
   plugins: [
     localApi(),
+    seasonDefault(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "auto",
