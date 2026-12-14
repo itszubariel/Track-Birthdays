@@ -39,7 +39,7 @@ A solid, high-contrast look modeled after print design:
 - **Today's Spotlight:** Confetti on the big day, and swipe between everyone celebrating.
 - **Upcoming First:** Passed dates sink to the bottom of the list.
 - **Calendar:** A rolling 12-month view with photo bubbles on each date.
-- **Groups:** Color-code people and filter the list.
+- **Groups:** Color-code people, filter the list, and open a group to see everyone in it.
 
 ### Send Wishes
 
@@ -57,6 +57,11 @@ A solid, high-contrast look modeled after print design:
 - Tapping a reminder opens that person.
 - Web Push on the web app, native notifications on Android.
 - Mute any entry without turning off the rest.
+
+### Seasonal Theme
+
+- A Christmas look with a Santa hat logo, snow and lights.
+- Turn it off, or just the snow, in your profile.
 
 ### Languages
 
