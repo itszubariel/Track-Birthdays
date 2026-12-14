@@ -24,6 +24,7 @@ import {
   bindButtonFeedback,
 } from "../features/animations";
 import { showError } from "../services/errors";
+import { birthdayCard, daysUntilBirthday } from "./birthdays";
 
 const GROUP_COLORS = Object.values(LETTER_COLORS);
 
@@ -193,11 +194,11 @@ export async function renderGroups(
           <div style="display:flex;align-items:center;gap:10px;">
             <div style="position:relative;width:34px;height:34px;flex-shrink:0;">
               <div id="group-color-preview" style="width:34px;height:34px;border-radius:50%;background:${
-              GROUP_COLORS[0]
-            };border:2px solid var(--ink);box-shadow:none;flex-shrink:0;transition:border-color 0.3s ease;"></div>
+                GROUP_COLORS[0]
+              };border:2px solid var(--ink);box-shadow:none;flex-shrink:0;transition:border-color 0.3s ease;"></div>
               <input id="group-color" type="color" value="${
-              GROUP_COLORS[0]
-            }" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
+                GROUP_COLORS[0]
+              }" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;">
             </div>
             <span id="group-color-label" style="font-size:0.82rem;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600;transition:color 0.3s ease;">${
               GROUP_COLORS[0]
@@ -217,7 +218,8 @@ export async function renderGroups(
   `;
 
   document.querySelector(".app-shell > #add-group-modal")?.remove();
-  const newGroupSheet = container.querySelector<HTMLElement>("#add-group-modal");
+  const newGroupSheet =
+    container.querySelector<HTMLElement>("#add-group-modal");
   const shell = document.querySelector(".app-shell");
   if (newGroupSheet && shell) {
     newGroupSheet.style.display = "none";
@@ -332,7 +334,9 @@ function groupCard(group: any): string {
   const count = group.birthdays?.[0]?.count || 0;
   const color = esc(group.color || "var(--orange)");
   const avatarInner = group.avatar_url
-    ? `<img src="${esc(group.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    ? `<img src="${esc(
+        group.avatar_url,
+      )}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
     : `<span class="material-symbols-outlined" style="color:${color};font-variation-settings:'FILL' 1;">group</span>`;
 
   return `
@@ -344,7 +348,9 @@ function groupCard(group: any): string {
           ${avatarInner}
         </div>
         <div>
-          <h3 style="font-weight:700;font-size:0.92rem;margin:0 0 2px;color:var(--ink);transition:color 0.3s ease;">${esc(group.name)}</h3>
+          <h3 style="font-weight:700;font-size:0.92rem;margin:0 0 2px;color:var(--ink);transition:color 0.3s ease;">${esc(
+            group.name,
+          )}</h3>
           <p style="font-size:0.72rem;color:var(--muted);margin:0;transition:color 0.3s ease;">${
             count === 1
               ? t("groups_member_count").replace("{count}", count)
@@ -368,11 +374,36 @@ function bindGroupCardClick(container: HTMLElement) {
   });
 }
 
+let openGroupId = "";
+
+export function renderOpenGroup(container: HTMLElement): void {
+  const group = getStore().groups.find((g) => g.id === openGroupId);
+  if (group) renderGroupDetail(container, group);
+  else renderGroups(container, getNavGeneration());
+}
+
+function groupMembers(groupId: string): string {
+  const members = getStore()
+    .birthdays.filter((b) => b.group_id === groupId)
+    .map((b) => ({ b, days: daysUntilBirthday(b.date) }))
+    .sort(
+      (a, z) => Number(a.b.archived) - Number(z.b.archived) || a.days - z.days,
+    );
+  if (!members.length)
+    return `<p style="margin:0;text-align:center;font-size:0.82rem;color:var(--muted);">${t(
+      "groups_no_members",
+    )}</p>`;
+  return members
+    .map(({ b, days }) => birthdayCard(b, days, b.archived))
+    .join("");
+}
+
 export function renderGroupDetail(
   container: HTMLElement,
   group: any,
   initialValues?: { name: string; color: string } | null,
 ) {
+  openGroupId = group.id;
   setSubView(true);
   updateFABVisibility();
 
@@ -384,9 +415,13 @@ export function renderGroupDetail(
   setSubviewStack("groups", [detailState]);
 
   const color = esc(group.color || "var(--orange)");
-  const count = group.birthdays?.[0]?.count || 0;
+  const count = getStore().birthdays.filter(
+    (b) => b.group_id === group.id,
+  ).length;
   const avatarInner = group.avatar_url
-    ? `<img src="${esc(group.avatar_url)}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    ? `<img src="${esc(
+        group.avatar_url,
+      )}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
     : `<span class="material-symbols-outlined" style="color:${color};font-size:1.75rem;font-variation-settings:'FILL' 1;">group</span>`;
 
   container.innerHTML = `
@@ -415,6 +450,8 @@ export function renderGroupDetail(
         padding:1.25rem;display:flex;flex-direction:column;gap:1rem;
         transition:background-color 0.3s ease, border-color 0.3s ease;
       }
+      #gd-members .bday-card { box-shadow:4px 4px 0 var(--ink);cursor:pointer; }
+      #gd-members .bday-card:last-child { margin-bottom:0 !important; }
       .gd-input {
         width:100%;height:48px;
         background:var(--cream);border:2px solid var(--ink);
@@ -488,14 +525,21 @@ export function renderGroupDetail(
               <span class="material-symbols-outlined" style="font-size:10px;color:var(--orange);">photo_camera</span>
             </button>
           </div>
-          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0 0 4px;transition:color 0.3s ease;">${esc(group.name)}</h2>
+          <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0 0 4px;transition:color 0.3s ease;">${esc(
+            group.name,
+          )}</h2>
           <p style="color:var(--muted);font-size:0.8rem;margin:0;transition:color 0.3s ease;">${
             count === 1
-              ? t("groups_member_count").replace("{count}", count)
-              : t("groups_member_count_plural").replace("{count}", count)
+              ? t("groups_member_count").replace("{count}", String(count))
+              : t("groups_member_count_plural").replace(
+                  "{count}",
+                  String(count),
+                )
           }</p>
         </div>
       </div>
+
+      <div id="gd-members">${groupMembers(group.id)}</div>
 
       <!-- Edit form -->
       <div class="gd-section">
@@ -504,7 +548,9 @@ export function renderGroupDetail(
         )}</p>
         <div>
           <label class="gd-field-label">${t("groups_name_label")}</label>
-          <input id="gd-name" class="gd-input" type="text" value="${esc(group.name)}" autocomplete="off" />
+          <input id="gd-name" class="gd-input" type="text" value="${esc(
+            group.name,
+          )}" autocomplete="off" />
         </div>
         <div>
           <label class="gd-field-label">${t(
@@ -612,6 +658,26 @@ export function renderGroupDetail(
 
   animateSlideUp(container);
   bindButtonFeedback(container);
+
+  document
+    .getElementById("gd-members")
+    ?.addEventListener("click", async (e) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>(
+        "[data-birthday-id]",
+      );
+      const birthday = getStore().birthdays.find(
+        (b) => b.id === card?.dataset.birthdayId,
+      );
+      if (!birthday) return;
+      const { renderDetailView } = await import("./birthdays");
+      renderDetailView(
+        container,
+        birthday,
+        getStore().groups,
+        getNavGeneration(),
+        "groups",
+      );
+    });
 
   document.getElementById("gd-save")?.addEventListener("click", async () => {
     const name = (
