@@ -310,11 +310,11 @@ const translations: TranslationMap = {
     zh: "无法保存礼物建议",
   },
   saved_gifts_confirm: {
-    en: "Remove \"{name}\" from saved gift ideas?",
+    en: 'Remove "{name}" from saved gift ideas?',
     es: "¿Quitar «{name}» de las ideas guardadas?",
     fr: "Retirer « {name} » des idées enregistrées ?",
     de: "„{name}“ aus den gespeicherten Geschenkideen entfernen?",
-    da: "Fjern \"{name}\" fra de gemte gaveideer?",
+    da: 'Fjern "{name}" fra de gemte gaveideer?',
     ja: "「{name}」を保存したプレゼント案から削除しますか？",
     ko: "저장한 선물 아이디어에서 '{name}'을(를) 삭제할까요?",
     zh: "要从已保存的礼物建议中移除“{name}”吗？",
@@ -1108,6 +1108,36 @@ const translations: TranslationMap = {
     ja: "誕生日を読み込み中...",
     ko: "생일 불러오는 중...",
     zh: "正在加载生日...",
+  },
+  groups_no_members: {
+    en: "No birthdays in this group yet",
+    es: "Aún no hay cumpleaños en este grupo",
+    fr: "Aucun anniversaire dans ce groupe",
+    de: "Noch keine Geburtstage in dieser Gruppe",
+    da: "Ingen fødselsdage i denne gruppe endnu",
+    ja: "このグループにはまだ誕生日がありません",
+    ko: "이 그룹에는 아직 생일이 없어요",
+    zh: "此群组还没有生日",
+  },
+  profile_season_title: {
+    en: "Seasonal theme",
+    es: "Tema de temporada",
+    fr: "Thème de saison",
+    de: "Saison-Design",
+    da: "Sæsontema",
+    ja: "季節のテーマ",
+    ko: "시즌 테마",
+    zh: "节日主题",
+  },
+  profile_season_snow: {
+    en: "Falling snow",
+    es: "Nieve cayendo",
+    fr: "Neige qui tombe",
+    de: "Schneefall",
+    da: "Faldende sne",
+    ja: "雪の演出",
+    ko: "눈 내리기",
+    zh: "飘雪效果",
   },
   birthdays_empty_title: {
     en: "No birthdays yet",
@@ -3988,6 +4018,7 @@ export function setLang(code: string): void {
   try {
     localStorage.setItem(STORAGE_KEY, code);
   } catch {}
+  document.dispatchEvent(new CustomEvent("langchange"));
 }
 
 export function getLang(): string {
