@@ -1,4 +1,9 @@
 import { translations } from "./i18n.ts";
+import "./fx.ts";
+import "./pages.ts";
+import { initSeason } from "./season.ts";
+
+initSeason();
 
 export function setLanguage(langCode: string): void {
   console.log("--- Translation Start ---");
@@ -21,6 +26,8 @@ export function setLanguage(langCode: string): void {
     }
   });
   window.scrollTo(0, 0);
+  document.documentElement.lang = langCode;
+  document.dispatchEvent(new CustomEvent("langchange"));
   console.log("--- Translation End ---");
 }
 
