@@ -90,7 +90,9 @@ function bindThemeToggle(): void {
 
 function agreement(key: string): string {
   const link = (path: string, label: string) =>
-    `<a href="https://trackbirthdays.zubs.me/${path}" target="_blank" rel="noopener">${t(label)}</a>`;
+    `<a href="https://trackbirthdays.zubs.me/${path}" target="_blank" rel="noopener">${t(
+      label,
+    )}</a>`;
   return t(key)
     .replace("{terms}", link("terms", "auth_terms"))
     .replace("{privacy}", link("privacy", "auth_privacy"));
@@ -469,15 +471,23 @@ function renderForgotPassword(): void {
 
           <div class="auth-fields">
             <div>
-              <label class="auth-label" for="reset-email">${t("auth_email")}</label>
-              <input id="reset-email" class="auth-input" type="email" placeholder="${t("auth_email_placeholder")}" autocomplete="email" />
+              <label class="auth-label" for="reset-email">${t(
+                "auth_email",
+              )}</label>
+              <input id="reset-email" class="auth-input" type="email" placeholder="${t(
+                "auth_email_placeholder",
+              )}" autocomplete="email" />
             </div>
 
-            <button id="reset-btn" class="auth-btn-primary">${t("auth_send_reset")}</button>
+            <button id="reset-btn" class="auth-btn-primary">${t(
+              "auth_send_reset",
+            )}</button>
 
             <div class="auth-switch">
               ${t("auth_remember")}
-              <span id="back-to-login" class="auth-switch-link">${t("auth_back_to_login")}</span>
+              <span id="back-to-login" class="auth-switch-link">${t(
+                "auth_back_to_login",
+              )}</span>
             </div>
           </div>
 
@@ -569,9 +579,15 @@ export function renderAuth(): void {
               <h1 class="auth-title">${t("auth_check_title")}</h1>
               <p class="auth-subtitle">${t("auth_check_body")}</p>
               <p class="auth-subtitle" id="pending-email" style="font-weight:800;color:var(--ink);word-break:break-all;"></p>
-              <p class="auth-subtitle">${t(Capacitor.isNativePlatform() ? "auth_check_app" : "auth_check_spam")}</p>
+              <p class="auth-subtitle">${t(
+                Capacitor.isNativePlatform()
+                  ? "auth_check_app"
+                  : "auth_check_spam",
+              )}</p>
             </div>
-            <button id="back-to-login" class="auth-btn-primary" type="button">${t("auth_back_to_login")}</button>
+            <button id="back-to-login" class="auth-btn-primary" type="button">${t(
+              "auth_back_to_login",
+            )}</button>
           </div>
         </div>
       </div>
@@ -596,11 +612,11 @@ export function renderAuth(): void {
               <span class="auth-eyebrow">${
                 isLogin ? t("auth_welcome_back") : t("auth_get_started")
               }</span>
-              <h1 class="auth-title">${isLogin ? t("auth_login_title") : t("auth_signup_title")}</h1>
+              <h1 class="auth-title">${
+                isLogin ? t("auth_login_title") : t("auth_signup_title")
+              }</h1>
               <p class="auth-subtitle">${
-                isLogin
-                  ? t("auth_login_subtitle")
-                  : t("auth_signup_subtitle")
+                isLogin ? t("auth_login_subtitle") : t("auth_signup_subtitle")
               }</p>
             </div>
 
@@ -610,8 +626,12 @@ export function renderAuth(): void {
                 !isLogin
                   ? `
                 <div>
-                  <label class="auth-label" for="username">${t("auth_username")}</label>
-                  <input id="username" class="auth-input" type="text" placeholder="${t("auth_username_placeholder")}" autocomplete="username" />
+                  <label class="auth-label" for="username">${t(
+                    "auth_username",
+                  )}</label>
+                  <input id="username" class="auth-input" type="text" placeholder="${t(
+                    "auth_username_placeholder",
+                  )}" autocomplete="username" />
                 </div>
               `
                   : ""
@@ -629,7 +649,9 @@ export function renderAuth(): void {
               </div>
 
               <div>
-                <label class="auth-label" for="password">${t("auth_password")}</label>
+                <label class="auth-label" for="password">${t(
+                  "auth_password",
+                )}</label>
                 <div class="auth-input-wrap">
                   <input id="password" class="auth-input" type="${
                     showPassword ? "text" : "password"
@@ -651,7 +673,9 @@ export function renderAuth(): void {
                 </div>
                 ${
                   isLogin
-                    ? `<a id="forgot-pw" class="auth-forgot" role="button" tabindex="0">${t("auth_forgot_link")}</a>`
+                    ? `<a id="forgot-pw" class="auth-forgot" role="button" tabindex="0">${t(
+                        "auth_forgot_link",
+                      )}</a>`
                     : ""
                 }
               </div>
@@ -660,7 +684,9 @@ export function renderAuth(): void {
                 !isLogin
                   ? `
                 <div>
-                  <label class="auth-label" for="confirm-password">${t("auth_confirm_password")}</label>
+                  <label class="auth-label" for="confirm-password">${t(
+                    "auth_confirm_password",
+                  )}</label>
                   <div class="auth-input-wrap">
                     <input id="confirm-password" class="auth-input" type="${
                       showPassword ? "text" : "password"
@@ -763,13 +789,15 @@ export function renderAuth(): void {
 
     if (pendingEmail) {
       document.getElementById("pending-email")!.textContent = pendingEmail;
-      document.getElementById("back-to-login")!.addEventListener("click", () => {
-        const email = pendingEmail;
-        pendingEmail = "";
-        isLogin = true;
-        render();
-        (document.getElementById("email") as HTMLInputElement).value = email;
-      });
+      document
+        .getElementById("back-to-login")!
+        .addEventListener("click", () => {
+          const email = pendingEmail;
+          pendingEmail = "";
+          isLogin = true;
+          render();
+          (document.getElementById("email") as HTMLInputElement).value = email;
+        });
       return;
     }
 
@@ -784,7 +812,9 @@ export function renderAuth(): void {
         showPassword = !showPassword;
         document
           .querySelectorAll<HTMLInputElement>("#password, #confirm-password")
-          .forEach((input) => (input.type = showPassword ? "text" : "password"));
+          .forEach(
+            (input) => (input.type = showPassword ? "text" : "password"),
+          );
         document
           .querySelectorAll(".auth-pw-toggle .material-symbols-outlined")
           .forEach(
