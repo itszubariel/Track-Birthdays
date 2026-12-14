@@ -24,6 +24,8 @@ type Page = "birthdays" | "calendar" | "groups" | "profile";
 let currentPage: Page = "birthdays";
 let navGeneration = 0;
 let isInSubView = false;
+let pillPage: Page = "birthdays";
+const TABS: Page[] = ["birthdays", "calendar", "groups", "profile"];
 
 export const getNavGeneration = () => navGeneration;
 export const setSubView = (inSubView: boolean) => {
@@ -90,6 +92,7 @@ export function renderApp() {
 
       /* ── Bottom nav ── */
       #app-nav {
+        position: relative;
         flex-shrink: 0;
         display: flex;
         align-items: center;
@@ -99,6 +102,18 @@ export function renderApp() {
         border-top: 3px solid var(--ink);
         z-index: 50;
         transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+
+      .nav-pill {
+        position: absolute;
+        top: 0.6rem;
+        left: 0.75rem;
+        width: calc((100% - 1.5rem - 12px) / 4);
+        height: calc(100% - 0.6rem - var(--sab) - 4px);
+        border-radius: 0.85rem;
+        background: color-mix(in srgb, var(--orange) 16%, transparent);
+        transition: transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+        pointer-events: none;
       }
 
       .nav-tab {
@@ -155,6 +170,9 @@ export function renderApp() {
       </button>
 
       <nav id="app-nav">
+        <span class="nav-pill" aria-hidden="true" style="transform:translateX(calc(${TABS.indexOf(
+          pillPage,
+        )} * (100% + 4px)));"></span>
         ${navBtn("birthdays", "cake", t("nav_birthdays"))}
         ${navBtn("calendar", "calendar_month", t("nav_calendar"))}
         ${navBtn("groups", "group", t("nav_groups"))}
@@ -164,6 +182,14 @@ export function renderApp() {
   `;
 
   bindNav();
+  const pill = document.querySelector<HTMLElement>(".nav-pill");
+  if (pill) {
+    void pill.offsetWidth;
+    pill.style.transform = `translateX(calc(${TABS.indexOf(
+      currentPage,
+    )} * (100% + 4px)))`;
+    pillPage = currentPage;
+  }
   navigateTo(currentPage);
 }
 
