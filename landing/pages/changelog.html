@@ -1,1649 +1,1615 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="changelog_site_title">Changelog | Track Birthdays</title>
-    <meta name="description" content="Every Track Birthdays update, improvement and fix, with downloads for each Android version." />
-    <meta property="og:title" content="Track Birthdays" />
-    <meta
-      property="og:description"
-      content="Track Birthdays version history and download links for all releases."
-    />
-    <meta property="og:image" content="/assets/logo.png" />
-    <meta property="og:url" content="https://trackbirthdays.zubs.me" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Track Birthdays" />
-    <meta name="theme-color" content="#ffb3b0" />
-    <meta name="author" content="Zubariel" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://app.trackbds.zubs.me/icons/icon.png"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      (function () {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        const theme = stored || (prefersDark ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
-    </script>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="changelog_site_title">Changelog | Track Birthdays</title>
+  <meta name="description"
+    content="Every Track Birthdays update, improvement and fix, with downloads for each Android version." />
+  <meta property="og:title" content="Track Birthdays" />
+  <meta property="og:description" content="Track Birthdays version history and download links for all releases." />
+  <meta property="og:image" content="/assets/logo.png" />
+  <meta property="og:url" content="https://trackbirthdays.zubs.me" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Track Birthdays" />
+  <meta name="theme-color" content="#ffb3b0" />
+  <meta name="author" content="Zubariel" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="../css/shared.css" />
-    <style>
-      .container {
-        max-width: 56rem;
-      }
+  <link rel="icon" type="image/png" href="https://app.trackbds.zubs.me/icons/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+    rel="stylesheet" />
+  <script>
+    (function () {
+      const stored = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      const theme = stored || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 
-      .version-list {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        padding-bottom: 6rem;
-      }
+  <link rel="stylesheet" href="../css/shared.css" />
+  <style>
+    .container {
+      max-width: 56rem;
+    }
 
+    .version-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-bottom: 6rem;
+    }
+
+    .version-card {
+      border: 3px solid var(--ink);
+      border-radius: 2rem;
+      background: var(--paper);
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: 2rem 2.25rem;
+      transition: box-shadow 0.2s ease, background-color 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .version-card:hover {
+      box-shadow: 12px 12px 0 var(--ink);
+    }
+
+    .version-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .version-number {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 2rem;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .version-date {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--on-accent-dark);
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 0.6rem 1.1rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-download:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .badge-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+
+    .badge-feature {
+      background: var(--lime);
+      color: var(--on-accent-dark);
+    }
+
+    .badge-fix {
+      background: var(--blue);
+      color: var(--on-accent-dark);
+    }
+
+    .badge-perf {
+      background: var(--orange);
+      color: var(--on-accent-light);
+    }
+
+    .badge-landing {
+      background: var(--pink);
+      color: var(--on-accent-light);
+    }
+
+    ul.change-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    ul.change-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    ul.change-list li::before {
+      content: "•";
+      color: var(--orange);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.05em;
+    }
+
+    .btn-download .icon {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
       .version-card {
-        border: 3px solid var(--ink);
-        border-radius: 2rem;
-        background: var(--paper);
-        box-shadow: 8px 8px 0 var(--ink);
-        padding: 2rem 2.25rem;
-        transition: box-shadow 0.2s ease, background-color 0.3s ease,
-          border-color 0.3s ease;
-      }
-
-      .version-card:hover {
-        box-shadow: 12px 12px 0 var(--ink);
+        padding: 1.5rem;
+        border-radius: 1.5rem;
       }
 
       .version-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1rem;
-        margin-bottom: 1.75rem;
-        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
       }
 
       .version-number {
-        font-family: "Archivo Black", sans-serif;
-        font-size: 2rem;
-        letter-spacing: -0.06em;
-        text-transform: uppercase;
-        color: var(--ink);
-        line-height: 1;
-        margin-bottom: 0.35rem;
+        font-size: 1.65rem;
       }
+    }
+  </style>
+  <script>
+    if (
+      performance.getEntriesByType("navigation")[0]?.type !== "reload" &&
+      document.referrer.startsWith(location.origin)
+    )
+      document.documentElement.classList.add("no-intro");
+  </script>
+  <link rel="stylesheet" href="../css/intro.css" />
+</head>
 
-      .version-date {
-        color: var(--muted);
-        font-size: 0.88rem;
-        font-weight: 600;
-      }
+<body>
+  <div class="intro" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+        <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+        <path d="M2 21h20M7 8v2M12 8v2M17 8v2M7 4h.01M12 4h.01M17 4h.01" />
+      </svg></span>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+    <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z">
+      </path>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </symbol>
+  </svg>
 
-      .btn-download {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        border: 2px solid var(--ink);
-        box-shadow: 4px 4px 0 var(--ink);
-        border-radius: 999px;
-        background: var(--lime);
-        color: var(--on-accent-dark);
-        font-weight: 900;
-        font-size: 0.88rem;
-        padding: 0.6rem 1.1rem;
-        text-decoration: none;
-        white-space: nowrap;
-        transition: transform 0.15s ease, box-shadow 0.15s ease,
-          background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-        flex-shrink: 0;
-      }
-
-      .btn-download:hover {
-        transform: translate(3px, 3px);
-        box-shadow: 2px 2px 0 var(--ink);
-      }
-
-      .badge-group {
-        margin-bottom: 1.5rem;
-      }
-
-      .badge-group:last-child {
-        margin-bottom: 0;
-      }
-
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.35rem 0.85rem;
-        border-radius: 999px;
-        border: 2px solid var(--ink);
-        font-size: 0.72rem;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin-bottom: 1rem;
-      }
-
-      .badge-feature {
-        background: var(--lime);
-        color: var(--on-accent-dark);
-      }
-
-      .badge-fix {
-        background: var(--blue);
-        color: var(--on-accent-dark);
-      }
-
-      .badge-perf {
-        background: var(--orange);
-        color: var(--on-accent-light);
-      }
-
-      .badge-landing {
-        background: var(--pink);
-        color: var(--on-accent-light);
-      }
-
-      ul.change-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-
-      ul.change-list li {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.6rem;
-        font-size: 0.93rem;
-        line-height: 1.65;
-        color: var(--muted);
-      }
-
-      ul.change-list li::before {
-        content: "•";
-        color: var(--orange);
-        font-weight: 700;
-        flex-shrink: 0;
-        margin-top: 0.05em;
-      }
-
-      .btn-download .icon {
-        width: 0.9rem;
-        height: 0.9rem;
-      }
-
-      @media (max-width: 600px) {
-        .version-card {
-          padding: 1.5rem;
-          border-radius: 1.5rem;
-        }
-
-        .version-header {
-          margin-bottom: 1.25rem;
-        }
-
-        .version-number {
-          font-size: 1.65rem;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      style="display: none"
-      aria-hidden="true"
-    >
-      <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
-        <path
-          d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"
-        ></path>
-      </symbol>
-      <symbol
-        id="icon-download"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" y1="15" x2="12" y2="3"></line>
-      </symbol>
-      <symbol
-        id="icon-sun"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </symbol>
-      <symbol
-        id="icon-moon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </symbol>
-    </svg>
-
-    <nav>
-      <div class="nav-inner">
-        <a href="/" class="nav-logo" data-i18n="nav_logo">Track Birthdays</a>
-        <div style="display: flex; align-items: center; gap: 1rem">
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-label="Toggle dark mode"
-          >
-            <svg class="icon icon-sun" aria-hidden="true">
-              <use href="#icon-sun"></use>
-            </svg>
-            <svg class="icon icon-moon" aria-hidden="true">
-              <use href="#icon-moon"></use>
-            </svg>
-          </button>
-          <a
-            href="https://apk.trackbds.zubs.me/latest"
-            class="nav-cta"
-            data-i18n="nav_get_apk"
-            >Get APK</a
-          >
-        </div>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" data-i18n="nav_logo">Track Birthdays</a>
+      <div style="display: flex; align-items: center; gap: 1rem">
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon icon-sun" aria-hidden="true">
+            <use href="#icon-sun"></use>
+          </svg>
+          <svg class="icon icon-moon" aria-hidden="true">
+            <use href="#icon-moon"></use>
+          </svg>
+        </button>
+        <a href="https://apk.trackbds.zubs.me/latest" class="nav-cta" data-i18n="nav_get_apk">Get APK</a>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <main class="container">
-      <div class="page-header">
-        <span class="eyebrow" data-i18n="changelog_eyebrow"
-          >Version History</span
-        >
-        <h1 data-i18n="changelog_title">Changelog</h1>
-        <p class="page-subline" data-i18n="changelog_subline">
-          Every update, improvement, and fix, download any version below.
-        </p>
-      </div>
+  <main class="container">
+    <div class="page-header">
+      <span class="eyebrow" data-i18n="changelog_eyebrow">Version History</span>
+      <h1 data-i18n="changelog_title">Changelog</h1>
+      <p class="page-subline" data-i18n="changelog_subline">
+        Every update, improvement, and fix, download any version below.
+      </p>
+    </div>
 
-      <div class="version-list">
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.10.0</p>
-              <p class="version-date" data-i18n="changelog_v1_10_0_date">
-                December 12, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.10.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-feature" data-i18n="changelog_v1_10_0_badge_1">New</span>
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_10_0_item_1_1">Send wishes from a birthday: write your own or let AI draft it, then share it</li>
-              <li data-i18n="changelog_v1_10_0_item_1_2">Choose when you're reminded for each person, from 30 days before to the day itself</li>
-              <li data-i18n="changelog_v1_10_0_item_1_3">Save gift ideas to a person and find them on their page</li>
-              <li data-i18n="changelog_v1_10_0_item_1_4">Tapping a reminder opens that person</li>
-              <li data-i18n="changelog_v1_10_0_item_1_5">Confetti on the big day, and swipe between everyone celebrating today</li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-perf" data-i18n="changelog_v1_10_0_badge_2">Improvements</span>
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_10_0_item_2_1">Better gift ideas that fit the budget and interests</li>
-              <li data-i18n="changelog_v1_10_0_item_2_2">All confirmation popups now look the same and stay centred</li>
-              <li data-i18n="changelog_v1_10_0_item_2_3">Tapping the current tab takes you back to its main page</li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_10_0_badge_3">Fixes</span>
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_10_0_item_3_1">The add button no longer sits under the bottom bar</li>
-              <li data-i18n="changelog_v1_10_0_item_3_2">Fixed the group colour picker on iOS</li>
-              <li data-i18n="changelog_v1_10_0_item_3_3">No more blue flash when you tap things</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.9.1</p>
-              <p class="version-date" data-i18n="changelog_v1_9_1_date">
-                December 12, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.9.1"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-                    <div class="badge-group">
-            <span class="badge badge-feature" data-i18n="changelog_v1_9_1_badge_1">Translations</span>
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_9_1_item_1_1">The delete confirmation, appearance settings and group name label are now translated</li>
-              <li data-i18n="changelog_v1_9_1_item_1_2">Gift ideas are written in your language</li>
-              <li data-i18n="changelog_v1_9_1_item_1_3">The app name, website statistics and Privacy Policy are now translated</li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-perf" data-i18n="changelog_v1_9_1_badge_2">Reminders</span>
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_9_1_item_2_1">Reminders stay at your chosen time when the clocks change</li>
-              <li data-i18n="changelog_v1_9_1_item_2_2">If you never picked a time, reminders now arrive at 9:00 your time</li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-perf" data-i18n="changelog_v1_9_1_badge_3">Sign-up &amp; Messages</span>
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_9_1_item_3_1">A clear &quot;Check your email&quot; screen after signing up, and a show-password button on the confirm field</li>
-              <li data-i18n="changelog_v1_9_1_item_3_2">Error messages now say what went wrong, and saves are only reported once they succeed</li>
-              <li data-i18n="changelog_v1_9_1_item_3_3">Press Enter to submit forms</li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_9_1_badge_4">Fixes</span>
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_9_1_item_4_1">Fixed gift ideas not working</li>
-              <li data-i18n="changelog_v1_9_1_item_4_2">Fixed grey bars on Android and a cut-off screen on smaller laptops</li>
-              <li data-i18n="changelog_v1_9_1_item_4_3">The New Group popup closes when you tap outside it</li>
-              <li data-i18n="changelog_v1_9_1_item_4_4">Deleting a birthday or group now deletes its photo</li>
-              <li data-i18n="changelog_v1_9_1_item_4_5">Security updates to the Android app and server logs no longer record names</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.9.0</p>
-              <p class="version-date" data-i18n="changelog_v1_9_0_date">
-                December 8, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.9.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_9_0_badge_1"
-              >Sign-in &amp; Account</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_9_0_item_1_1">
-                Continue with Google: sign in with one tap, with your name and
-                profile picture filled in. If you already have an account with
-                the same email, you get that account
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_1_2">
-                Choose your language right on the login, sign-up and password
-                reset screens
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_1_3">
-                Change your email from Profile, confirmed with a link sent to
-                the new address
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_1_4">
-                Redesigned account emails that match the look of the app
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_9_0_badge_2"
-              >Notifications</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_9_0_item_2_1">
-                Fixed Android reminders never arriving even though notifications
-                showed as enabled. Tapping Enable again now repairs the
-                connection
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_2_2">
-                Reminders now pop up in their own Birthday Notifications
-                category, and a failed setup tells you why
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_2_3">
-                The 7-day, 1-day and same-day reminders now follow your time
-                zone
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_2_4">
-                Signing out stops that device receiving the account's reminders
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_9_0_badge_3"
-              >Security &amp; Fixes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_9_0_item_3_1">
-                Stronger protection for accounts and personal data
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_3_2">
-                Fixed onboarding showing up again after it was skipped or
-                finished
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_3_3">
-                Fixed account deletion, backup export on Android with non-Latin
-                names, and the Terms and Privacy links
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_3_4">
-                The calendar now updates when a name, date or photo changes
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-landing"
-              data-i18n="changelog_v1_9_0_badge_4"
-              >App Icon &amp; Website</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_9_0_item_4_1">
-                New Android icon that fills its shape, supports themed icons,
-                and has a proper status bar icon
-              </li>
-              <li data-i18n="changelog_v1_9_0_item_4_2">
-                Updated Help Center, home page, Terms and Privacy Policy
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.8.2</p>
-              <p class="version-date" data-i18n="changelog_v1_8_2_date">
-                October 14, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.8.2"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_8_2_badge_1"
-              >Occasion Types</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_8_2_item_1_1">
-                Occasion types: track anniversaries and other recurring events
-                alongside birthdays. Every entry has a Type — Birthday,
-                Anniversary, or Other — chosen from a new selector when you add
-                or edit someone
-              </li>
-              <li data-i18n="changelog_v1_8_2_item_1_2">
-                Anniversaries and events get a pink accent and a heart icon,
-                while birthdays keep the orange accent and cake icon
-              </li>
-              <li data-i18n="changelog_v1_8_2_item_1_3">
-                Age lines adapt to the type: birthdays read "turns 30" / "turned
-                30", other occasions read "30 years"
-              </li>
-              <li data-i18n="changelog_v1_8_2_item_1_4">
-                The add screen header and date label follow the type ("Add
-                Anniversary" / "Add Event" and "Date")
-              </li>
-              <li data-i18n="changelog_v1_8_2_item_1_5">
-                Detail view stats switch to "Next Anniversary" / "Anniversary
-                in" for non-birthdays, and the zodiac sign is shown for
-                birthdays only
-              </li>
-              <li data-i18n="changelog_v1_8_2_item_1_6">
-                The selected type is remembered across tab switches while adding
-                or editing, and all new labels are translated into the full set
-                of 8 languages
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_8_2_badge_2"
-              >Improved</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_8_2_item_2_1">
-                Calendar export and reminders respect the occasion type: .ics
-                exports and push notifications now say "anniversary" (with a 💍
-                instead of a 🎂) for non-birthdays, skip the zodiac line, and
-                use "N years" instead of "N years old"
-              </li>
-              <li data-i18n="changelog_v1_8_2_item_2_2">
-                JSON backups carry the occasion type, so importing a backup
-                restores anniversaries and events as such rather than converting
-                them to birthdays
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.8.1</p>
-              <p class="version-date" data-i18n="changelog_v1_8_1_date">
-                September 26, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.8.1"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_8_1_badge_1"
-              >Bug Fixes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_8_1_item_1_1">
-                Reminders no longer repeat every day: they were firing for every
-                birthday within the next 30 days, every day, so a single
-                upcoming birthday produced a full month of notifications. You
-                now get exactly three, 7 days before, 1 day before, and the day
-                of
-              </li>
-              <li data-i18n="changelog_v1_8_1_item_1_2">
-                Archived birthdays no longer send reminders: archiving someone
-                hid them from the app but did not stop their notifications
-              </li>
-              <li data-i18n="changelog_v1_8_1_item_1_3">
-                Expired Android push tokens are now cleaned up: if you had
-                uninstalled the app, its old registration was retried on every
-                send and never removed
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.8.0</p>
-              <p class="version-date" data-i18n="changelog_v1_8_0_date">
-                August 16, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.8.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_8_0_badge_1"
-              >Import Birthdays</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_8_0_item_1_1">
-                Import Contacts: on Android, the APK scans your phone's contacts
-                directly with a one-time permission prompt, pulling names and
-                birthdays from anyone who has a birthday saved
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_1_2">
-                Web/PWA imports a .vcf file (Google Contacts export or iOS
-                share-a-contact)
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_1_3">
-                Import Backup: restore a previously exported .json backup into
-                any account; group memberships are restored by name — existing
-                groups are reused, missing ones are recreated
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_1_4">
-                Shared preview screen: review every candidate before importing
-                with a select-all toggle, per-row checkboxes, and an "Already
-                tracked" badge marking people you've already added; handles
-                permission-denied, empty-list, and invalid-file states cleanly
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_1_5">
-                "Export JSON" renamed to "Export Backup"
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_8_0_badge_2"
-              >Improved</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_8_0_item_2_1">
-                State retention across tabs: switching tabs no longer loses what
-                you were doing — in-progress values in Add Birthday, Gift Ideas,
-                birthday edit, and group add/edit all restore when you come
-                back, and Birthdays, Calendar, and Profile remember your scroll
-                position
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_2_2">
-                Birthday list caching: the list restores instantly on tab switch
-                without a re-render
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_2_3">
-                Reminder time is now local: set your daily notification time in
-                your own timezone instead of UTC (still stored in UTC behind the
-                scenes)
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_2_4">
-                Update checker is APK-only: the "new version available" toast no
-                longer shows in the web app
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-perf" data-i18n="changelog_v1_8_0_badge_3"
-              >Fixed</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_8_0_item_3_1">
-                Importing contacts on Android failed after granting permission
-                (missing manifest permission declaration)
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_3_2">
-                Wished/gift status now resets automatically once the birthday
-                for the year has passed, so flags don't go stale
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-landing"
-              data-i18n="changelog_v1_8_0_badge_4"
-              >Internal</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_8_0_item_4_1">
-                Migrated serverless functions from Netlify to Vercel (/api/groq,
-                /api/delete-user); removed Netlify config and functions
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_4_2">
-                Landing pages, app icon, and auth legal links moved to
-                trackbirthdays.zubs.me
-              </li>
-              <li data-i18n="changelog_v1_8_0_item_4_3">
-                Added @capacitor-community/contacts
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.7.0</p>
-              <p class="version-date" data-i18n="changelog_v1_7_0_date">
-                July 15, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.7.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_7_0_badge_1"
-              >Major UI Overhaul</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_7_0_item_1_1">
-                Complete redesign of the app and landing page, old dark
-                glassmorphism replaced with a bold neobrutalist design system:
-                flat ink shadows, thick borders, pill buttons, and high-contrast
-                accents on a cream/paper background
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_1_2">
-                Every interactive element now has the same translate and
-                shadow-collapse hover effect with scale press feedback on touch,
-                applied uniformly across all buttons, chips, modals, and action
-                rows
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_1_3">
-                Birthday list ordering fixed: birthdays whose date has already
-                passed this year now appear at the bottom in a separate section,
-                upcoming birthdays always show first
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_1_4">
-                Toast notifications redesigned with paper background, ink
-                border, colored left accent by type (lime, pink, orange), and
-                spring slide-in from top-right
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_1_5">
-                Splash screen: loading bar thicker and matches subtitle width,
-                icon has cream border with theme-aware flat shadow
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_1_6">
-                Comprehensive multi-language support: All landing pages (index,
-                changelog, policy, terms, license, help, assets, contact) are
-                now fully localized into 8 languages.
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_7_0_badge_2"
-              >App Screens</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_7_0_item_2_1">
-                Birthdays: cards have flat ink shadows and lift-on-hover
-                animation, avatar circles have shadows, filter chips have hover
-                and press effects, header redesigned with pill icon buttons;
-                removed the 26-color per-letter system, cards now use monochrome
-                ink with orange accents for the initial letter and "COMING UP"
-                badge; each page has a single accent color (birthdays: orange,
-                add a birthday: lime, gift ideas: blue)
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_2_2">
-                Calendar: bottom sheet popups redesigned with drag handle pill
-                restored, no outer shadow ring, more bottom padding, date
-                numbers more centered in cells
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_2_3">
-                Groups: cards, detail hero card, and edit section all have flat
-                ink shadows, avatar circles match profile page style
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_2_4">
-                Profile, Onboarding, Auth, Reset Password: modal buttons, toggle
-                knob rendering, back button style, and hover effects all
-                polished
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-landing"
-              data-i18n="changelog_v1_7_0_badge_3"
-              >Landing Page</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_7_0_item_3_1">
-                index.html fully redesigned: marquee ticker strip, floating
-                feature badges, app icon hero, neobrutalist nav and buttons, FAQ
-                section updated with the 5 most useful questions
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_3_2">
-                changelog.html, policy.html, terms.html, license.html all
-                updated with the new design system and accurate content
-              </li>
-              <li data-i18n="changelog_v1_7_0_item_3_3">
-                New pages: help.html with 22 Q&amp;A entries across 6 sections,
-                assets.html with brand colors and typography, contact.html
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-perf" data-i18n="changelog_v1_7_0_badge_4"
-              >Internal</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_7_0_item_4_1">
-                Structural Refactor: Comprehensive reorganization of src/ and
-                landing/ directories for improved modularity, maintainability,
-                and clearer separation of concerns.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.6.1</p>
-              <p class="version-date" data-i18n="changelog_v1_6_1_date">
-                July 4, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.6.1"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_6_1_badge_1"
-              >Bug Fixes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_6_1_item_1_1">
-                Data export now works on Android APK, replaced browser blob
-                download with native file write via Capacitor Filesystem and
-                system share sheet
-              </li>
-              <li data-i18n="changelog_v1_6_1_item_1_2">
-                Phone shell no longer visible on real devices, the phone border
-                wrapper is skipped on Capacitor native and CSS breakpoints
-                widened to 480px
-              </li>
-              <li data-i18n="changelog_v1_6_1_item_1_3">
-                Push notifications now deliver on APK, added explicit
-                notification channel for Android 8+ and dual notification+data
-                payload for reliable delivery
-              </li>
-              <li data-i18n="changelog_v1_6_1_item_1_4">
-                Marquee loop seam on landing page, removed outer gap and set
-                flex-wrap nowrap with width max-content so the scroll animation
-                covers the full content
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.6.0</p>
-              <p class="version-date" data-i18n="changelog_v1_6_0_date">
-                July 4, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.6.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_6_0_badge_1"
-              >New Features</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_6_0_item_1_1">
-                Native color picker for groups, replaced the 6 preset swatches
-                with a full color input so you can pick any color you want
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_1_2">
-                Per-birthday notification toggle, opt out of reminders for
-                individual birthdays without disabling all notifications
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_1_3">
-                Export birthdays to .ics calendar file, includes zodiac, group,
-                and age, repeats yearly
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_1_4">
-                Export all data as JSON, downloads birthdays, groups, and
-                timestamp in one file
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_6_0_badge_2"
-              >Improvements &amp; Fixes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_6_0_item_2_1">
-                Birthday countdown on detail view now always shows the person's
-                letter-color, not just for dates within 7 days
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_2_2">
-                Floating action button no longer appears on the Gift Ideas page
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_2_3">
-                Fixed phone shell inset border being obscured by composited
-                layers
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_2_4">
-                Removed dead code, consolidated shared functions into utils,
-                replaced raw Supabase errors with translated messages
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-landing"
-              data-i18n="changelog_v1_6_0_badge_3"
-              >Landing Page</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_6_0_item_3_1">
-                Phone mockup redone with &lt;iphone-16-max&gt; web component,
-                realistic dynamic island and status bar
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_3_2">
-                Bottom nav updated to match the app: Birthdays, Calendar,
-                Groups, Profile tab
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_3_3">
-                Birthday cards redesigned with month sections, spotlight card,
-                and colors sourced from the app's LETTER_COLORS
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_3_4">
-                Content accuracy improvements across hero, features, and CTA
-                sections
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_3_5">
-                Privacy policy and terms updated for Groq AI, per-birthday
-                toggle, data export, multi-language
-              </li>
-              <li data-i18n="changelog_v1_6_0_item_3_6">
-                Fixed broken footer link, removed glow effects, restored
-                glassmorphism and gradient text
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.5.0</p>
-              <p class="version-date" data-i18n="changelog_v1_5_0_date">
-                July 3, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.5.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_5_0_badge_1"
-              >Major Changes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_5_0_item_1_1">
-                Multi-language support, the entire app is now translated into 8
-                languages (English, Spanish, French, German, Danish, Japanese,
-                Korean, Chinese) with instant switching from the Profile page
-              </li>
-              <li data-i18n="changelog_v1_5_0_item_1_2">
-                In-app update checker, when a new APK is released, a toast
-                appears on startup with a download link to the latest GitHub
-                release
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_5_0_badge_2"
-              >Improvements</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_5_0_item_2_1">
-                Smoother animations, bounce effects replaced with subtle fades
-                and slides for a more native feel; calendar birthday sheet now
-                has staggered list animations
-              </li>
-              <li data-i18n="changelog_v1_5_0_item_2_2">
-                Nav bar text now truncates with ellipsis when labels are too
-                long, preventing layout breaks
-              </li>
-              <li data-i18n="changelog_v1_5_0_item_2_3">
-                Refined phone dimensions for a more accurate fit on modern
-                devices
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_5_0_badge_3"
-              >Bug Fixes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_5_0_item_3_1">
-                Fixed navigation from Gift Ideas in calendar detail view going
-                to Birthdays tab instead of returning to the calendar
-              </li>
-              <li data-i18n="changelog_v1_5_0_item_3_2">
-                Fixed white flash on page reload
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.4.1</p>
-              <p class="version-date" data-i18n="changelog_v1_4_1_date">
-                June 27, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.4.1"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_4_1_badge_1"
-              >Features</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_4_1_item_1_1">
-                Android push notifications via Firebase Cloud Messaging,
-                birthday reminders now work even when the app is closed
-              </li>
-              <li data-i18n="changelog_v1_4_1_item_1_2">
-                Notifications still sent 7 days before, 1 day before, and on the
-                day of a birthday
-              </li>
-              <li data-i18n="changelog_v1_4_1_item_1_3">
-                Enable from Profile page, same toggle as browser push
-                notifications
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_4_1_badge_2"
-              >Improvements</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_4_1_item_2_1">
-                Fixed nav bar shifting when switching between tabs, no more page
-                shrinking or resizing
-              </li>
-              <li data-i18n="changelog_v1_4_1_item_2_2">
-                Cleaner nav bar, active tab now highlighted by color change only
-                (no pink background)
-              </li>
-              <li data-i18n="changelog_v1_4_1_item_2_3">
-                Removed glow effect from floating action button for a cleaner
-                look
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.4.0</p>
-              <p class="version-date" data-i18n="changelog_v1_4_0_date">
-                June 27, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.4.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_4_0_badge_1"
-              >Major Changes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_4_0_item_1_1">
-                Migrated from Bubblewrap (TWA) to Capacitor for native Android
-                builds, faster builds, better WebView performance
-              </li>
-              <li data-i18n="changelog_v1_4_0_item_1_2">
-                New build workflow, no more Bubblewrap, direct Gradle builds via
-                npm run cap:build
-              </li>
-              <li data-i18n="changelog_v1_4_0_item_1_3">
-                Updated Android SDK and build tools with JDK 21 compatibility
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_4_0_badge_2"
-              >Improvements</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_4_0_item_2_1">
-                Simplified APK build process, cleaner project structure with
-                Android files contained in android/
-              </li>
-              <li data-i18n="changelog_v1_4_0_item_2_2">
-                Replaced default Capacitor icon with custom app icon, no more
-                white padding
-              </li>
-              <li data-i18n="changelog_v1_4_0_item_2_3">
-                Fixed splash screen white flash, reverted to plain dark theme
-                background
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.3.3</p>
-              <p class="version-date" data-i18n="changelog_v1_3_3_date">
-                May 8, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.3.3"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_3_3_badge_1"
-              >Features</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_3_3_item_1_1">
-                Calendar view with rolling 12-month window, tap dates to see
-                birthdays or add new ones
-              </li>
-              <li data-i18n="changelog_v1_3_3_item_1_2">
-                Wished tracking with "Mark as Wished" button and green badge
-                indicators
-              </li>
-              <li data-i18n="changelog_v1_3_3_item_1_3">
-                Floating action button for quick add (replaces Add tab in
-                navigation)
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-perf" data-i18n="changelog_v1_3_3_badge_2"
-              >Performance</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_3_3_item_2_1">
-                Calendar lazy loading, initial render shows 3 months, loads more
-                on scroll (70% faster)
-              </li>
-              <li data-i18n="changelog_v1_3_3_item_2_2">
-                DOM caching, calendar cached after first render for instant tab
-                switching
-              </li>
-              <li data-i18n="changelog_v1_3_3_item_2_3">
-                Smart cache invalidation, automatically refreshes when month
-                changes or data updates
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_3_3_badge_3"
-              >Improvements</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_3_3_item_3_1">
-                Toast stacking system, multiple toasts stack vertically (max 5
-                visible)
-              </li>
-              <li data-i18n="changelog_v1_3_3_item_3_2">
-                Fixed bottom sheet z-index issues and dark overlay blocking
-                content
-              </li>
-              <li data-i18n="changelog_v1_3_3_item_3_3">
-                Improved back navigation between calendar, add page, and detail
-                views
-              </li>
-              <li data-i18n="changelog_v1_3_3_item_3_4">
-                Rolling 12-month window, calendar always shows exactly 12 months
-                from current month
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.2.3</p>
-              <p class="version-date" data-i18n="changelog_v1_2_3_date">
-                April 29, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.2.3"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_2_3_badge_1"
-              >Features</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_2_3_item_1_1">
-                Letter-based avatar colors, each person gets a unique color
-                based on first letter (A-Z mapped to 26 distinct colors)
-              </li>
-              <li data-i18n="changelog_v1_2_3_item_1_2">
-                Birthday cards show personalized left border accent using letter
-                color
-              </li>
-              <li data-i18n="changelog_v1_2_3_item_1_3">
-                Avatar backgrounds use letter color at 15% opacity with full
-                color text
-              </li>
-              <li data-i18n="changelog_v1_2_3_item_1_4">
-                Live preview on Add Birthday page shows letter color as you type
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-perf" data-i18n="changelog_v1_2_3_badge_2"
-              >Performance</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_2_3_item_2_1">
-                Optimistic UI updates, all save operations update instantly
-                without waiting for server
-              </li>
-              <li data-i18n="changelog_v1_2_3_item_2_2">
-                Adding, editing, archiving, and deleting birthdays show
-                immediate feedback
-              </li>
-              <li data-i18n="changelog_v1_2_3_item_2_3">
-                Changes sync with Supabase in background with automatic rollback
-                on error
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.1.3</p>
-              <p class="version-date" data-i18n="changelog_v1_1_3_date">
-                April 22, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.1.3"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_1_3_badge_1"
-              >Bug Fixes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_1_3_item_1_1">
-                Fixed incorrect birthday date display bug
-              </li>
-              <li data-i18n="changelog_v1_1_3_item_1_2">
-                Various minor bug fixes
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.1.2</p>
-              <p class="version-date" data-i18n="changelog_v1_1_2_date">
-                April 17, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.1.2"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_1_2_badge_1"
-              >Bug Fixes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_1_2_item_1_1">
-                Fixed sign-out and delete account modals appearing at top of
-                screen when scrolled
-              </li>
-              <li data-i18n="changelog_v1_1_2_item_1_2">
-                Fixed archived birthday modal positioning, all modals now mount
-                on app root
-              </li>
-              <li data-i18n="changelog_v1_1_2_item_1_3">
-                Fixed navigation race condition causing blank screens, added
-                generation counter
-              </li>
-              <li data-i18n="changelog_v1_1_2_item_1_4">
-                Fixed groups page fetching from Supabase instead of using cache
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_1_2_badge_2"
-              >Improvements</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_1_2_item_2_1">
-                Added native-app-like animations: page enter fade/slide,
-                staggered list items, modal scale-in
-              </li>
-              <li data-i18n="changelog_v1_1_2_item_2_2">
-                Redesigned onboarding with per-slide accent colors, ambient
-                background blobs, icon pulse animations
-              </li>
-              <li data-i18n="changelog_v1_1_2_item_2_3">
-                Disabled zoom on Android APK, pinch-to-zoom and double-tap
-                locked for native feel
-              </li>
-              <li data-i18n="changelog_v1_1_2_item_2_4">
-                App name corrected to "Track Birthdays" everywhere
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.1.1</p>
-              <p class="version-date" data-i18n="changelog_v1_1_1_date">
-                April 13, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.1.1"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-fix" data-i18n="changelog_v1_1_1_badge_1"
-              >Bug Fixes</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_1_1_item_1_1">
-                Fixed groups tab not being cached on first app load, which
-                caused brief delay
-              </li>
-              <li data-i18n="changelog_v1_1_1_item_1_2">
-                Fixed occasional duplication of built-in groups (default groups
-                appearing multiple times)
-              </li>
-              <li data-i18n="changelog_v1_1_1_item_1_3">
-                Fixed password reset flow not working correctly when using
-                "Forgot Password"
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.1.0</p>
-              <p class="version-date" data-i18n="changelog_v1_1_0_date">
-                April 12, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.1.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-perf" data-i18n="changelog_v1_1_0_badge_1"
-              >Performance</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_1_0_item_1_1">
-                App-wide data caching, all data fetched once on app load during
-                loading screen
-              </li>
-              <li data-i18n="changelog_v1_1_0_item_1_2">
-                Eliminates blank screen flashes between tab switches
-              </li>
-              <li data-i18n="changelog_v1_1_0_item_1_3">
-                Background cache invalidation, affected data silently refetched
-                during save operations
-              </li>
-            </ul>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_1_0_badge_2"
-              >Improvements</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_1_0_item_2_1">
-                Full landing page redesign
-              </li>
-              <li data-i18n="changelog_v1_1_0_item_2_2">
-                Updated Privacy Policy and Terms of Service pages to match new
-                design
-              </li>
-              <li data-i18n="changelog_v1_1_0_item_2_3">
-                Archived birthdays are now read-only, must unarchive before
-                editing
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="version-card">
-          <div class="version-header">
-            <div>
-              <p class="version-number">v1.0.0</p>
-              <p class="version-date" data-i18n="changelog_v1_0_0_date">
-                April 11, 2026
-              </p>
-            </div>
-            <a
-              href="https://apk.trackbds.zubs.me/v1.0.0"
-              class="btn-download"
-              data-i18n="changelog_download_apk"
-            >
-              <svg class="icon" aria-hidden="true">
-                <use href="#icon-download"></use>
-              </svg>
-              Download APK
-            </a>
-          </div>
-          <div class="badge-group">
-            <span
-              class="badge badge-feature"
-              data-i18n="changelog_v1_0_0_badge_1"
-              >Initial Release</span
-            >
-            <ul class="change-list">
-              <li data-i18n="changelog_v1_0_0_item_1_1">
-                Email &amp; password authentication with username
-              </li>
-              <li data-i18n="changelog_v1_0_0_item_1_2">
-                Add, edit, delete birthdays with optional birth year
-              </li>
-              <li data-i18n="changelog_v1_0_0_item_1_3">
-                Color-coded groups with filtering
-              </li>
-              <li data-i18n="changelog_v1_0_0_item_1_4">
-                Push notifications (7 days, 1 day, day-of)
-              </li>
-              <li data-i18n="changelog_v1_0_0_item_1_5">
-                PWA and Android APK support
-              </li>
-              <li data-i18n="changelog_v1_0_0_item_1_6">
-                Full offline support via service worker
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <footer id="footer">
-      <div class="footer-inner">
-        <div class="footer-grid">
+    <div class="version-list">
+      <div class="version-card">
+        <div class="version-header">
           <div>
-            <p class="footer-brand-name" data-i18n="footer_brand">
-              Track Birthdays
+            <p class="version-number">v1.11.0</p>
+            <p class="version-date" data-i18n="changelog_v1_11_0_date">
+              December 14, 2026
             </p>
-            <p class="footer-tagline" data-i18n="footer_tagline">
-              Never forget a birthday again. Free, source open, privacy-first.
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.11.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_11_0_badge_1">Major: A New Website</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_11_0_item_1_1">
+              Home page redesigned: a phone that tilts with your cursor, stickers you can drag around, sparkles, confetti when you tap the cake, and ribbons that speed up as you scroll
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_1_2">
+              A toy box: grab the pieces, throw them around, or shake the whole thing
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_1_3">
+              Pop the balloons, and pick any birthday to watch a live countdown with the age they're turning
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_1_4">
+              Feature cards with small demos, such as filtering groups and a wish typing itself out, plus stats that count up and steps that stack as you scroll
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_11_0_badge_2">Around the Website</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_11_0_item_2_1">
+              New navigation bar with a sliding highlight, a new mobile menu that stops the page scrolling behind it, and a footer in the opposite colour of the theme
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_2_2">
+              Custom cursor, scroll progress bar, a wipe when switching light and dark, an opening curtain, and cleaner addresses without # in them
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_2_3">
+              Every other page redesigned with a colourful header card and a side panel
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_2_4">
+              Help Center search, and a changelog you can filter, collapse and jump through by version
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_2_5">
+              A contents list on legal pages, and one-tap copy for the support email and brand colours
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_11_0_badge_3">Christmas Theme</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_11_0_item_3_1">
+              A Santa hat on the logo, falling snow, string lights, snow on the cards and festive colours, in the app and on the website
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_3_2">
+              Little extras: a candy cane loading bar, a tree and snowman in the footer, baubles instead of balloons and a holiday greeting
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_3_3">
+              Turn it off any time: in your profile on the app, where the snow has its own switch, or in the footer on the website
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_3_4">
+              Christmas icon, Santa hat and colours added to Brand Assets
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_11_0_badge_4">App</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_11_0_item_4_1">
+              Open a group to see everyone in it, sorted by whose birthday comes first
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_4_2">
+              An empty home screen now has buttons to add a birthday or import your contacts
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_4_3">
+              A sliding highlight shows which tab you're on
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-landing" data-i18n="changelog_v1_11_0_badge_5">Internal</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_11_0_item_5_1">
+              The app and website share one seasonal theme system, so a new theme is one small file plus its stylesheet
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_5_2">
+              The default theme is set in one file, landing/season.json, which the Android app also checks when it opens
+            </li>
+            <li data-i18n="changelog_v1_11_0_item_5_3">
+              AI features and page addresses now work when running the project locally
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.10.0</p>
+            <p class="version-date" data-i18n="changelog_v1_10_0_date">
+              December 12, 2026
             </p>
-            <div
-              style="
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.10.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_10_0_badge_1">New</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_10_0_item_1_1">
+              Send wishes: a new button on every birthday opens a ready-made message you can edit
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_1_2">
+              Write with AI: get a short, natural message in your language that suits a birthday, anniversary or other day
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_1_3">
+              Share it through any app, or copy it on the web; sending on the day marks the person as wished
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_1_4">
+              Reminders per person: choose 30 days, 2 weeks, 1 week or 1 day before, or on the day
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_1_5">
+              Saved gift ideas: save the ones you like to a person, find them on their page and keep them in your backup
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_1_6">
+              Open from a reminder: tapping a notification now takes you straight to that person
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_1_7">
+              Big day: confetti when it's someone's birthday, and swipe between everyone celebrating today
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_10_0_badge_2">Improvements</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_10_0_item_2_1">
+              Better gift ideas: real things within your budget that cover all their interests, avoid their dislikes and include a rough price
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_2_2">
+              Confirmation popups: all match the app now and stay centred
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_2_3">
+              Tab bar: tapping the tab you're on takes you back to its main page
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_10_0_badge_3">Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_10_0_item_3_1">
+              The add button no longer sits under the bottom bar on phones with a gesture area
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_3_2">
+              The group colour picker now opens on iOS
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_3_3">
+              No more blue flash when you tap things
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_10_0_badge_4">Website</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_10_0_item_4_1">
+              The app's icon now sits next to the name in the website's top bar, which also fits small phones better
+            </li>
+            <li data-i18n="changelog_v1_10_0_item_4_2">
+              Help Center and Privacy Policy updated for per-person reminders, with links that point to the web app
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.9.1</p>
+            <p class="version-date" data-i18n="changelog_v1_9_1_date">
+              December 12, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.9.1" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_9_1_badge_1">Translations</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_1_item_1_1">
+              In the app: the delete confirmation, appearance settings, group name label and app name are now translated
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_1_2">
+              Gift ideas are now written in your language
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_1_3">
+              On the website: the statistics and Privacy Policy are translated
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_9_1_badge_2">Reminders</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_1_item_2_1">
+              Clock changes: reminders stay at your chosen time when daylight saving starts or ends
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_2_2">
+              Default time: if you never picked one, reminders now arrive at 9:00 your time
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_9_1_badge_3">Sign-up &amp; Messages</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_1_item_3_1">
+              Check your email: a clear screen after signing up shows where the link went, and takes you back with your email filled in
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_3_2">
+              Passwords: a show-password button on the confirm field too, and a message if the email already has an account
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_3_3">
+              Clearer errors: messages say what went wrong, such as no connection, too many attempts or a weak password
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_3_4">
+              Honest confirmations: saves are only reported once they've actually succeeded
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_3_5">
+              Press Enter to submit forms, from log in to adding a birthday or generating gift ideas
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_9_1_badge_4">Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_1_item_4_1">
+              Gift ideas work again
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_4_2">
+              Grey bars on Android are gone and the system bars now follow light or dark mode
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_4_3">
+              No more cut-off screen on smaller laptops, and the website's header fits small phones
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_4_4">
+              The New Group popup closes when you tap outside it
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_4_5">
+              Deleting a birthday or group now deletes its photo too
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_9_1_badge_5">Privacy &amp; Security</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_1_item_5_1">
+              Security updates to the Android app
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_5_2">
+              Server logs no longer record names
+            </li>
+            <li data-i18n="changelog_v1_9_1_item_5_3">
+              The Privacy Policy now spells out what is collected and which services handle it
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.9.0</p>
+            <p class="version-date" data-i18n="changelog_v1_9_0_date">
+              December 8, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.9.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_9_0_badge_1">Sign-in &amp; Account</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_0_item_1_1">
+              Continue with Google: sign in with one tap, with your name and profile picture filled in
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_1_2">
+              Same email, same account: if you already signed up with that address, Google opens that account
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_1_3">
+              Language before login: pick it on the login, sign-up and password reset screens without losing what you've typed
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_1_4">
+              Change your email from Profile, confirmed with a link sent to the new address; the old one works until then
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_1_5">
+              Account emails have been redesigned to match the app
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_9_0_badge_2">Notifications</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_0_item_2_1">
+              Android reminders arrive again: they could fail to show even though notifications looked enabled, and tapping Enable repairs it
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_2_2">
+              Own category: reminders pop up under Birthday Notifications, at high priority
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_2_3">
+              Failed setup explains itself, for example when notifications are blocked in your phone or browser
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_2_4">
+              The 7-day, 1-day and same-day reminders follow your time zone
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_2_5">
+              Signing out stops that device receiving the account's reminders
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_9_0_badge_3">Security &amp; Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_0_item_3_1">
+              Stronger protection for accounts and personal data
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_3_2">
+              Deleting your account now removes your photos, birthdays, groups and notification sign-ups
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_3_3">
+              Onboarding no longer comes back after you skip or finish it
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_3_4">
+              Backup export works on Android with non-Latin names, and the Terms and Privacy links open
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_3_5">
+              The calendar updates as soon as a name, date or photo changes
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_3_6">
+              Anniversaries and events show the right date label and pink accent while you add or edit them
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_9_0_badge_4">App Icon, Website &amp; AI</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_9_0_item_4_1">
+              New Android icon that fills its shape, supports themed icons and has a proper status bar icon
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_4_2">
+              Help Center, home page, Terms and Privacy Policy updated, with new answers about Google sign-in and changing your email
+            </li>
+            <li data-i18n="changelog_v1_9_0_item_4_3">
+              Gift ideas moved to a newer AI model
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.8.2</p>
+            <p class="version-date" data-i18n="changelog_v1_8_2_date">
+              October 14, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.8.2" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_8_2_badge_1">Occasion Types</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_8_2_item_1_1">
+              Occasion types: track anniversaries and other recurring events
+              alongside birthdays. Every entry has a Type — Birthday,
+              Anniversary, or Other — chosen from a new selector when you add
+              or edit someone
+            </li>
+            <li data-i18n="changelog_v1_8_2_item_1_2">
+              Anniversaries and events get a pink accent and a heart icon,
+              while birthdays keep the orange accent and cake icon
+            </li>
+            <li data-i18n="changelog_v1_8_2_item_1_3">
+              Age lines adapt to the type: birthdays read "turns 30" / "turned
+              30", other occasions read "30 years"
+            </li>
+            <li data-i18n="changelog_v1_8_2_item_1_4">
+              The add screen header and date label follow the type ("Add
+              Anniversary" / "Add Event" and "Date")
+            </li>
+            <li data-i18n="changelog_v1_8_2_item_1_5">
+              Detail view stats switch to "Next Anniversary" / "Anniversary
+              in" for non-birthdays, and the zodiac sign is shown for
+              birthdays only
+            </li>
+            <li data-i18n="changelog_v1_8_2_item_1_6">
+              The selected type is remembered across tab switches while adding
+              or editing, and all new labels are translated into the full set
+              of 8 languages
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_8_2_badge_2">Improved</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_8_2_item_2_1">
+              Calendar export and reminders respect the occasion type: .ics
+              exports and push notifications now say "anniversary" (with a 💍
+              instead of a 🎂) for non-birthdays, skip the zodiac line, and
+              use "N years" instead of "N years old"
+            </li>
+            <li data-i18n="changelog_v1_8_2_item_2_2">
+              JSON backups carry the occasion type, so importing a backup
+              restores anniversaries and events as such rather than converting
+              them to birthdays
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.8.1</p>
+            <p class="version-date" data-i18n="changelog_v1_8_1_date">
+              September 26, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.8.1" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_8_1_badge_1">Bug Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_8_1_item_1_1">
+              Reminders no longer repeat every day: they were firing for every
+              birthday within the next 30 days, every day, so a single
+              upcoming birthday produced a full month of notifications. You
+              now get exactly three, 7 days before, 1 day before, and the day
+              of
+            </li>
+            <li data-i18n="changelog_v1_8_1_item_1_2">
+              Archived birthdays no longer send reminders: archiving someone
+              hid them from the app but did not stop their notifications
+            </li>
+            <li data-i18n="changelog_v1_8_1_item_1_3">
+              Expired Android push tokens are now cleaned up: if you had
+              uninstalled the app, its old registration was retried on every
+              send and never removed
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.8.0</p>
+            <p class="version-date" data-i18n="changelog_v1_8_0_date">
+              August 16, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.8.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_8_0_badge_1">Import Birthdays</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_8_0_item_1_1">
+              Import Contacts: on Android, the APK scans your phone's contacts
+              directly with a one-time permission prompt, pulling names and
+              birthdays from anyone who has a birthday saved
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_1_2">
+              Web/PWA imports a .vcf file (Google Contacts export or iOS
+              share-a-contact)
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_1_3">
+              Import Backup: restore a previously exported .json backup into
+              any account; group memberships are restored by name — existing
+              groups are reused, missing ones are recreated
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_1_4">
+              Shared preview screen: review every candidate before importing
+              with a select-all toggle, per-row checkboxes, and an "Already
+              tracked" badge marking people you've already added; handles
+              permission-denied, empty-list, and invalid-file states cleanly
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_1_5">
+              "Export JSON" renamed to "Export Backup"
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_8_0_badge_2">Improved</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_8_0_item_2_1">
+              State retention across tabs: switching tabs no longer loses what
+              you were doing — in-progress values in Add Birthday, Gift Ideas,
+              birthday edit, and group add/edit all restore when you come
+              back, and Birthdays, Calendar, and Profile remember your scroll
+              position
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_2_2">
+              Birthday list caching: the list restores instantly on tab switch
+              without a re-render
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_2_3">
+              Reminder time is now local: set your daily notification time in
+              your own timezone instead of UTC (still stored in UTC behind the
+              scenes)
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_2_4">
+              Update checker is APK-only: the "new version available" toast no
+              longer shows in the web app
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_8_0_badge_3">Fixed</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_8_0_item_3_1">
+              Importing contacts on Android failed after granting permission
+              (missing manifest permission declaration)
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_3_2">
+              Wished/gift status now resets automatically once the birthday
+              for the year has passed, so flags don't go stale
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-landing" data-i18n="changelog_v1_8_0_badge_4">Internal</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_8_0_item_4_1">
+              Migrated serverless functions from Netlify to Vercel (/api/groq,
+              /api/delete-user); removed Netlify config and functions
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_4_2">
+              Landing pages, app icon, and auth legal links moved to
+              trackbirthdays.zubs.me
+            </li>
+            <li data-i18n="changelog_v1_8_0_item_4_3">
+              Added @capacitor-community/contacts
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.7.0</p>
+            <p class="version-date" data-i18n="changelog_v1_7_0_date">
+              July 15, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.7.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_7_0_badge_1">Major UI Overhaul</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_7_0_item_1_1">
+              Complete redesign of the app and landing page, old dark
+              glassmorphism replaced with a bold neobrutalist design system:
+              flat ink shadows, thick borders, pill buttons, and high-contrast
+              accents on a cream/paper background
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_1_2">
+              Every interactive element now has the same translate and
+              shadow-collapse hover effect with scale press feedback on touch,
+              applied uniformly across all buttons, chips, modals, and action
+              rows
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_1_3">
+              Birthday list ordering fixed: birthdays whose date has already
+              passed this year now appear at the bottom in a separate section,
+              upcoming birthdays always show first
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_1_4">
+              Toast notifications redesigned with paper background, ink
+              border, colored left accent by type (lime, pink, orange), and
+              spring slide-in from top-right
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_1_5">
+              Splash screen: loading bar thicker and matches subtitle width,
+              icon has cream border with theme-aware flat shadow
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_1_6">
+              Comprehensive multi-language support: All landing pages (index,
+              changelog, policy, terms, license, help, assets, contact) are
+              now fully localized into 8 languages.
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_7_0_badge_2">App Screens</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_7_0_item_2_1">
+              Birthdays: cards have flat ink shadows and lift-on-hover
+              animation, avatar circles have shadows, filter chips have hover
+              and press effects, header redesigned with pill icon buttons;
+              removed the 26-color per-letter system, cards now use monochrome
+              ink with orange accents for the initial letter and "COMING UP"
+              badge; each page has a single accent color (birthdays: orange,
+              add a birthday: lime, gift ideas: blue)
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_2_2">
+              Calendar: bottom sheet popups redesigned with drag handle pill
+              restored, no outer shadow ring, more bottom padding, date
+              numbers more centered in cells
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_2_3">
+              Groups: cards, detail hero card, and edit section all have flat
+              ink shadows, avatar circles match profile page style
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_2_4">
+              Profile, Onboarding, Auth, Reset Password: modal buttons, toggle
+              knob rendering, back button style, and hover effects all
+              polished
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-landing" data-i18n="changelog_v1_7_0_badge_3">Landing Page</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_7_0_item_3_1">
+              index.html fully redesigned: marquee ticker strip, floating
+              feature badges, app icon hero, neobrutalist nav and buttons, FAQ
+              section updated with the 5 most useful questions
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_3_2">
+              changelog.html, policy.html, terms.html, license.html all
+              updated with the new design system and accurate content
+            </li>
+            <li data-i18n="changelog_v1_7_0_item_3_3">
+              New pages: help.html with 22 Q&amp;A entries across 6 sections,
+              assets.html with brand colors and typography, contact.html
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_7_0_badge_4">Internal</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_7_0_item_4_1">
+              Structural Refactor: Comprehensive reorganization of src/ and
+              landing/ directories for improved modularity, maintainability,
+              and clearer separation of concerns.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.6.1</p>
+            <p class="version-date" data-i18n="changelog_v1_6_1_date">
+              July 4, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.6.1" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_6_1_badge_1">Bug Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_6_1_item_1_1">
+              Data export now works on Android APK, replaced browser blob
+              download with native file write via Capacitor Filesystem and
+              system share sheet
+            </li>
+            <li data-i18n="changelog_v1_6_1_item_1_2">
+              Phone shell no longer visible on real devices, the phone border
+              wrapper is skipped on Capacitor native and CSS breakpoints
+              widened to 480px
+            </li>
+            <li data-i18n="changelog_v1_6_1_item_1_3">
+              Push notifications now deliver on APK, added explicit
+              notification channel for Android 8+ and dual notification+data
+              payload for reliable delivery
+            </li>
+            <li data-i18n="changelog_v1_6_1_item_1_4">
+              Marquee loop seam on landing page, removed outer gap and set
+              flex-wrap nowrap with width max-content so the scroll animation
+              covers the full content
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.6.0</p>
+            <p class="version-date" data-i18n="changelog_v1_6_0_date">
+              July 4, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.6.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_6_0_badge_1">New Features</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_6_0_item_1_1">
+              Native color picker for groups, replaced the 6 preset swatches
+              with a full color input so you can pick any color you want
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_1_2">
+              Per-birthday notification toggle, opt out of reminders for
+              individual birthdays without disabling all notifications
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_1_3">
+              Export birthdays to .ics calendar file, includes zodiac, group,
+              and age, repeats yearly
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_1_4">
+              Export all data as JSON, downloads birthdays, groups, and
+              timestamp in one file
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_6_0_badge_2">Improvements &amp; Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_6_0_item_2_1">
+              Birthday countdown on detail view now always shows the person's
+              letter-color, not just for dates within 7 days
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_2_2">
+              Floating action button no longer appears on the Gift Ideas page
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_2_3">
+              Fixed phone shell inset border being obscured by composited
+              layers
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_2_4">
+              Removed dead code, consolidated shared functions into utils,
+              replaced raw Supabase errors with translated messages
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-landing" data-i18n="changelog_v1_6_0_badge_3">Landing Page</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_6_0_item_3_1">
+              Phone mockup redone with &lt;iphone-16-max&gt; web component,
+              realistic dynamic island and status bar
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_3_2">
+              Bottom nav updated to match the app: Birthdays, Calendar,
+              Groups, Profile tab
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_3_3">
+              Birthday cards redesigned with month sections, spotlight card,
+              and colors sourced from the app's LETTER_COLORS
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_3_4">
+              Content accuracy improvements across hero, features, and CTA
+              sections
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_3_5">
+              Privacy policy and terms updated for Groq AI, per-birthday
+              toggle, data export, multi-language
+            </li>
+            <li data-i18n="changelog_v1_6_0_item_3_6">
+              Fixed broken footer link, removed glow effects, restored
+              glassmorphism and gradient text
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.5.0</p>
+            <p class="version-date" data-i18n="changelog_v1_5_0_date">
+              July 3, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.5.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_5_0_badge_1">Major Changes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_5_0_item_1_1">
+              Multi-language support, the entire app is now translated into 8
+              languages (English, Spanish, French, German, Danish, Japanese,
+              Korean, Chinese) with instant switching from the Profile page
+            </li>
+            <li data-i18n="changelog_v1_5_0_item_1_2">
+              In-app update checker, when a new APK is released, a toast
+              appears on startup with a download link to the latest GitHub
+              release
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_5_0_badge_2">Improvements</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_5_0_item_2_1">
+              Smoother animations, bounce effects replaced with subtle fades
+              and slides for a more native feel; calendar birthday sheet now
+              has staggered list animations
+            </li>
+            <li data-i18n="changelog_v1_5_0_item_2_2">
+              Nav bar text now truncates with ellipsis when labels are too
+              long, preventing layout breaks
+            </li>
+            <li data-i18n="changelog_v1_5_0_item_2_3">
+              Refined phone dimensions for a more accurate fit on modern
+              devices
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_5_0_badge_3">Bug Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_5_0_item_3_1">
+              Fixed navigation from Gift Ideas in calendar detail view going
+              to Birthdays tab instead of returning to the calendar
+            </li>
+            <li data-i18n="changelog_v1_5_0_item_3_2">
+              Fixed white flash on page reload
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.4.1</p>
+            <p class="version-date" data-i18n="changelog_v1_4_1_date">
+              June 27, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.4.1" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_4_1_badge_1">Features</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_4_1_item_1_1">
+              Android push notifications via Firebase Cloud Messaging,
+              birthday reminders now work even when the app is closed
+            </li>
+            <li data-i18n="changelog_v1_4_1_item_1_2">
+              Notifications still sent 7 days before, 1 day before, and on the
+              day of a birthday
+            </li>
+            <li data-i18n="changelog_v1_4_1_item_1_3">
+              Enable from Profile page, same toggle as browser push
+              notifications
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_4_1_badge_2">Improvements</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_4_1_item_2_1">
+              Fixed nav bar shifting when switching between tabs, no more page
+              shrinking or resizing
+            </li>
+            <li data-i18n="changelog_v1_4_1_item_2_2">
+              Cleaner nav bar, active tab now highlighted by color change only
+              (no pink background)
+            </li>
+            <li data-i18n="changelog_v1_4_1_item_2_3">
+              Removed glow effect from floating action button for a cleaner
+              look
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.4.0</p>
+            <p class="version-date" data-i18n="changelog_v1_4_0_date">
+              June 27, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.4.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_4_0_badge_1">Major Changes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_4_0_item_1_1">
+              Migrated from Bubblewrap (TWA) to Capacitor for native Android
+              builds, faster builds, better WebView performance
+            </li>
+            <li data-i18n="changelog_v1_4_0_item_1_2">
+              New build workflow, no more Bubblewrap, direct Gradle builds via
+              npm run cap:build
+            </li>
+            <li data-i18n="changelog_v1_4_0_item_1_3">
+              Updated Android SDK and build tools with JDK 21 compatibility
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_4_0_badge_2">Improvements</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_4_0_item_2_1">
+              Simplified APK build process, cleaner project structure with
+              Android files contained in android/
+            </li>
+            <li data-i18n="changelog_v1_4_0_item_2_2">
+              Replaced default Capacitor icon with custom app icon, no more
+              white padding
+            </li>
+            <li data-i18n="changelog_v1_4_0_item_2_3">
+              Fixed splash screen white flash, reverted to plain dark theme
+              background
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.3.3</p>
+            <p class="version-date" data-i18n="changelog_v1_3_3_date">
+              May 8, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.3.3" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_3_3_badge_1">Features</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_3_3_item_1_1">
+              Calendar view with rolling 12-month window, tap dates to see
+              birthdays or add new ones
+            </li>
+            <li data-i18n="changelog_v1_3_3_item_1_2">
+              Wished tracking with "Mark as Wished" button and green badge
+              indicators
+            </li>
+            <li data-i18n="changelog_v1_3_3_item_1_3">
+              Floating action button for quick add (replaces Add tab in
+              navigation)
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_3_3_badge_2">Performance</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_3_3_item_2_1">
+              Calendar lazy loading, initial render shows 3 months, loads more
+              on scroll (70% faster)
+            </li>
+            <li data-i18n="changelog_v1_3_3_item_2_2">
+              DOM caching, calendar cached after first render for instant tab
+              switching
+            </li>
+            <li data-i18n="changelog_v1_3_3_item_2_3">
+              Smart cache invalidation, automatically refreshes when month
+              changes or data updates
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_3_3_badge_3">Improvements</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_3_3_item_3_1">
+              Toast stacking system, multiple toasts stack vertically (max 5
+              visible)
+            </li>
+            <li data-i18n="changelog_v1_3_3_item_3_2">
+              Fixed bottom sheet z-index issues and dark overlay blocking
+              content
+            </li>
+            <li data-i18n="changelog_v1_3_3_item_3_3">
+              Improved back navigation between calendar, add page, and detail
+              views
+            </li>
+            <li data-i18n="changelog_v1_3_3_item_3_4">
+              Rolling 12-month window, calendar always shows exactly 12 months
+              from current month
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.2.3</p>
+            <p class="version-date" data-i18n="changelog_v1_2_3_date">
+              April 29, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.2.3" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_2_3_badge_1">Features</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_2_3_item_1_1">
+              Letter-based avatar colors, each person gets a unique color
+              based on first letter (A-Z mapped to 26 distinct colors)
+            </li>
+            <li data-i18n="changelog_v1_2_3_item_1_2">
+              Birthday cards show personalized left border accent using letter
+              color
+            </li>
+            <li data-i18n="changelog_v1_2_3_item_1_3">
+              Avatar backgrounds use letter color at 15% opacity with full
+              color text
+            </li>
+            <li data-i18n="changelog_v1_2_3_item_1_4">
+              Live preview on Add Birthday page shows letter color as you type
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_2_3_badge_2">Performance</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_2_3_item_2_1">
+              Optimistic UI updates, all save operations update instantly
+              without waiting for server
+            </li>
+            <li data-i18n="changelog_v1_2_3_item_2_2">
+              Adding, editing, archiving, and deleting birthdays show
+              immediate feedback
+            </li>
+            <li data-i18n="changelog_v1_2_3_item_2_3">
+              Changes sync with Supabase in background with automatic rollback
+              on error
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.1.3</p>
+            <p class="version-date" data-i18n="changelog_v1_1_3_date">
+              April 22, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.1.3" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_1_3_badge_1">Bug Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_1_3_item_1_1">
+              Fixed incorrect birthday date display bug
+            </li>
+            <li data-i18n="changelog_v1_1_3_item_1_2">
+              Various minor bug fixes
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.1.2</p>
+            <p class="version-date" data-i18n="changelog_v1_1_2_date">
+              April 17, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.1.2" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_1_2_badge_1">Bug Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_1_2_item_1_1">
+              Fixed sign-out and delete account modals appearing at top of
+              screen when scrolled
+            </li>
+            <li data-i18n="changelog_v1_1_2_item_1_2">
+              Fixed archived birthday modal positioning, all modals now mount
+              on app root
+            </li>
+            <li data-i18n="changelog_v1_1_2_item_1_3">
+              Fixed navigation race condition causing blank screens, added
+              generation counter
+            </li>
+            <li data-i18n="changelog_v1_1_2_item_1_4">
+              Fixed groups page fetching from Supabase instead of using cache
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_1_2_badge_2">Improvements</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_1_2_item_2_1">
+              Added native-app-like animations: page enter fade/slide,
+              staggered list items, modal scale-in
+            </li>
+            <li data-i18n="changelog_v1_1_2_item_2_2">
+              Redesigned onboarding with per-slide accent colors, ambient
+              background blobs, icon pulse animations
+            </li>
+            <li data-i18n="changelog_v1_1_2_item_2_3">
+              Disabled zoom on Android APK, pinch-to-zoom and double-tap
+              locked for native feel
+            </li>
+            <li data-i18n="changelog_v1_1_2_item_2_4">
+              App name corrected to "Track Birthdays" everywhere
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.1.1</p>
+            <p class="version-date" data-i18n="changelog_v1_1_1_date">
+              April 13, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.1.1" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_1_1_badge_1">Bug Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_1_1_item_1_1">
+              Fixed groups tab not being cached on first app load, which
+              caused brief delay
+            </li>
+            <li data-i18n="changelog_v1_1_1_item_1_2">
+              Fixed occasional duplication of built-in groups (default groups
+              appearing multiple times)
+            </li>
+            <li data-i18n="changelog_v1_1_1_item_1_3">
+              Fixed password reset flow not working correctly when using
+              "Forgot Password"
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.1.0</p>
+            <p class="version-date" data-i18n="changelog_v1_1_0_date">
+              April 12, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.1.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_1_0_badge_1">Performance</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_1_0_item_1_1">
+              App-wide data caching, all data fetched once on app load during
+              loading screen
+            </li>
+            <li data-i18n="changelog_v1_1_0_item_1_2">
+              Eliminates blank screen flashes between tab switches
+            </li>
+            <li data-i18n="changelog_v1_1_0_item_1_3">
+              Background cache invalidation, affected data silently refetched
+              during save operations
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_1_0_badge_2">Improvements</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_1_0_item_2_1">
+              Full landing page redesign
+            </li>
+            <li data-i18n="changelog_v1_1_0_item_2_2">
+              Updated Privacy Policy and Terms of Service pages to match new
+              design
+            </li>
+            <li data-i18n="changelog_v1_1_0_item_2_3">
+              Archived birthdays are now read-only, must unarchive before
+              editing
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
+            <p class="version-number">v1.0.0</p>
+            <p class="version-date" data-i18n="changelog_v1_0_0_date">
+              April 11, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbds.zubs.me/v1.0.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_0_0_badge_1">Initial Release</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_0_0_item_1_1">
+              Email &amp; password authentication with username
+            </li>
+            <li data-i18n="changelog_v1_0_0_item_1_2">
+              Add, edit, delete birthdays with optional birth year
+            </li>
+            <li data-i18n="changelog_v1_0_0_item_1_3">
+              Color-coded groups with filtering
+            </li>
+            <li data-i18n="changelog_v1_0_0_item_1_4">
+              Push notifications (7 days, 1 day, day-of)
+            </li>
+            <li data-i18n="changelog_v1_0_0_item_1_5">
+              PWA and Android APK support
+            </li>
+            <li data-i18n="changelog_v1_0_0_item_1_6">
+              Full offline support via service worker
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand-name" data-i18n="footer_brand">
+            Track Birthdays
+          </p>
+          <p class="footer-tagline" data-i18n="footer_tagline">
+            Never forget a birthday again. Free, source open, privacy-first.
+          </p>
+          <div style="
                 display: flex;
                 align-items: center;
                 gap: 0.75rem;
                 flex-wrap: wrap;
-              "
-            >
-              <a
-                href="https://github.com/itszubariel/Track-Birthdays"
-                target="_blank"
-                rel="noopener"
-                class="footer-gh-link"
-              >
-                <svg class="icon" aria-hidden="true">
-                  <use href="#icon-github"></use>
-                </svg>
-                <span data-i18n="footer_gh">GitHub</span>
-              </a>
-              <div style="position: relative">
-                <button
-                  id="lang-toggle"
-                  class="hover-orange"
-                  aria-label="Change language"
-                  style="
+              ">
+            <a href="https://github.com/itszubariel/Track-Birthdays" target="_blank" rel="noopener"
+              class="footer-gh-link">
+              <svg class="icon" aria-hidden="true">
+                <use href="#icon-github"></use>
+              </svg>
+              <span data-i18n="footer_gh">GitHub</span>
+            </a>
+            <div style="position: relative">
+              <button id="lang-toggle" class="hover-orange" aria-label="Change language" style="
                     display: inline-flex;
                     align-items: center;
                     gap: 5px;
@@ -1662,29 +1628,18 @@
                     transition: transform 0.15s ease, box-shadow 0.15s ease,
                       color 0.15s ease, background-color 0.3s ease,
                       border-color 0.3s ease;
-                  "
-                >
-                  <svg
-                    style="width: 0.85rem; height: 0.85rem; flex-shrink: 0"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="2" y1="12" x2="22" y2="12"></line>
-                    <path
-                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                    ></path>
-                  </svg>
-                  <span id="lang-label">EN</span>
-                </button>
-                <div
-                  id="lang-dropdown"
-                  style="
+                  ">
+                <svg style="width: 0.85rem; height: 0.85rem; flex-shrink: 0" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                  </path>
+                </svg>
+                <span id="lang-label">EN</span>
+              </button>
+              <div id="lang-dropdown" style="
                     display: none;
                     position: absolute;
                     bottom: calc(100% + 8px);
@@ -1696,12 +1651,8 @@
                     overflow: hidden;
                     min-width: 150px;
                     z-index: 999;
-                  "
-                >
-                  <button
-                    data-lang="en"
-                    data-label="EN"
-                    style="
+                  ">
+                <button data-lang="en" data-label="EN" style="
                       display: block;
                       width: 100%;
                       padding: 0.55rem 1rem;
@@ -1714,14 +1665,10 @@
                       font-weight: 600;
                       color: var(--ink);
                       text-align: left;
-                    "
-                  >
-                    English
-                  </button>
-                  <button
-                    data-lang="es"
-                    data-label="ES"
-                    style="
+                    ">
+                  English
+                </button>
+                <button data-lang="es" data-label="ES" style="
                       display: block;
                       width: 100%;
                       padding: 0.55rem 1rem;
@@ -1734,14 +1681,10 @@
                       font-weight: 600;
                       color: var(--ink);
                       text-align: left;
-                    "
-                  >
-                    Español
-                  </button>
-                  <button
-                    data-lang="fr"
-                    data-label="FR"
-                    style="
+                    ">
+                  Español
+                </button>
+                <button data-lang="fr" data-label="FR" style="
                       display: block;
                       width: 100%;
                       padding: 0.55rem 1rem;
@@ -1754,14 +1697,10 @@
                       font-weight: 600;
                       color: var(--ink);
                       text-align: left;
-                    "
-                  >
-                    Français
-                  </button>
-                  <button
-                    data-lang="de"
-                    data-label="DE"
-                    style="
+                    ">
+                  Français
+                </button>
+                <button data-lang="de" data-label="DE" style="
                       display: block;
                       width: 100%;
                       padding: 0.55rem 1rem;
@@ -1774,14 +1713,10 @@
                       font-weight: 600;
                       color: var(--ink);
                       text-align: left;
-                    "
-                  >
-                    Deutsch
-                  </button>
-                  <button
-                    data-lang="da"
-                    data-label="DA"
-                    style="
+                    ">
+                  Deutsch
+                </button>
+                <button data-lang="da" data-label="DA" style="
                       display: block;
                       width: 100%;
                       padding: 0.55rem 1rem;
@@ -1794,14 +1729,10 @@
                       font-weight: 600;
                       color: var(--ink);
                       text-align: left;
-                    "
-                  >
-                    Dansk
-                  </button>
-                  <button
-                    data-lang="ja"
-                    data-label="JA"
-                    style="
+                    ">
+                  Dansk
+                </button>
+                <button data-lang="ja" data-label="JA" style="
                       display: block;
                       width: 100%;
                       padding: 0.55rem 1rem;
@@ -1814,14 +1745,10 @@
                       font-weight: 600;
                       color: var(--ink);
                       text-align: left;
-                    "
-                  >
-                    日本語
-                  </button>
-                  <button
-                    data-lang="ko"
-                    data-label="KO"
-                    style="
+                    ">
+                  日本語
+                </button>
+                <button data-lang="ko" data-label="KO" style="
                       display: block;
                       width: 100%;
                       padding: 0.55rem 1rem;
@@ -1834,14 +1761,10 @@
                       font-weight: 600;
                       color: var(--ink);
                       text-align: left;
-                    "
-                  >
-                    한국어
-                  </button>
-                  <button
-                    data-lang="zh"
-                    data-label="ZH"
-                    style="
+                    ">
+                  한국어
+                </button>
+                <button data-lang="zh" data-label="ZH" style="
                       display: block;
                       width: 100%;
                       padding: 0.55rem 1rem;
@@ -1853,189 +1776,153 @@
                       font-weight: 600;
                       color: var(--ink);
                       text-align: left;
-                    "
-                  >
-                    中文
-                  </button>
-                </div>
+                    ">
+                  中文
+                </button>
               </div>
             </div>
           </div>
-
-          <div>
-            <span class="footer-col-heading" data-i18n="footer_col_product"
-              >Product</span
-            >
-            <ul class="footer-links" role="list">
-              <li>
-                <a href="/#features" data-i18n="nav_features">Features</a>
-              </li>
-              <li>
-                <a href="/#how-it-works" data-i18n="nav_how_it_works"
-                  >How It Works</a
-                >
-              </li>
-              <li><a href="/#faq" data-i18n="nav_faq">FAQ</a></li>
-              <li>
-                <a href="/#download" data-i18n="nav_download">Download</a>
-              </li>
-              <li><a href="/#about" data-i18n="nav_about">About</a></li>
-              <li>
-                <a href="/changelog" data-i18n="footer_changelog">Changelog</a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <span class="footer-col-heading" data-i18n="footer_col_legal"
-              >Legal</span
-            >
-            <ul class="footer-links" role="list">
-              <li>
-                <a href="/license" data-i18n="footer_license">License</a>
-              </li>
-              <li>
-                <a href="/privacy" data-i18n="footer_policy">Privacy Policy</a>
-              </li>
-              <li>
-                <a href="/terms" data-i18n="footer_terms">Terms of Service</a>
-              </li>
-              <li>
-                <a href="/assets" data-i18n="footer_assets">Brand Assets</a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <span class="footer-col-heading" data-i18n="footer_col_support"
-              >Support</span
-            >
-            <ul class="footer-links" role="list">
-              <li>
-                <a href="/help" data-i18n="footer_help">Help Center</a>
-              </li>
-              <li>
-                <a href="/contact" data-i18n="footer_contact">Contact Us</a>
-              </li>
-              <li>
-                <a
-                  href="mailto:contact.trackbirthdays@gmail.com"
-                  data-i18n="footer_email"
-                  >Email Us</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/itszubariel/Track-Birthdays/issues"
-                  target="_blank"
-                  rel="noopener"
-                  data-i18n="footer_report"
-                  >Report an Issue</a
-                >
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <div class="footer-bottom">
-          <p>
-            <span data-i18n="footer_copyright"
-              >© 2026 Track Birthdays. Made with</span
-            >
-            <svg
-              aria-label="love"
-              role="img"
-              style="
+        <div>
+          <span class="footer-col-heading" data-i18n="footer_col_product">Product</span>
+          <ul class="footer-links" role="list">
+            <li>
+              <a href="/#features" data-i18n="nav_features">Features</a>
+            </li>
+            <li>
+              <a href="/#how-it-works" data-i18n="nav_how_it_works">How It Works</a>
+            </li>
+            <li><a href="/#faq" data-i18n="nav_faq">FAQ</a></li>
+            <li>
+              <a href="/#download" data-i18n="nav_download">Download</a>
+            </li>
+            <li><a href="/#footer" data-i18n="nav_about">About</a></li>
+            <li>
+              <a href="/changelog" data-i18n="footer_changelog">Changelog</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-col-heading" data-i18n="footer_col_legal">Legal</span>
+          <ul class="footer-links" role="list">
+            <li>
+              <a href="/license" data-i18n="footer_license">License</a>
+            </li>
+            <li>
+              <a href="/privacy" data-i18n="footer_policy">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="/terms" data-i18n="footer_terms">Terms of Service</a>
+            </li>
+            <li>
+              <a href="/assets" data-i18n="footer_assets">Brand Assets</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="footer-col-heading" data-i18n="footer_col_support">Support</span>
+          <ul class="footer-links" role="list">
+            <li>
+              <a href="/help" data-i18n="footer_help">Help Center</a>
+            </li>
+            <li>
+              <a href="/contact" data-i18n="footer_contact">Contact Us</a>
+            </li>
+            <li>
+              <a href="mailto:contact.trackbirthdays@gmail.com" data-i18n="footer_email">Email Us</a>
+            </li>
+            <li>
+              <a href="https://github.com/itszubariel/Track-Birthdays/issues" target="_blank" rel="noopener"
+                data-i18n="footer_report">Report an Issue</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          <span data-i18n="footer_copyright">© 2026 Track Birthdays. Made with</span>
+          <svg aria-label="love" role="img" style="
                 width: 0.9em;
                 height: 0.9em;
                 vertical-align: middle;
                 color: var(--pink);
-              "
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
-              ></path>
-            </svg>
-            <span data-i18n="footer_people_who_care">for people who care.</span>
-          </p>
-          <a
-            href="https://github.com/itszubariel"
-            target="_blank"
-            rel="noopener"
-            class="footer-bottom-gh"
-            aria-label="GitHub profile"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <use href="#icon-github"></use>
-            </svg>
-          </a>
-        </div>
+              " viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+          <span data-i18n="footer_people_who_care">for people who care.</span>
+        </p>
+        <a href="https://github.com/itszubariel" target="_blank" rel="noopener" class="footer-bottom-gh"
+          aria-label="GitHub profile">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <use href="#icon-github"></use>
+          </svg>
+        </a>
       </div>
-    </footer>
+    </div>
+  </footer>
 
-    <script>
-      (function () {
-        const btn = document.querySelector(".theme-toggle");
-        const html = document.documentElement;
-        function setTheme(theme) {
-          html.setAttribute("data-theme", theme);
-          localStorage.setItem("theme", theme);
-        }
-        btn.addEventListener("click", function () {
-          setTheme(
-            html.getAttribute("data-theme") === "dark" ? "light" : "dark",
-          );
-        });
-      })();
-    </script>
+  <script>
+    (function () {
+      const btn = document.querySelector(".theme-toggle");
+      const html = document.documentElement;
+      function setTheme(theme) {
+        html.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+      }
+      btn.addEventListener("click", function () {
+        setTheme(
+          html.getAttribute("data-theme") === "dark" ? "light" : "dark",
+        );
+      });
+    })();
+  </script>
 
-    <script type="module">
-      import { setLanguage } from "../ts/shared.ts";
+  <script type="module">
+    import { setLanguage } from "../ts/shared.ts";
 
-      (function () {
-        const toggle = document.getElementById("lang-toggle");
-        const dropdown = document.getElementById("lang-dropdown");
-        if (!toggle || !dropdown) return;
-        toggle.addEventListener("mouseenter", () => {
-          toggle.style.transform = "translate(2px,2px)";
-          toggle.style.boxShadow = "1px 1px 0 var(--ink)";
+    (function () {
+      const toggle = document.getElementById("lang-toggle");
+      const dropdown = document.getElementById("lang-dropdown");
+      if (!toggle || !dropdown) return;
+      toggle.addEventListener("mouseenter", () => {
+        toggle.style.transform = "translate(2px,2px)";
+        toggle.style.boxShadow = "1px 1px 0 var(--ink)";
+      });
+      toggle.addEventListener("mouseleave", () => {
+        toggle.style.transform = "";
+        toggle.style.boxShadow = "3px 3px 0 var(--ink)";
+      });
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.style.display =
+          dropdown.style.display === "block" ? "none" : "block";
+      });
+      dropdown.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.addEventListener("mouseenter", () => {
+          btn.style.background = "var(--cream)";
         });
-        toggle.addEventListener("mouseleave", () => {
-          toggle.style.transform = "";
-          toggle.style.boxShadow = "3px 3px 0 var(--ink)";
+        btn.addEventListener("mouseleave", () => {
+          btn.style.background = "none";
         });
-        toggle.addEventListener("click", (e) => {
-          e.stopPropagation();
-          dropdown.style.display =
-            dropdown.style.display === "block" ? "none" : "block";
-        });
-        dropdown.querySelectorAll("[data-lang]").forEach((btn) => {
-          btn.addEventListener("mouseenter", () => {
-            btn.style.background = "var(--cream)";
-          });
-          btn.addEventListener("mouseleave", () => {
-            btn.style.background = "none";
-          });
-          btn.addEventListener("click", () => {
-            const lang = btn.getAttribute("data-lang");
-            if (lang) setLanguage(lang);
-            document.getElementById("lang-label").textContent =
-              btn.getAttribute("data-label");
-            dropdown.style.display = "none";
-          });
-        });
-        document.addEventListener("click", () => {
+        btn.addEventListener("click", () => {
+          const lang = btn.getAttribute("data-lang");
+          if (lang) setLanguage(lang);
+          document.getElementById("lang-label").textContent =
+            btn.getAttribute("data-label");
           dropdown.style.display = "none";
         });
-      })();
-    </script>
-  </body>
+      });
+      document.addEventListener("click", () => {
+        dropdown.style.display = "none";
+      });
+    })();
+  </script>
+</body>
+
 </html>
