@@ -1,9 +1,18 @@
+import {
+  getSeason,
+  seasonLabel,
+  SEASON_OPTIONS,
+  setSeason,
+  setSnow,
+  snowOn,
+  type Season,
+} from "../../landing/ts/season";
 import { Capacitor } from "@capacitor/core";
 import { Directory, Encoding, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { supabase } from "../services/supabase";
 import { renderAuth } from "./auth";
-import { renderImport } from "./import";
+import { importFromContacts, renderImport } from "./import";
 import { showToast } from "../features/toast";
 import { getNavGeneration } from "../core/app";
 import { getStore, refreshAll, clearStore } from "../services/store";
@@ -22,7 +31,6 @@ import {
   formatHHMM,
   utcToLocalMinutes,
 } from "../utils/utils";
-import { readContactsWithBirthdays } from "../services/contacts";
 import { buildCandidates, pickBackupFile } from "../services/import";
 import { showError } from "../services/errors";
 
@@ -60,8 +68,12 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       .toUpperCase()
       .slice(0, 2) || "??";
   const avatarInner = profile?.avatar_url
-    ? `<img src="${esc(profile.avatar_url)}" referrerpolicy="no-referrer" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-    : `<span style="font-family:'Inter',sans-serif;font-weight:900;font-size:1.5rem;">${esc(initials)}</span>`;
+    ? `<img src="${esc(
+        profile.avatar_url,
+      )}" referrerpolicy="no-referrer" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
+    : `<span style="font-family:'Inter',sans-serif;font-weight:900;font-size:1.5rem;">${esc(
+        initials,
+      )}</span>`;
 
   container.innerHTML = `
     <style>
@@ -248,9 +260,15 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             <span class="material-symbols-outlined" style="font-size:11px;color:var(--orange);">photo_camera</span>
           </button>
         </div>
-        <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.6rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;text-align:center;transition:color 0.3s ease;">${esc(profile?.full_name || t("profile_user_fallback"))}</h2>
-        <p style="color:var(--orange);font-size:0.82rem;font-weight:700;margin:0 0 2px;">@${esc(profile?.username || t("profile_username_fallback"))}</p>
-        <p style="color:var(--muted);font-size:0.72rem;margin:0;transition:color 0.3s ease;">${esc(session?.user.email)}</p>
+        <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.6rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;text-align:center;transition:color 0.3s ease;">${esc(
+          profile?.full_name || t("profile_user_fallback"),
+        )}</h2>
+        <p style="color:var(--orange);font-size:0.82rem;font-weight:700;margin:0 0 2px;">@${esc(
+          profile?.username || t("profile_username_fallback"),
+        )}</p>
+        <p style="color:var(--muted);font-size:0.72rem;margin:0;transition:color 0.3s ease;">${esc(
+          session?.user.email,
+        )}</p>
       </div>
 
       <!-- Personal info card -->
@@ -263,14 +281,18 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         <div class="prof-row">
           <div>
             <p class="prof-row-label">${t("profile_full_name_label")}</p>
-            <p id="display-name" class="prof-row-value">${esc(profile?.full_name || t("profile_full_name_fallback"))}</p>
+            <p id="display-name" class="prof-row-value">${esc(
+              profile?.full_name || t("profile_full_name_fallback"),
+            )}</p>
           </div>
           <button id="edit-name-btn" class="prof-edit-btn" aria-label="Edit name">
             <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
           </button>
         </div>
         <div id="name-edit-form" style="display:none;padding:0 1.1rem 0.9rem;border-bottom:1px solid var(--cream);">
-          <input id="input-name" class="prof-input" type="text" value="${esc(profile?.full_name || "")}" placeholder="${t(
+          <input id="input-name" class="prof-input" type="text" value="${esc(
+            profile?.full_name || "",
+          )}" placeholder="${t(
     "profile_full_name_placeholder",
   )}" autocomplete="name" />
           <button id="save-name-btn" class="prof-save-btn">${t(
@@ -281,14 +303,18 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         <div class="prof-row">
           <div>
             <p class="prof-row-label">${t("profile_username_label")}</p>
-            <p id="display-username" class="prof-row-value">@${esc(profile?.username || "—")}</p>
+            <p id="display-username" class="prof-row-value">@${esc(
+              profile?.username || "—",
+            )}</p>
           </div>
           <button id="edit-username-btn" class="prof-edit-btn" aria-label="Edit username">
             <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
           </button>
         </div>
         <div id="username-edit-form" style="display:none;padding:0 1.1rem 0.9rem;">
-          <input id="input-username" class="prof-input" type="text" value="${esc(profile?.username || "")}" placeholder="${t(
+          <input id="input-username" class="prof-input" type="text" value="${esc(
+            profile?.username || "",
+          )}" placeholder="${t(
     "profile_username_placeholder",
   )}" autocomplete="username" />
           <button id="save-username-btn" class="prof-save-btn">${t(
@@ -299,7 +325,9 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         <div class="prof-row" style="border-top:1px solid var(--cream);border-bottom:none;">
           <div style="min-width:0;">
             <p class="prof-row-label">${t("profile_email_label")}</p>
-            <p class="prof-row-value" style="word-break:break-all;">${esc(session?.user.email || "—")}</p>
+            <p class="prof-row-value" style="word-break:break-all;">${esc(
+              session?.user.email || "—",
+            )}</p>
             ${
               session?.user.new_email
                 ? `<p style="font-size:0.72rem;color:var(--orange);margin:2px 0 0;word-break:break-all;">${esc(
@@ -338,25 +366,25 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           <div>
             <input id="bday-day" class="prof-input" style="text-align:center;" type="text" inputmode="numeric" placeholder="${t(
               "birthdays_detail_day_placeholder",
-            )}" maxlength="2" value="${
-    esc(profile?.birthday?.split("-")[2])
-  }" />
+            )}" maxlength="2" value="${esc(
+    profile?.birthday?.split("-")[2],
+  )}" />
             <p class="date-sub-label">${t("birthdays_detail_day_label")}</p>
           </div>
           <div>
             <input id="bday-month" class="prof-input" style="text-align:center;" type="text" inputmode="numeric" placeholder="${t(
               "birthdays_detail_month_placeholder",
-            )}" maxlength="2" value="${
-    esc(profile?.birthday?.split("-")[1])
-  }" />
+            )}" maxlength="2" value="${esc(
+    profile?.birthday?.split("-")[1],
+  )}" />
             <p class="date-sub-label">${t("birthdays_detail_month_label")}</p>
           </div>
           <div>
             <input id="bday-year" class="prof-input" style="text-align:center;" type="text" inputmode="numeric" placeholder="${t(
               "birthdays_detail_year_placeholder",
-            )}" maxlength="4" value="${
-    esc(profile?.birthday?.split("-")[0].replace(/^000[01]$/, ""))
-  }" />
+            )}" maxlength="4" value="${esc(
+    profile?.birthday?.split("-")[0].replace(/^000[01]$/, ""),
+  )}" />
             <p class="date-sub-label">${t("profile_bday_year_opt")}</p>
           </div>
         </div>
@@ -424,12 +452,35 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);" id="theme-icon">dark_mode</span>
-            <span style="font-size:0.88rem;font-weight:600;color:var(--ink);transition:color 0.3s ease;" id="theme-label">${t("profile_dark_mode")}</span>
+            <span style="font-size:0.88rem;font-weight:600;color:var(--ink);transition:color 0.3s ease;" id="theme-label">${t(
+              "profile_dark_mode",
+            )}</span>
           </div>
           <label style="position:relative;display:inline-block;width:44px;height:24px;cursor:pointer;">
             <input type="checkbox" id="theme-toggle-profile" style="opacity:0;width:0;height:0;position:absolute;">
             <span id="theme-toggle-slider" style="position:absolute;cursor:pointer;inset:0;background:var(--muted);border:2px solid var(--ink);border-radius:24px;transition:background 0.3s ease;">
               <span id="theme-toggle-knob" style="position:absolute;height:16px;width:16px;border-radius:50%;background:var(--paper);top:2px;transition:left 0.3s ease;"></span>
+            </span>
+          </label>
+        </div>
+        <div style="margin-top:0.9rem;border-top:2px solid var(--ink);padding-top:0.9rem;">
+          <p style="margin:0 0 0.6rem;font-size:0.88rem;font-weight:600;color:var(--ink);">${t("profile_season_title")}</p>
+          <div id="season-options" style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${SEASON_OPTIONS.map(
+              (season) =>
+                `<button type="button" data-season-option="${season}" style="flex:1;min-width:6rem;height:40px;border:2px solid var(--ink);border-radius:999px;font-family:'Inter',sans-serif;font-size:0.8rem;font-weight:800;cursor:pointer;">${seasonLabel(season, getLang())}</button>`,
+            ).join("")}
+          </div>
+          <label id="season-snow-row" style="display:flex;align-items:center;justify-content:space-between;margin-top:0.9rem;cursor:pointer;">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);">ac_unit</span>
+              <span style="font-size:0.88rem;font-weight:600;color:var(--ink);">${t("profile_season_snow")}</span>
+            </span>
+            <span style="position:relative;display:inline-block;width:44px;height:24px;">
+              <input type="checkbox" id="season-snow" style="opacity:0;width:0;height:0;position:absolute;">
+              <span id="season-snow-slider" style="position:absolute;inset:0;border:2px solid var(--ink);border-radius:24px;transition:background 0.3s ease;">
+                <span id="season-snow-knob" style="position:absolute;height:16px;width:16px;border-radius:50%;background:var(--paper);top:2px;transition:left 0.3s ease;"></span>
+              </span>
             </span>
           </label>
         </div>
@@ -705,7 +756,9 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         showToast(t("toast_enter_email"), "error");
         return;
       }
-      const btn = document.getElementById("save-email-btn") as HTMLButtonElement;
+      const btn = document.getElementById(
+        "save-email-btn",
+      ) as HTMLButtonElement;
       btn.disabled = true;
       btn.textContent = t("toast_sending");
       try {
@@ -861,10 +914,52 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       slider.style.background = isDark ? "var(--orange)" : "var(--muted)";
     if (knob) knob.style.left = isDark ? "22px" : "2px";
     if (icon) icon.textContent = isDark ? "dark_mode" : "light_mode";
-    if (label) label.textContent = t(isDark ? "profile_dark_mode" : "profile_light_mode");
+    if (label)
+      label.textContent = t(
+        isDark ? "profile_dark_mode" : "profile_light_mode",
+      );
   }
 
   syncThemeToggle();
+
+  function syncSeason(): void {
+    const season = getSeason();
+    container
+      .querySelectorAll<HTMLButtonElement>("[data-season-option]")
+      .forEach((button) => {
+        const on = button.dataset.seasonOption === season;
+        button.setAttribute("aria-pressed", String(on));
+        button.style.background = on ? "var(--orange)" : "var(--paper)";
+        button.style.color = on ? "var(--on-accent-light)" : "var(--muted)";
+      });
+    const row = document.getElementById("season-snow-row");
+    if (row) row.style.display = season === "none" ? "none" : "flex";
+    const on = snowOn();
+    const checkbox = document.getElementById(
+      "season-snow",
+    ) as HTMLInputElement | null;
+    const slider = document.getElementById("season-snow-slider");
+    const knob = document.getElementById("season-snow-knob");
+    if (checkbox) checkbox.checked = on;
+    if (slider)
+      slider.style.background = on ? "var(--orange)" : "var(--muted)";
+    if (knob) knob.style.left = on ? "22px" : "2px";
+  }
+
+  syncSeason();
+
+  container
+    .querySelectorAll<HTMLButtonElement>("[data-season-option]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        setSeason(button.dataset.seasonOption as Season);
+        syncSeason();
+      });
+    });
+  document.getElementById("season-snow")?.addEventListener("change", (e) => {
+    setSnow((e.target as HTMLInputElement).checked);
+    syncSeason();
+  });
 
   document
     .getElementById("theme-toggle-profile")
@@ -1088,27 +1183,9 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
 
   document
     .getElementById("import-contacts-row")
-    ?.addEventListener("click", async () => {
-      try {
-        const people = await readContactsWithBirthdays();
-        const candidates = buildCandidates(
-          people.map((p) => ({ name: p.name, date: p.birthday })),
-        );
-        renderImport(container, gen, {
-          mode: "contacts",
-          returnTo: "profile",
-          candidates,
-        });
-      } catch (err) {
-        if (err instanceof Error && err.message === "permission-denied") {
-          showToast(t("toast_permission_denied"), "error");
-        } else if (err instanceof Error && err.message === "no-file") {
-          // user cancelled the file picker
-        } else {
-          showToast(t("toast_import_failed"), "error");
-        }
-      }
-    });
+    ?.addEventListener("click", () =>
+      importFromContacts(container, gen, "profile"),
+    );
 
   document
     .getElementById("import-backup-row")
