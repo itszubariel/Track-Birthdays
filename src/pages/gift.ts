@@ -27,7 +27,11 @@ function bindSaveButtons(
         button.setAttribute("aria-pressed", String(saved));
         button.style.background = saved ? "var(--lime)" : "var(--paper)";
         button.style.color = saved ? "var(--on-accent-dark)" : "var(--ink)";
-        button.innerHTML = `<span class="material-symbols-outlined" style="font-size:0.95rem;font-variation-settings:'FILL' ${saved ? 1 : 0};">bookmark</span>${t(saved ? "saved_gifts_saved" : "saved_gifts_save")}`;
+        button.innerHTML = `<span class="material-symbols-outlined" style="font-size:0.95rem;font-variation-settings:'FILL' ${
+          saved ? 1 : 0
+        };">bookmark</span>${t(
+          saved ? "saved_gifts_saved" : "saved_gifts_save",
+        )}`;
       };
       paint(isGiftSaved(birthdayId, idea.name));
       button.addEventListener("click", async () => {
@@ -360,9 +364,17 @@ export function renderGift(
               <div class="gift-result-card">
                 <div class="gift-result-num">${i + 1}</div>
                 <div style="flex:1;min-width:0;">
-                  <p style="font-size:0.88rem;font-weight:700;color:var(--ink);margin:0 0 3px;transition:color 0.3s ease;">${esc(idea.name)}</p>
-                  <p style="font-size:0.78rem;color:var(--muted);margin:0;line-height:1.55;transition:color 0.3s ease;">${esc(idea.reason)}</p>
-                  ${parentDetail ? `<button type="button" data-save-gift="${i}" style="margin-top:8px;display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);padding:0.35rem 0.8rem;font-family:'Inter',sans-serif;font-size:0.74rem;font-weight:700;cursor:pointer;"></button>` : ""}
+                  <p style="font-size:0.88rem;font-weight:700;color:var(--ink);margin:0 0 3px;transition:color 0.3s ease;">${esc(
+                    idea.name,
+                  )}</p>
+                  <p style="font-size:0.78rem;color:var(--muted);margin:0;line-height:1.55;transition:color 0.3s ease;">${esc(
+                    idea.reason,
+                  )}</p>
+                  ${
+                    parentDetail
+                      ? `<button type="button" data-save-gift="${i}" style="margin-top:8px;display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);padding:0.35rem 0.8rem;font-family:'Inter',sans-serif;font-size:0.74rem;font-weight:700;cursor:pointer;"></button>`
+                      : ""
+                  }
                 </div>
               </div>
             `,
@@ -371,7 +383,8 @@ export function renderGift(
           </div>
         </div>
       `;
-        if (parentDetail) bindSaveButtons(resultsEl, parentDetail.birthdayId, ideas);
+        if (parentDetail)
+          bindSaveButtons(resultsEl, parentDetail.birthdayId, ideas);
       } catch {
         resultsEl.innerHTML = `<p style="color:var(--pink);text-align:center;padding:1rem;font-size:0.88rem;font-weight:600;">${t(
           "gift_error",
