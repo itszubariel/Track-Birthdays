@@ -16,7 +16,10 @@ function reasonKey(err: unknown): string {
   ) {
     return "err_offline";
   }
-  if (status === 429 || /rate limit|too many|security purposes/i.test(message)) {
+  if (
+    status === 429 ||
+    /rate limit|too many|security purposes/i.test(message)
+  ) {
     return "err_rate_limit";
   }
   if (status === 401 || /jwt|not signed in|\b401\b/i.test(message)) {
