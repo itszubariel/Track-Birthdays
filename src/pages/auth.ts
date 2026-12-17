@@ -90,7 +90,7 @@ function bindThemeToggle(): void {
 
 function agreement(key: string): string {
   const link = (path: string, label: string) =>
-    `<a href="https://trackbirthdays.zubs.me/${path}" target="_blank" rel="noopener">${t(
+    `<a href="https://trackbirthdays.com/${path}" target="_blank" rel="noopener">${t(
       label,
     )}</a>`;
   return t(key)
