@@ -7,7 +7,10 @@ export type ApiResponse = ServerResponse & {
   json(body: unknown): void;
 };
 
-const ALLOWED_ORIGINS = ["https://localhost", "https://app.trackbds.zubs.me"];
+const ALLOWED_ORIGINS = [
+  "https://localhost",
+  "https://app.trackbirthdays.com"
+];
 const noSession = { auth: { persistSession: false, autoRefreshToken: false } };
 
 export const adminClient = () =>
