@@ -315,7 +315,7 @@ function initCountdown(): void {
 }
 
 function initStats(): void {
-  fetch("https://api.trackbds.zubs.me/api/stats", { cache: "no-cache" })
+  fetch("https://api.trackbirthdays.com/api/stats", { cache: "no-cache" })
     .then((response) => response.json())
     .then((data) => {
       const values: Record<string, [number, string]> = {
