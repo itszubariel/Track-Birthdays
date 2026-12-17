@@ -12,9 +12,9 @@
 
 Track Birthdays remembers birthdays and anniversaries, reminds you before they arrive, and helps you with what to say and what to get. It runs as a Progressive Web App (PWA) and a native Android app, with a sharp, loud **Neobrutalist** design.
 
-- **Web App:** [app.trackbds.zubs.me](https://app.trackbds.zubs.me)
-- **Android APK:** [Download the latest version](https://apk.trackbds.zubs.me/latest)
-- **Landing Page:** [trackbirthdays.zubs.me](https://trackbirthdays.zubs.me)
+- **Web App:** [app.trackbirthdays.com](https://app.trackbirthdays.com)
+- **Android APK:** [Download the latest version](https://apk.trackbirthdays.com/latest)
+- **Landing Page:** [trackbirthdays.com](https://trackbirthdays.com)
 
 ---
 
