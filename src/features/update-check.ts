@@ -2,9 +2,9 @@ import { Capacitor } from "@capacitor/core";
 import { showToast } from "./toast";
 import { t } from "../services/i18n";
 
-const APP_VERSION = "1.11.0";
-const VERSION_URL = "https://app.trackbds.zubs.me/version.json";
-const UPDATE_URL = "https://apk.trackbds.zubs.me/latest";
+const APP_VERSION = "1.11.1";
+const VERSION_URL = "https://app.trackbirthdays.com/version.json";
+const UPDATE_URL = "https://apk.trackbirthdays.com/latest";
 
 function parseSemver(v: string): number[] {
   return v.split(".").map((n) => parseInt(n, 10) || 0);
