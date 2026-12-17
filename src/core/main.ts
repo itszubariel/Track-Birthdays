@@ -51,7 +51,7 @@ if (Capacitor.isNativePlatform()) {
 
 initSeason(document.getElementById("phone-shell") ?? document.body, getLang);
 if (Capacitor.isNativePlatform())
-  refreshDefault("https://app.trackbds.zubs.me/season.json");
+  refreshDefault("https://app.trackbirthdays.com/season.json");
 
 showSplash();
 
