@@ -1,7 +1,7 @@
 import { Capacitor } from "@capacitor/core";
 import { supabase } from "./supabase";
 
-const WEB_ORIGIN = "https://app.trackbds.zubs.me";
+const WEB_ORIGIN = "https://app.trackbirthdays.com";
 
 export function appOrigin(): string {
   return Capacitor.isNativePlatform() ? WEB_ORIGIN : window.location.origin;
