@@ -4,6 +4,20 @@ All notable changes to Track Birthdays will be documented here.
 
 ---
 
+## [1.11.1] - 2026-12-18
+
+### Improved
+
+- New home: the website is now at trackbirthdays.com, the web app at app.trackbirthdays.com and downloads at apk.trackbirthdays.com
+- Old links still work and take you to the new address
+- The Android app uses the new address for AI features, sign-in and update checks
+
+### Fixed
+
+- Removed leftover debug messages from the website's language switcher
+
+---
+
 ## [1.11.0] - 2026-12-14
 
 ### Major: A New Website
