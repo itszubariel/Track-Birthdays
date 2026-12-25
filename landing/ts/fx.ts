@@ -13,6 +13,18 @@ export const finePointer = window.matchMedia(
   "(hover: hover) and (pointer: fine)",
 ).matches;
 
+export function perFrame(run: () => void): () => void {
+  let queued = false;
+  return () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      run();
+    });
+  };
+}
+
 const COLORS = ["--orange", "--pink", "--lime", "--blue", "--ink"];
 
 export function burst(x: number, y: number, count = 36): void {
@@ -149,7 +161,7 @@ function initScrollUi(): void {
     top.classList.toggle("show", window.scrollY > 500);
     nav?.classList.toggle("fx-scrolled", window.scrollY > 20);
   };
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", perFrame(update), { passive: true });
   update();
 }
 
@@ -242,7 +254,7 @@ function initNavPill(): void {
     hovered = undefined;
     move();
   });
-  window.addEventListener("scroll", move, { passive: true });
+  window.addEventListener("scroll", perFrame(move), { passive: true });
   window.addEventListener("resize", move);
   document.addEventListener("langchange", move);
   document.fonts.ready.then(move);
@@ -314,7 +326,7 @@ function initActiveLinks(): void {
       ),
     );
   };
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", perFrame(update), { passive: true });
   update();
 }
 

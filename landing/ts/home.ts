@@ -1,4 +1,4 @@
-import { burst, finePointer, reduced } from "./fx.ts";
+import { burst, finePointer, perFrame, reduced } from "./fx.ts";
 import { initPlay } from "./play.ts";
 
 const all = <T extends Element = HTMLElement>(
@@ -65,7 +65,13 @@ function initRibbons(): void {
   let lastScroll = window.scrollY;
   let boost = 0;
   let previous = performance.now();
+  let inView = true;
+  let running = false;
   const frame = (now: number) => {
+    if (!inView || document.hidden) {
+      running = false;
+      return;
+    }
     const elapsed = Math.min(now - previous, 50) / 1000;
     previous = now;
     boost += (Math.abs(window.scrollY - lastScroll) * 9 - boost) * 0.08;
@@ -78,7 +84,19 @@ function initRibbons(): void {
     });
     requestAnimationFrame(frame);
   };
-  requestAnimationFrame(frame);
+  const start = () => {
+    if (running || !inView || document.hidden) return;
+    running = true;
+    previous = performance.now();
+    requestAnimationFrame(frame);
+  };
+  const watcher = new IntersectionObserver((entries) => {
+    inView = entries.some((entry) => entry.isIntersecting);
+    start();
+  });
+  all(".ribbon").forEach((ribbon) => watcher.observe(ribbon));
+  document.addEventListener("visibilitychange", start);
+  start();
 }
 
 function initHero(): void {
@@ -360,17 +378,35 @@ function initStats(): void {
 function initStack(): void {
   if (reduced) return;
   const cards = all(".stack-card");
-  const update = () =>
-    cards.forEach((card, i) => {
-      const covered = cards.slice(i + 1).reduce((sum, next) => {
-        const gap =
-          next.getBoundingClientRect().top - card.getBoundingClientRect().top;
-        return sum + Math.min(1, Math.max(0, 1 - gap / card.offsetHeight));
-      }, 0);
-      card.style.setProperty("--shrink", String(1 - covered * 0.045));
+  const update = () => {
+    const tops = cards.map((card) => card.getBoundingClientRect().top);
+    const heights = cards.map((card) => card.offsetHeight);
+    const shrink = cards.map((_, i) => {
+      let covered = 0;
+      for (let j = i + 1; j < cards.length; j++)
+        covered += Math.min(
+          1,
+          Math.max(0, 1 - (tops[j] - tops[i]) / heights[i]),
+        );
+      return String(1 - covered * 0.045);
     });
-  window.addEventListener("scroll", update, { passive: true });
+    cards.forEach((card, i) => card.style.setProperty("--shrink", shrink[i]));
+  };
+  window.addEventListener("scroll", perFrame(update), { passive: true });
   update();
+}
+
+function pauseOffscreen(): void {
+  const watcher = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) =>
+        entry.target.classList.toggle("off-screen", !entry.isIntersecting),
+      ),
+    { rootMargin: "120px 0px" },
+  );
+  all("main > section, section, footer").forEach((node) =>
+    watcher.observe(node),
+  );
 }
 
 function initFaq(): void {
@@ -417,6 +453,7 @@ initBento();
 initCountdown();
 initStats();
 initStack();
+pauseOffscreen();
 initFaq();
 initLanguagePicker();
 initPlay();

@@ -129,6 +129,23 @@ body {
   mix-blend-mode: overlay;
 }
 
+@media (hover: none) {
+  .noise {
+    display: none;
+  }
+
+  [data-theme="dark"] .blob {
+    mix-blend-mode: normal;
+  }
+}
+
+.off-screen,
+.off-screen *,
+.off-screen *::before,
+.off-screen *::after {
+  animation-play-state: paused !important;
+}
+
 .blob {
   position: fixed;
   width: 38rem;
@@ -139,6 +156,7 @@ body {
   z-index: 0;
   pointer-events: none;
   animation: morph 8s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 [data-theme="dark"] .blob {
@@ -164,7 +182,6 @@ body {
 
 @keyframes morph {
   to {
-    border-radius: 70% 30% 42% 58% / 40% 65% 35% 60%;
     transform: rotate(18deg) scale(1.08);
   }
 }
@@ -1205,14 +1222,38 @@ nav {
   background: var(--paper);
   font-weight: 900;
   font-size: 0.8rem;
+  position: relative;
+  isolation: isolate;
   animation: chip 5s ease infinite;
   animation-delay: calc(var(--i) * 1s);
+}
+
+.demo-chips span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--lime);
+  opacity: 0;
+  animation: chip-fill 5s ease infinite;
+  animation-delay: calc(var(--i) * 1s);
+}
+
+@keyframes chip-fill {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes chip {
   0%,
   18% {
-    background: var(--lime);
     color: var(--on-accent-dark);
     transform: translateY(-7px);
   }
@@ -1681,22 +1722,32 @@ nav {
   overflow: hidden;
   border: 3px solid var(--ink);
   border-radius: 2.5rem;
+  background: var(--orange);
+  color: var(--on-accent-dark);
+  box-shadow: 14px 14px 0 var(--ink);
+  padding: 4.5rem 1.5rem;
+}
+
+.download-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250%;
+  height: 250%;
   background: linear-gradient(
     135deg,
     var(--orange),
     var(--pink),
     var(--orange)
   );
-  background-size: 250% 250%;
-  color: var(--on-accent-dark);
-  box-shadow: 14px 14px 0 var(--ink);
-  padding: 4.5rem 1.5rem;
   animation: shift 9s ease infinite;
+  will-change: transform;
 }
 
 @keyframes shift {
   50% {
-    background-position: 100% 100%;
+    translate: -60% -60%;
   }
 }
 

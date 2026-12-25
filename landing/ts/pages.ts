@@ -1,5 +1,5 @@
 import "../css/pages.css";
-import { burst, reduced } from "./fx.ts";
+import { burst, perFrame, reduced } from "./fx.ts";
 
 const ICONS: Record<string, string> = {
   help: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
@@ -154,7 +154,7 @@ function initLegal(main: HTMLElement): void {
       ),
     );
   };
-  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scroll", perFrame(update), { passive: true });
   update();
 }
 
