@@ -1,0 +1,118 @@
+html[data-season="newyear"] {
+  --orange: #e58a00;
+  --lime: #c7a8ff;
+  --season-gold: #ffb400;
+  --season-green: #7a4dff;
+}
+
+html[data-season="newyear"][data-theme="dark"] {
+  --orange: #ffc533;
+  --lime: #b48cff;
+  --season-green: #a98bff;
+}
+
+[data-season="newyear"] .fx-progress,
+html[data-season="newyear"] #splash-bar-fill {
+  background: repeating-linear-gradient(-45deg, #ffc400 0 7px, #ff4d9a 7px 14px);
+}
+
+[data-season="newyear"] nav:not(#app-nav)::after,
+[data-season="newyear"] #page-content header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%2222%22%20viewBox%3D%220%200%20160%2022%22%3E%3Cpath%20d%3D%22M0%202Q20%208%2040%202T80%202T120%202T160%202%22%20fill%3D%22none%22%20stroke%3D%22%235a3d8a%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M11%205h18l-9%2015z%22%20fill%3D%22%23ffc400%22%20stroke%3D%22%23211713%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M51%205h18l-9%2015z%22%20fill%3D%22%23ff4d9a%22%20stroke%3D%22%23211713%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M91%205h18l-9%2015z%22%20fill%3D%22%233fb8e8%22%20stroke%3D%22%23211713%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M131%205h18l-9%2015z%22%20fill%3D%22%239b6bff%22%20stroke%3D%22%23211713%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") repeat-x;
+  animation: season-blink 1.8s steps(1) infinite;
+}
+
+[data-season="newyear"] nav:not(#app-nav)::after {
+  bottom: -22px;
+}
+
+[data-season="newyear"] #page-content header::after {
+  top: 100%;
+}
+
+html[data-season="newyear"] .page-header,
+html[data-season="newyear"] .pg-box,
+html[data-season="newyear"] body .pg-box,
+html[data-season="newyear"] .bento-card,
+html[data-season="newyear"] .stat,
+html[data-season="newyear"] .install-card,
+html[data-season="newyear"] footer .footer-grid > div,
+html[data-season="newyear"] .bday-header,
+html[data-season="newyear"] .auth-card {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2218%22%20viewBox%3D%220%200%20120%2018%22%3E%3Ccircle%20cx%3D%222.3%22%20cy%3D%223.7%22%20r%3D%222%22%20fill%3D%22%23ffc400%22%2F%3E%3Crect%20x%3D%2211.0%22%20y%3D%222.8%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%23ff4d9a%22%20transform%3D%22rotate%2818%2011.0%202.8%29%22%2F%3E%3Cpath%20d%3D%22M16.2%205.4l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%233fb8e8%22%2F%3E%3Ccircle%20cx%3D%2226.8%22%20cy%3D%224.4%22%20r%3D%222%22%20fill%3D%22%239b6bff%22%2F%3E%3Crect%20x%3D%2230.9%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%23ffc400%22%20transform%3D%22rotate%28-20%2030.9%206.6%29%22%2F%3E%3Cpath%20d%3D%22M38.4%203.7l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Ccircle%20cx%3D%2248.7%22%20cy%3D%223.4%22%20r%3D%222%22%20fill%3D%22%233fb8e8%22%2F%3E%3Crect%20x%3D%2253.7%22%20y%3D%228.9%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%239b6bff%22%20transform%3D%22rotate%28-43%2053.7%208.9%29%22%2F%3E%3Cpath%20d%3D%22M62.5%203.4l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%23ffc400%22%2F%3E%3Ccircle%20cx%3D%2271.5%22%20cy%3D%222.5%22%20r%3D%222%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Crect%20x%3D%2278.4%22%20y%3D%225.2%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%233fb8e8%22%20transform%3D%22rotate%28-32%2078.4%205.2%29%22%2F%3E%3Cpath%20d%3D%22M84.6%205.3l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%239b6bff%22%2F%3E%3Ccircle%20cx%3D%2292.0%22%20cy%3D%229.5%22%20r%3D%222%22%20fill%3D%22%23ffc400%22%2F%3E%3Crect%20x%3D%2297.6%22%20y%3D%228.3%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%23ff4d9a%22%20transform%3D%22rotate%28-26%2097.6%208.3%29%22%2F%3E%3Cpath%20d%3D%22M106.1%205.0l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%233fb8e8%22%2F%3E%3Ccircle%20cx%3D%22112.3%22%20cy%3D%222.7%22%20r%3D%222%22%20fill%3D%22%239b6bff%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+
+html[data-season="newyear"] #phone-screen section[data-birthday-id] > div,
+html[data-season="newyear"] #phone-screen .bday-card {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2218%22%20viewBox%3D%220%200%20120%2018%22%3E%3Ccircle%20cx%3D%222.3%22%20cy%3D%223.7%22%20r%3D%222%22%20fill%3D%22%23ffc400%22%2F%3E%3Crect%20x%3D%2211.0%22%20y%3D%222.8%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%23ff4d9a%22%20transform%3D%22rotate%2818%2011.0%202.8%29%22%2F%3E%3Cpath%20d%3D%22M16.2%205.4l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%233fb8e8%22%2F%3E%3Ccircle%20cx%3D%2226.8%22%20cy%3D%224.4%22%20r%3D%222%22%20fill%3D%22%239b6bff%22%2F%3E%3Crect%20x%3D%2230.9%22%20y%3D%226.6%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%23ffc400%22%20transform%3D%22rotate%28-20%2030.9%206.6%29%22%2F%3E%3Cpath%20d%3D%22M38.4%203.7l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Ccircle%20cx%3D%2248.7%22%20cy%3D%223.4%22%20r%3D%222%22%20fill%3D%22%233fb8e8%22%2F%3E%3Crect%20x%3D%2253.7%22%20y%3D%228.9%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%239b6bff%22%20transform%3D%22rotate%28-43%2053.7%208.9%29%22%2F%3E%3Cpath%20d%3D%22M62.5%203.4l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%23ffc400%22%2F%3E%3Ccircle%20cx%3D%2271.5%22%20cy%3D%222.5%22%20r%3D%222%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Crect%20x%3D%2278.4%22%20y%3D%225.2%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%233fb8e8%22%20transform%3D%22rotate%28-32%2078.4%205.2%29%22%2F%3E%3Cpath%20d%3D%22M84.6%205.3l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%239b6bff%22%2F%3E%3Ccircle%20cx%3D%2292.0%22%20cy%3D%229.5%22%20r%3D%222%22%20fill%3D%22%23ffc400%22%2F%3E%3Crect%20x%3D%2297.6%22%20y%3D%228.3%22%20width%3D%224%22%20height%3D%222.4%22%20rx%3D%221%22%20fill%3D%22%23ff4d9a%22%20transform%3D%22rotate%28-26%2097.6%208.3%29%22%2F%3E%3Cpath%20d%3D%22M106.1%205.0l1%202%202%201-2%201-1%202-1-2-2-1%202-1z%22%20fill%3D%22%233fb8e8%22%2F%3E%3Ccircle%20cx%3D%22112.3%22%20cy%3D%222.7%22%20r%3D%222%22%20fill%3D%22%239b6bff%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-repeat: repeat-x !important;
+  background-position: top left !important;
+}
+
+html[data-season="newyear"] #phone-screen .bday-card {
+  background-size: 80px 12px !important;
+}
+
+[data-season="newyear"] .balloon {
+  background: radial-gradient(circle at 34% 30%, #fff 0 9%, transparent 10%), var(--c);
+}
+
+[data-season="newyear"] body footer {
+  margin-top: 8rem;
+}
+
+[data-season="newyear"] body footer::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  height: 70px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%2270%22%20viewBox%3D%220%200%20360%2070%22%3E%3Cpath%20d%3D%22M59.0%2026.0L72.0%2026.0%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2276.0%22%20cy%3D%2226.0%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M57.7%2030.1L68.2%2037.8%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2271.4%22%20cy%3D%2240.1%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M54.2%2032.7L58.2%2045.0%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2259.4%22%20cy%3D%2248.8%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M49.8%2032.7L45.8%2045.0%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2244.6%22%20cy%3D%2248.8%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M46.3%2030.1L35.8%2037.8%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232.6%22%20cy%3D%2240.1%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M45.0%2026.0L32.0%2026.0%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2228.0%22%20cy%3D%2226.0%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M46.3%2021.9L35.8%2014.2%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232.6%22%20cy%3D%2211.9%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M49.8%2019.3L45.8%207.0%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2244.6%22%20cy%3D%223.2%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M54.2%2019.3L58.2%207.0%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2259.4%22%20cy%3D%223.2%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M57.7%2021.9L68.2%2014.2%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2271.4%22%20cy%3D%2211.9%22%20r%3D%221.6%22%20fill%3D%22%23ffc400%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2226%22%20r%3D%223%22%20fill%3D%22%23ffc400%22%2F%3E%3Cpath%20d%3D%22M184.3%2022.0L196.0%2022.0%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22200.0%22%20cy%3D%2222.0%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M183.1%2025.7L192.6%2032.6%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22195.8%22%20cy%3D%2234.9%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M179.9%2028.0L183.6%2039.1%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22184.8%22%20cy%3D%2242.9%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M176.1%2028.0L172.4%2039.1%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22171.2%22%20cy%3D%2242.9%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M172.9%2025.7L163.4%2032.6%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22160.2%22%20cy%3D%2234.9%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M171.7%2022.0L160.0%2022.0%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22156.0%22%20cy%3D%2222.0%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M172.9%2018.3L163.4%2011.4%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22160.2%22%20cy%3D%229.1%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M176.1%2016.0L172.4%204.9%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22171.2%22%20cy%3D%221.1%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M179.9%2016.0L183.6%204.9%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22184.8%22%20cy%3D%221.1%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M183.1%2018.3L192.6%2011.4%22%20stroke%3D%22%23ff4d9a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22195.8%22%20cy%3D%229.1%22%20r%3D%221.6%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%2222%22%20r%3D%223%22%20fill%3D%22%23ff4d9a%22%2F%3E%3Cpath%20d%3D%22M307.4%2028.0L321.0%2028.0%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22325.0%22%20cy%3D%2228.0%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M305.9%2032.3L317.0%2040.3%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22320.2%22%20cy%3D%2242.7%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M302.3%2035.0L306.5%2048.0%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22307.7%22%20cy%3D%2251.8%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M297.7%2035.0L293.5%2048.0%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22292.3%22%20cy%3D%2251.8%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M294.1%2032.3L283.0%2040.3%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22279.8%22%20cy%3D%2242.7%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M292.6%2028.0L279.0%2028.0%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22275.0%22%20cy%3D%2228.0%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M294.1%2023.7L283.0%2015.7%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22279.8%22%20cy%3D%2213.3%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M297.7%2021.0L293.5%208.0%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22292.3%22%20cy%3D%224.2%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M302.3%2021.0L306.5%208.0%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22307.7%22%20cy%3D%224.2%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cpath%20d%3D%22M305.9%2023.7L317.0%2015.7%22%20stroke%3D%22%233fb8e8%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22320.2%22%20cy%3D%2213.3%22%20r%3D%221.6%22%20fill%3D%22%233fb8e8%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2228%22%20r%3D%223%22%20fill%3D%22%233fb8e8%22%2F%3E%3Cg%20transform%3D%22translate%2898%2024%29%20scale%281%29%22%3E%3Cpath%20d%3D%22M15%200L30%2038H0z%22%20fill%3D%22%239b6bff%22%20stroke%3D%22%23211713%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%2020h12l3%208H6z%22%20fill%3D%22%23fffaf0%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23ffc400%22%20stroke%3D%22%23211713%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28232%2028%29%20scale%280.8%29%22%3E%3Cpath%20d%3D%22M15%200L30%2038H0z%22%20fill%3D%22%23ff4d9a%22%20stroke%3D%22%23211713%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%2020h12l3%208H6z%22%20fill%3D%22%23fffaf0%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23ffc400%22%20stroke%3D%22%23211713%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28332%2026%29%20scale%280.9%29%22%3E%3Cpath%20d%3D%22M15%200L30%2038H0z%22%20fill%3D%22%23ffc400%22%20stroke%3D%22%23211713%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9%2020h12l3%208H6z%22%20fill%3D%22%23fffaf0%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%220%22%20r%3D%223.5%22%20fill%3D%22%23ffc400%22%20stroke%3D%22%23211713%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%2070V62Q45%2052%2090%2062T180%2062T270%2062T360%2062V70Z%22%20fill%3D%22%23ffe08a%22%20stroke%3D%22%23ffc400%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E") bottom left repeat-x;
+}
+
+[data-season="newyear"] body footer::before {
+  filter: drop-shadow(0 -6px 0 #ffe08a);
+}
+
+[data-season="newyear"] .footer-giant::before {
+  content: "🎆 " var(--season-greeting) " 🎆";
+  display: table;
+  margin: 0 auto 1rem;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: var(--season-green);
+  color: #fff;
+  padding: 0.45rem 1.2rem;
+  font-weight: 900;
+}
+
+[data-season="newyear"] #splash-screen::after,
+[data-season="newyear"] #birthdays-list::after {
+  content: "🎆 " var(--season-greeting) " 🎆";
+  display: block;
+  text-align: center;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 0.9rem;
+  color: var(--season-green);
+}
+
+[data-season="newyear"] #splash-screen::after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(12% + var(--sab, 0px));
+}
+
+[data-season="newyear"] #birthdays-list::after {
+  padding: 0.5rem 0 1rem;
+}
