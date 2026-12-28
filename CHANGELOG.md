@@ -4,6 +4,24 @@ All notable changes to Track Birthdays will be documented here.
 
 ---
 
+## [1.11.2] - 2026-12-29
+
+### New
+
+- New Year theme: a party hat on the logo, pennant bunting under the nav bar, confetti strips on cards, sparkles falling instead of snow and fireworks in the footer
+- New Year is now the default look on the website, the web app and the Android app, and you can switch between Christmas, New Year and Off any time
+- The "Falling snow" switch in Profile is now "Falling snow & confetti" and works for both themes
+
+### Improved
+
+- The website scrolls much more smoothly on phones: animations are lighter, pause when off screen, and the grain overlay is off on touch screens
+
+### Fixed
+
+- The website and web app no longer turn dark in browsers with a forced dark mode, such as Brave's night mode, when light mode is selected
+
+---
+
 ## [1.11.1] - 2026-12-18
 
 ### Improved
