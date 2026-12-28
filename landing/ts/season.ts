@@ -1,8 +1,9 @@
 import "../css/season.css";
 import settings from "../season.json";
 import { christmas } from "./seasons/christmas.ts";
+import { newyear } from "./seasons/newyear.ts";
 
-export type Season = "christmas" | "none";
+export type Season = "christmas" | "newyear" | "none";
 
 export interface SeasonTheme {
   colors: string[];
@@ -13,7 +14,10 @@ export interface SeasonTheme {
   greeting: Record<string, string>;
 }
 
-const SEASONS: Record<Exclude<Season, "none">, SeasonTheme> = { christmas };
+const SEASONS: Record<Exclude<Season, "none">, SeasonTheme> = {
+  christmas,
+  newyear,
+};
 
 const OFF: Record<string, string> = {
   en: "Off",
