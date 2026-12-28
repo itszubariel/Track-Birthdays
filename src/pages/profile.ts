@@ -473,7 +473,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           </div>
           <label id="season-snow-row" style="display:flex;align-items:center;justify-content:space-between;margin-top:0.9rem;cursor:pointer;">
             <span style="display:flex;align-items:center;gap:8px;">
-              <span class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);">ac_unit</span>
+              <span class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);">auto_awesome</span>
               <span style="font-size:0.88rem;font-weight:600;color:var(--ink);">${t("profile_season_snow")}</span>
             </span>
             <span style="position:relative;display:inline-block;width:44px;height:24px;">
