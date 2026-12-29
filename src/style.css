@@ -219,3 +219,10 @@ label:focus-within:has(select) {
   outline-offset: 2px;
 }
 
+.legal-link:hover {
+  color: var(--orange) !important;
+}
+
+.delete-confirm-input:focus {
+  box-shadow: 4px 4px 0 var(--ink) !important;
+}
