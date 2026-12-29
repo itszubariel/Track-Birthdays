@@ -34,17 +34,25 @@ export async function pickTextFile(accept: string): Promise<string> {
     input.type = "file";
     input.accept = accept;
     input.style.display = "none";
+    input.addEventListener("cancel", () => {
+      input.remove();
+      reject(new Error("no-file"));
+    });
     input.addEventListener("change", () => {
       const file = input.files?.[0];
+      input.remove();
       if (!file) {
         reject(new Error("no-file"));
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        reject(new Error("file-too-large"));
         return;
       }
       file
         .text()
         .then(resolve)
         .catch(() => reject(new Error("read-failed")));
-      input.remove();
     });
     document.body.appendChild(input);
     input.click();
