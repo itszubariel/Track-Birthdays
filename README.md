@@ -89,7 +89,25 @@ A solid, high-contrast look modeled after print design:
 - **Frontend:** TypeScript and Vite, with no UI framework.
 - **Android:** Capacitor, for push notifications and native sharing.
 - **Data:** Supabase (Postgres with Row Level Security, Auth, Storage).
-- **Server:** A Supabase Edge Function sends reminders, and Vercel API routes handle AI requests (Groq) and account deletion.
+- **Reminders:** A Cloudflare Worker (`worker/`) calls a Supabase Edge Function (`supabase/functions/send-birthday-notifications`) every minute. It sends Web Push and Android (FCM) notifications and records what it sent in `notification_log` so nothing goes out twice.
+- **Server:** Vercel API routes (`api/`) handle username login, AI requests (Groq) and account deletion. A separate stats API returns real counts to the website.
+- **Website:** A separate Vite project in `landing/`, translated into 8 languages, with the same seasonal theme system as the app.
+- **Security:** Security headers on the app and website, and a report-only Content Security Policy on the app.
+
+---
+
+## Development
+
+```bash
+npm install
+npm run dev        # web app
+npm test           # unit tests (dates, leap days, vCard, calendar export)
+npm run build      # type check and production build
+npm run cap:build  # build and sync to Android
+cd landing && npm install && npm run build   # website
+```
+
+The app expects `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and `VITE_VAPID_PUBLIC_KEY`. The API routes use `SUPABASE_SERVICE_ROLE_KEY` and `GROQ_API_KEY`. The default seasonal theme is set in `landing/season.json`.
 
 ---
 
