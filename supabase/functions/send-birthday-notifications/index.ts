@@ -13,15 +13,19 @@ webpush.setVapidDetails(
   vapidPrivateKey,
 );
 
-function daysUntil(dateStr: string, timeZone?: string | null): number {
+function daysUntil(
+  dateStr: string,
+  timeZone: string | null | undefined,
+  at: Date,
+): number {
   const [, month, day] = dateStr.split("-").map(Number);
   let now: string;
   try {
-    now = new Date().toLocaleDateString("en-CA", {
+    now = at.toLocaleDateString("en-CA", {
       timeZone: timeZone || "UTC",
     });
   } catch {
-    now = new Date().toISOString().slice(0, 10);
+    now = at.toISOString().slice(0, 10);
   }
   const [y, m, d] = now.split("-").map(Number);
   const today = Date.UTC(y, m - 1, d);
@@ -30,11 +34,14 @@ function daysUntil(dateStr: string, timeZone?: string | null): number {
   return Math.round((next - today) / 86400000);
 }
 
-function isReminderTime(profile: {
-  notification_time?: string | null;
-  notification_time_local?: string | null;
-  timezone?: string | null;
-}) {
+function isReminderTime(
+  profile: {
+    notification_time?: string | null;
+    notification_time_local?: string | null;
+    timezone?: string | null;
+  },
+  at: Date,
+) {
   const utc = profile.notification_time?.slice(0, 5) ?? "09:00";
   let local = profile.notification_time_local?.slice(0, 5);
   if (!local && utc === "09:00") local = utc;
@@ -42,10 +49,10 @@ function isReminderTime(profile: {
   let now: string;
   const options = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" } as const;
   try {
-    now = new Date().toLocaleTimeString("en-GB", { ...options, timeZone });
+    now = at.toLocaleTimeString("en-GB", { ...options, timeZone });
   } catch {
     timeZone = "UTC";
-    now = new Date().toLocaleTimeString("en-GB", { ...options, timeZone });
+    now = at.toLocaleTimeString("en-GB", { ...options, timeZone });
   }
   return now === (local ?? utc);
 }
@@ -207,84 +214,68 @@ Deno.serve(async (req) => {
   }
   console.log("Birthdays fetched:", birthdays.length);
 
+  let sent = 0;
+  let failed = 0;
+
   for (const birthday of birthdays) {
-    if (birthday.archived) {
-      console.log(`Archived, skipping ${birthday.id}`);
-      continue;
-    }
-    if (birthday.notify === false) {
-      console.log(`Notifications disabled for ${birthday.id}`);
-      continue;
-    }
+    try {
+      if (birthday.archived || birthday.notify === false) continue;
+      if (typeof birthday.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(birthday.date)) continue;
 
-    const days = daysUntil(birthday.date, birthday.profiles?.timezone);
-    const msg = getNotificationMessage(birthday.name, days, birthday.type);
-    if (!msg || !(birthday.reminder_days ?? [7, 1, 0]).includes(days)) {
-      console.log(`No notification needed for ${birthday.id}`);
-      continue;
-    }
+      const profile = birthday.profiles;
+      if (!profile) continue;
 
-    const profile = birthday.profiles;
-    if (!profile) {
-      console.log(`No profile for ${birthday.id}`);
-      continue;
-    }
+      const days = daysUntil(birthday.date, profile.timezone, now);
+      const msg = getNotificationMessage(birthday.name, days, birthday.type);
+      if (!msg || !(birthday.reminder_days ?? [7, 1, 0]).includes(days)) continue;
+      if (!isReminderTime(profile, now)) continue;
 
-    if (!isReminderTime(profile)) {
-      console.log(`Not time yet for ${birthday.id}`);
-      continue;
-    }
+      const subs = await restGet(
+        `push_subscriptions?user_id=eq.${encodeURIComponent(birthday.user_id)}`,
+      );
+      if (!subs.length) continue;
 
-    const subRes = await fetch(
-      `${supabaseUrl}/rest/v1/push_subscriptions?user_id=eq.${birthday.user_id}`,
-      {
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-        },
-      },
-    );
-    const subs = await subRes.json();
-    if (!subs?.length) {
-      console.log(`No subscriptions for ${birthday.id}`);
-      continue;
-    }
-
-    for (const sub of subs) {
-      try {
-        if (sub.subscription?.platform === "android") {
-          await sendFCMNotification(
-            sub.subscription.token,
-            msg.title,
-            msg.body,
-            birthday.id,
-          );
-          console.log("Sent FCM to", birthday.id);
-        } else {
-          await webpush.sendNotification(
-            sub.subscription,
-            JSON.stringify({ ...msg, birthdayId: birthday.id }),
-          );
-          console.log("Sent web push to", birthday.id);
-        }
-      } catch (err: any) {
-        console.error("Failed:", birthday.id, err);
-        if (err.statusCode === 404 || err.statusCode === 410) {
-          await fetch(
-            `${supabaseUrl}/rest/v1/push_subscriptions?id=eq.${sub.id}`,
-            {
-              method: "DELETE",
-              headers: {
-                apikey: supabaseKey,
-                Authorization: `Bearer ${supabaseKey}`,
+      for (const sub of subs) {
+        try {
+          if (sub.subscription?.platform === "android") {
+            await sendFCMNotification(
+              sub.subscription.token,
+              msg.title,
+              msg.body,
+              birthday.id,
+            );
+          } else {
+            await webpush.sendNotification(
+              sub.subscription,
+              JSON.stringify({ ...msg, birthdayId: birthday.id }),
+            );
+          }
+          sent++;
+        } catch (err: any) {
+          failed++;
+          console.error("Failed:", birthday.id, err?.statusCode ?? "", err?.message ?? err);
+          if (err?.statusCode === 404 || err?.statusCode === 410) {
+            await fetch(
+              `${supabaseUrl}/rest/v1/push_subscriptions?id=eq.${encodeURIComponent(sub.id)}`,
+              {
+                method: "DELETE",
+                headers: {
+                  apikey: supabaseKey,
+                  Authorization: `Bearer ${supabaseKey}`,
+                },
               },
-            },
-          );
-          console.log("Deleted expired subscription for", birthday.id);
+            ).catch(() => {});
+          }
         }
       }
+    } catch (err) {
+      failed++;
+      console.error("Birthday failed:", birthday?.id, err);
     }
   }
 
-  return new Response("Done");
+  console.log(`Done: sent=${sent} failed=${failed}`);
+  return new Response(JSON.stringify({ sent, failed }), {
+    headers: { "Content-Type": "application/json" },
+  });
 });
