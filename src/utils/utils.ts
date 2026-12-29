@@ -130,6 +130,12 @@ export function getInitials(name: string): string {
     .slice(0, 2);
 }
 
+const escapeICS = (text: string): string =>
+  text
+    .replace(/\\/g, "\\\\")
+    .replace(/[;,]/g, "\\$&")
+    .replace(/\r?\n/g, "\\n");
+
 export function generateICS(birthdays: Birthday[]): string {
   const lines: string[] = [
     "BEGIN:VCALENDAR",
@@ -141,7 +147,7 @@ export function generateICS(birthdays: Birthday[]): string {
     const year = parseInt(parts[0]);
     const month = parts[1];
     const day = parts[2];
-    const displayYear = year === 1 ? "2000" : String(year);
+    const displayYear = year === 1 || year === 4 ? "2000" : String(year);
     const dtStart = `${displayYear}${month}${day}`;
     const now = new Date();
     const nowStr = now.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
@@ -150,21 +156,22 @@ export function generateICS(birthdays: Birthday[]): string {
     const isAnniversary = normalizeType(b.type) !== "birthday";
     if (!isAnniversary && zodiac !== "—") description.push(zodiac);
     if (b.groups?.name) description.push(b.groups.name);
-    if (year > 1) {
+    if (year > 4) {
       const age = now.getFullYear() - year;
       description.push(isAnniversary ? `${age} years` : `${age} years old`);
     }
     lines.push("BEGIN:VEVENT");
+    lines.push(`UID:${b.id}@trackbirthdays.com`);
     lines.push(`DTSTART;VALUE=DATE:${dtStart}`);
     lines.push(`DTSTAMP:${nowStr}`);
     lines.push("RRULE:FREQ=YEARLY");
     lines.push(
-      `SUMMARY:${b.name}'s ${
+      `SUMMARY:${escapeICS(b.name)}'s ${
         normalizeType(b.type) === "anniversary" ? "Anniversary" : "Birthday"
       }`,
     );
     if (description.length > 0) {
-      lines.push(`DESCRIPTION:${description.join(" - ")}`);
+      lines.push(`DESCRIPTION:${escapeICS(description.join(" - "))}`);
     }
     lines.push("END:VEVENT");
   }
