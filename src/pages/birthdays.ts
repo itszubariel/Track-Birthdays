@@ -68,7 +68,7 @@ function getListCacheKey(): string {
   const groups = store.groups
     .map((g: any) => `${g.id}:${g.name}:${g.color ?? ""}:${g.avatar_url ?? ""}`)
     .join("|");
-  return `${getLang()}|${activeGroupFilter}|${groups}|${birthdays}`;
+  return `${new Date().toDateString()}|${getLang()}|${activeGroupFilter}|${groups}|${birthdays}`;
 }
 
 async function resetStaleWishedFlags(): Promise<void> {
@@ -441,6 +441,11 @@ export async function renderBirthdays(
 ) {
   const groups = getStore().groups;
   if (!container.isConnected || gen !== getNavGeneration()) return;
+  if (
+    activeGroupFilter !== "all" &&
+    !groups.some((g) => g.id === activeGroupFilter)
+  )
+    activeGroupFilter = "all";
 
   setSubView(!isMainView);
   updateFABVisibility();
