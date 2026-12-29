@@ -1,7 +1,9 @@
 import {
   adminClient,
   anonClient,
+  clientIp,
   preflight,
+  rateLimited,
   type ApiRequest,
   type ApiResponse,
 } from "./_lib.js";
@@ -13,6 +15,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const { username, password } = req.body || {};
     if (typeof username !== "string" || typeof password !== "string") {
       res.status(400).json({ code: "invalid_credentials" });
+      return;
+    }
+
+    if (
+      rateLimited(res, `login-ip:${clientIp(req)}`, 20, 60_000) ||
+      rateLimited(res, `login-user:${username.trim().toLowerCase()}`, 8, 60_000)
+    ) {
       return;
     }
 
@@ -38,7 +47,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       password,
     });
     if (error) {
-      res.status(error.status || 401).json({ code: error.code });
+      const status = error.status === 429 ? 429 : error.status === 400 ? 400 : 401;
+      res.status(status).json({ code: error.code });
       return;
     }
 
