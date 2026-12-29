@@ -35,6 +35,9 @@ async function saveSubscription(
   if (insertError) throw insertError;
 }
 
+const PUSH_TOKEN_KEY = "tb_push_token";
+let pushHandles: { remove: () => Promise<void> }[] = [];
+
 async function initCapacitorPush(userId: string, ask: boolean) {
   const { PushNotifications } = await import("@capacitor/push-notifications");
 
@@ -44,16 +47,22 @@ async function initCapacitorPush(userId: string, ask: boolean) {
   }
   if (permission !== "granted") throw new Error("permission-denied");
 
-  await PushNotifications.removeAllListeners();
+  await Promise.all(pushHandles.map((handle) => handle.remove().catch(() => {})));
+  pushHandles = [];
 
   if (ask) {
     await PushNotifications.unregister();
     await new Promise((resolve) => setTimeout(resolve, 2000));
   }
 
-  PushNotifications.addListener("pushNotificationReceived", (notification) => {
-    showToast(notification.title || notification.data?.title || "", "info");
-  });
+  pushHandles.push(
+    await PushNotifications.addListener(
+      "pushNotificationReceived",
+      (notification) => {
+        showToast(notification.title || notification.data?.title || "", "info");
+      },
+    ),
+  );
 
   await PushNotifications.createChannel({
     id: "birthdays",
