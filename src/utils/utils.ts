@@ -49,6 +49,37 @@ export function occasionLabel(type: unknown): string {
   return t("type_birthday");
 }
 
+export function yearlessStored(month: string, day: string): string {
+  return `${month === "02" && day === "29" ? "0004" : "0001"}-${month}-${day}`;
+}
+
+export function buildStoredDate(
+  day: number,
+  month: number,
+  yearRaw: string,
+): { date: string } | { error: "date" | "year" } {
+  if (
+    !Number.isInteger(day) ||
+    !Number.isInteger(month) ||
+    month < 1 ||
+    month > 12 ||
+    day < 1
+  )
+    return { error: "date" };
+  const pad = (n: number) => String(n).padStart(2, "0");
+  if (yearRaw) {
+    const year = Number(yearRaw);
+    if (!/^\d{4}$/.test(yearRaw) || year < 1000 || year > new Date().getFullYear())
+      return { error: "year" };
+    if (day > new Date(Date.UTC(year, month, 0)).getUTCDate())
+      return { error: "date" };
+    return { date: `${year}-${pad(month)}-${pad(day)}` };
+  }
+  if (day > new Date(Date.UTC(2000, month, 0)).getUTCDate())
+    return { error: "date" };
+  return { date: yearlessStored(pad(month), pad(day)) };
+}
+
 export function parseStoredDate(dateStr: string): {
   month: number;
   day: number;
@@ -57,7 +88,7 @@ export function parseStoredDate(dateStr: string): {
   const parts = dateStr.split("-");
   const year = parseInt(parts[0]);
   return {
-    year: year === 1 ? null : year,
+    year: year === 1 || year === 4 ? null : year,
     month: parseInt(parts[1]) - 1,
     day: parseInt(parts[2]),
   };
