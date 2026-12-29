@@ -1,4 +1,3 @@
-// this is ai generated translations
 export const languages = [
   { code: "en", name: "English", native: "English" },
   { code: "es", name: "Spanish", native: "Español" },
@@ -759,14 +758,14 @@ export const translations = {
     zh: "进入“个人资料”中的“数据”部分。您可以在 Android 上扫描通讯录、上传 .vcf 文件或恢复 .json 备份。请先预览列表，只有您确认的条目才会添加。",
   },
   faq_cta: {
-    en: 'Have more questions? Visit our <a href="help.html">Help Center</a> for detailed guides and troubleshooting.',
-    es: '¿Tienes más preguntas? Visita nuestro <a href="help.html">Centro de ayuda</a> para guías detalladas y solución de problemas.',
-    fr: "Vous avez d'autres questions ? Visitez notre <a href=\"help.html\">Centre d'aide</a> pour des guides détaillés et du dépannage.",
-    de: 'Hast du weitere Fragen? Besuche unser <a href="help.html">Hilfe-Center</a> für detaillierte Anleitungen und Fehlerbehebung.',
-    da: 'Har du flere spørgsmål? Besøg vores <a href="help.html">Hjælpecenter</a> for detaljerede vejledninger og fejlfinding.',
-    ja: 'その他の質問はありますか？詳細なガイドやトラブルシューティングについては、<a href="help.html">ヘルプセンター</a>をご覧ください。',
-    ko: '더 궁금한 점이 있으신가요? 자세한 가이드와 문제 해결 방법은 <a href="help.html">고객 센터</a>를 방문하세요.',
-    zh: '还有其他问题吗？请访问我们的<a href="help.html">帮助中心</a>获取详细指南和故障排除。',
+    en: 'Have more questions? Visit our <a href="/help">Help Center</a> for detailed guides and troubleshooting.',
+    es: '¿Tienes más preguntas? Visita nuestro <a href="/help">Centro de ayuda</a> para guías detalladas y solución de problemas.',
+    fr: "Vous avez d'autres questions ? Visitez notre <a href=\"/help\">Centre d'aide</a> pour des guides détaillés et du dépannage.",
+    de: 'Hast du weitere Fragen? Besuche unser <a href="/help">Hilfe-Center</a> für detaillierte Anleitungen und Fehlerbehebung.',
+    da: 'Har du flere spørgsmål? Besøg vores <a href="/help">Hjælpecenter</a> for detaljerede vejledninger og fejlfinding.',
+    ja: 'その他の質問はありますか？詳細なガイドやトラブルシューティングについては、<a href="/help">ヘルプセンター</a>をご覧ください。',
+    ko: '더 궁금한 점이 있으신가요? 자세한 가이드와 문제 해결 방법은 <a href="/help">고객 센터</a>를 방문하세요.',
+    zh: '还有其他问题吗？请访问我们的<a href="/help">帮助中心</a>获取详细指南和故障排除。',
   },
 
   download_eyebrow: {
@@ -1145,7 +1144,7 @@ export const translations = {
   contact_bug_note: {
     en: 'Looking for answers? Check the <a href="/help">Help Center</a> first.',
     es: '¿Buscas respuestas? Consulta primero el <a href="/help">Centro de ayuda</a>.',
-    fr: "Vous cherchez des réponses ? Consultez d'abord le <a href=\"/help.html\">Centre d'aide</a>.",
+    fr: "Vous cherchez des réponses ? Consultez d'abord le <a href=\"/help\">Centre d'aide</a>.",
     de: 'Suchst du Antworten? Schau zuerst im <a href="/help">Hilfe-Center</a> nach.',
     da: 'Leder du efter svar? Tjek <a href="/help">Hjælpecenteret</a> først.',
     ja: '答えをお探しですか？まず<a href="/help">ヘルプセンター</a>をご確認ください。',
