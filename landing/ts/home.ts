@@ -338,7 +338,10 @@ function initCountdown(): void {
 
 function initStats(): void {
   fetch("https://api.trackbirthdays.com/api/stats", { cache: "no-cache" })
-    .then((response) => response.json())
+    .then((response) => {
+      if (!response.ok) throw new Error(String(response.status));
+      return response.json();
+    })
     .then((data) => {
       const values: Record<string, [number, string]> = {
         "apk-downloads": [data.apkDownloads, ""],
@@ -354,8 +357,10 @@ function initStats(): void {
       all("[data-stat]").forEach((node) => {
         const [raw, suffix] = values[node.dataset.stat!] ?? [];
         const value = Number(raw);
-        if (raw === undefined || raw === null || !Number.isFinite(value))
+        if (raw === undefined || raw === null || !Number.isFinite(value)) {
+          if (node.parentElement) node.parentElement.style.display = "none";
           return;
+        }
         const digits = (String(raw).split(".")[1] ?? "").length;
         const write = (n: number) =>
           (node.textContent =
