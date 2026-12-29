@@ -21,6 +21,8 @@ export default {
         },
       },
     );
-    console.log("Edge function response:", await res.text());
+    const body = await res.text();
+    console.log("Edge function response:", res.status, body);
+    if (!res.ok) throw new Error(`Edge function failed: ${res.status}`);
   },
 };
