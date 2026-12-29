@@ -4,6 +4,51 @@ All notable changes to Track Birthdays will be documented here.
 
 ---
 
+## [1.12.0] - 2026-12-29
+
+### Major: Reliability and Security
+
+- Reminders rewritten: each one is sent once, a missed minute is caught up within 30 minutes, old ones expire after 6 hours, and every birthday is checked even with more than 1,000 saved
+- Your data is better protected: the user list can no longer be read without signing in, usernames can't be duplicated with different capital letters, and signup checks names privately
+- Uploads and imports are checked: photos must be real images under 5 MB, and imported backups can no longer bring in outside picture links or odd group colours
+- Login attempts and AI requests are rate-limited to stop abuse
+
+### Accessibility
+
+- Birthday cards, group cards, calendar days, profile rows and the login switch now work with a keyboard (Enter or Space), with a clear focus outline
+- Pinch-to-zoom works again, the page language follows your chosen language, icon names are no longer read out loud, and messages are announced by screen readers
+- Animations calm down if your phone is set to reduce motion, and yellow buttons in the New Year dark theme are readable again
+- The website's mobile menu and language picker now work with a keyboard: focus moves into the menu, Tab stays inside it, Escape closes it, and screen readers hear when the language list is open
+
+### Improved
+
+- A shaky connection when opening the app no longer sends you back to the login screen
+- Your language now follows your account on a new device, and the website picks your browser's language on your first visit
+- App updates apply straight away and the update check always asks for the latest version
+- The website now shows real numbers in its stats
+
+### Fixes
+
+- Tapping a reminder notification opens that person again
+- Birthdays on February 29 without a year save correctly and show on March 1 in years without a leap day; impossible dates and years are now rejected
+- Adding or editing a birthday keeps its group, shows an error if saving fails instead of failing silently, and no longer clashes with a refresh in progress
+- Signing out and deleting your account now clear all saved data, and signing out works even without a connection
+- Imports are sturdier: contacts with photos no longer lose their birthday, Apple's placeholder year and impossible dates are handled, and a bad entry no longer fails the whole import; calendar export is also more accurate
+- Gift ideas, saving your name or username, and the reminder time now show clear errors, and the reminder time can't be left empty
+- Reinstalling the Android app no longer leaves an old phone token that could send duplicate reminders
+- Passwords with special characters keep working on the sign-in screen, and confirmation popups no longer pile up
+- The website's logo no longer collapses into a tall column in Spanish, German, French, Japanese and Danish on desktop, and changelog cards no longer break words on small phones
+
+### Internal
+
+- The reminder function reads the clock once, loads every birthday in pages, keeps going if one fails, and logs what it sent in a new notification_log table; it now refuses to run without its secret
+- 21 automated tests cover dates, leap days, contact files and calendar export
+- Removed unused packages and moved the Capacitor tool to dev dependencies, so the production audit finds nothing
+- Security headers on the app and website, a report-only content security policy on the app, and long-lived caching for built files
+- Android backups are off and file sharing is limited to the cache folder; the AI route validates requests and returns generic errors
+
+---
+
 ## [1.11.2] - 2026-12-29
 
 ### New
