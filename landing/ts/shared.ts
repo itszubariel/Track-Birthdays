@@ -11,10 +11,11 @@ const supported = (code: string | null | undefined): string | null =>
 export function setLanguage(langCode: string): void {
   localStorage.setItem("lang", langCode);
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const text = translations[el.getAttribute("data-i18n") ?? ""]?.[langCode];
+    const text = (translations as Record<string, Record<string, string> | undefined>)[
+      el.getAttribute("data-i18n") ?? ""
+    ]?.[langCode];
     if (text) el.innerHTML = text;
   });
-  window.scrollTo(0, 0);
   document.documentElement.lang = langCode;
   document.dispatchEvent(new CustomEvent("langchange"));
 }
