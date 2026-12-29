@@ -2,7 +2,7 @@ import { Capacitor } from "@capacitor/core";
 import { showToast } from "./toast";
 import { t } from "../services/i18n";
 
-const APP_VERSION = "1.11.2";
+const APP_VERSION = "1.12.0";
 const VERSION_URL = "https://app.trackbirthdays.com/version.json";
 const UPDATE_URL = "https://apk.trackbirthdays.com/latest";
 
@@ -23,7 +23,7 @@ function isNewer(a: string, b: string): boolean {
 export async function checkForUpdate(): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
   try {
-    const res = await fetch(VERSION_URL);
+    const res = await fetch(VERSION_URL, { cache: "no-store" });
     if (!res.ok) return;
     const data = await res.json();
     if (!data.version) return;
