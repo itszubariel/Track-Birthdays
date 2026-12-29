@@ -39,7 +39,7 @@ self.addEventListener("notificationclick", (event) => {
     });
     const open = windows[0];
     if (open) {
-      await open.focus();
+      await open.focus().catch(() => {});
       if (birthdayId)
         open.postMessage({ type: "open-birthday", birthdayId });
       return;
