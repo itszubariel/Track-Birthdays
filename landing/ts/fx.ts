@@ -103,6 +103,7 @@ function initCursor(): void {
     running = Math.abs(toX - x) + Math.abs(toY - y) > 0.2;
     if (running) requestAnimationFrame(frame);
   };
+  let lastTarget: Element | null = null;
   window.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     toX = e.clientX;
@@ -113,12 +114,15 @@ function initCursor(): void {
       ring.classList.add("on");
     }
     const target = e.target as Element;
-    ring.classList.toggle("dark", onDark(target));
-    ring.classList.toggle("hide", !!target.closest(".btn, .nav-cta, input"));
-    ring.classList.toggle(
-      "grow",
-      !!target.closest("a, button, .toy, .sticker, .stat"),
-    );
+    if (target !== lastTarget) {
+      lastTarget = target;
+      ring.classList.toggle("dark", onDark(target));
+      ring.classList.toggle("hide", !!target.closest(".btn, .nav-cta, input"));
+      ring.classList.toggle(
+        "grow",
+        !!target.closest("a, button, .toy, .sticker, .stat"),
+      );
+    }
     if (!running) {
       running = true;
       requestAnimationFrame(frame);
