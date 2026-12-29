@@ -150,7 +150,7 @@ export async function renderAdd(
 
     <header class="add-header">
       <button id="back-btn" class="add-back-btn" aria-label="Back">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
       </button>
       <h1 id="add-header-title" style="font-family:'Archivo Black',sans-serif;font-size:1.3rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0;transition:color 0.3s ease;">${addHeaderTitle(
         initialType,
@@ -171,7 +171,7 @@ export async function renderAdd(
         transition:background-color 0.3s ease, border-color 0.3s ease;
       ">
         <div style="position:absolute;right:-0.5rem;bottom:-0.5rem;opacity:0.06;pointer-events:none;">
-          <span id="add-hero-icon" class="material-symbols-outlined" style="font-size:90px;font-variation-settings:'FILL' 1;color:var(--lime);">${
+          <span id="add-hero-icon" aria-hidden="true" class="material-symbols-outlined" style="font-size:90px;font-variation-settings:'FILL' 1;color:var(--lime);">${
             initialType === "birthday" ? "cake" : "favorite"
           }</span>
         </div>
@@ -198,7 +198,7 @@ export async function renderAdd(
               initialType === "other" ? "selected" : ""
             }>${t("type_other")}</option>
           </select>
-          <span class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
         </div>
       </div>
 
@@ -228,7 +228,7 @@ export async function renderAdd(
           <input id="add-name" class="add-input" style="padding-right:2.75rem;" type="text" placeholder="${t(
             "add_name_placeholder",
           )}" autocomplete="off" value="${esc(v.name)}" />
-          <span class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1.1rem;color:var(--muted);pointer-events:none;">person</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1.1rem;color:var(--muted);pointer-events:none;">person</span>
         </div>
       </div>
 
@@ -282,7 +282,7 @@ export async function renderAdd(
               )
               .join("")}
           </select>
-          <span class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
         </div>
       </div>
 
@@ -298,7 +298,7 @@ export async function renderAdd(
 
       <button id="add-save-btn" class="add-save-btn">
         ${t("add_save_button")}
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">auto_awesome</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">auto_awesome</span>
       </button>
 
     </div>
@@ -413,7 +413,10 @@ export async function renderAdd(
         const {
           data: { session },
         } = await supabase.auth.getSession();
-        if (!session) return;
+        if (!session) {
+          showError("err_add_birthday", { status: 401 });
+          return;
+        }
         const tempId = `temp-${Date.now()}`;
         addBirthday({
           id: tempId,
@@ -433,17 +436,6 @@ export async function renderAdd(
             ? getStore().groups.find((g) => g.id === groupId)
             : null,
         } as Birthday);
-
-        nameInput.value = "";
-        dayInput.value = "";
-        monthInput.value = "";
-        yearInput.value = "";
-        (document.getElementById("add-group") as HTMLSelectElement).value = "";
-        (document.getElementById("add-notes") as HTMLTextAreaElement).value =
-          "";
-        typeSelect.value = "birthday";
-        applyType("birthday");
-        previewCard.style.display = "none";
 
         const { data, error } = await supabase
           .from("birthdays")
