@@ -73,15 +73,29 @@ async function initCapacitorPush(userId: string, ask: boolean) {
   }).catch(() => {});
   await PushNotifications.deleteChannel({ id: "default" }).catch(() => {});
 
-  let timer: ReturnType<typeof setTimeout>;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let resolveToken!: (token: string) => void;
+  let rejectToken!: (error: Error) => void;
   const registered = new Promise<string>((resolve, reject) => {
+    resolveToken = resolve;
+    rejectToken = reject;
     timer = setTimeout(() => reject(new Error("registration-timeout")), 15000);
-    PushNotifications.addListener("registration", (t) => resolve(t.value));
-    PushNotifications.addListener("registrationError", (e) =>
-      reject(new Error(`registration failed: ${e.error}`)),
-    );
   });
-  await PushNotifications.register();
+  pushHandles.push(
+    await PushNotifications.addListener("registration", (t) =>
+      resolveToken(t.value),
+    ),
+    await PushNotifications.addListener("registrationError", (e) =>
+      rejectToken(new Error(`registration failed: ${e.error}`)),
+    ),
+  );
+  registered.catch(() => {});
+  try {
+    await PushNotifications.register();
+  } catch (error) {
+    clearTimeout(timer);
+    throw error;
+  }
   const token = await registered.finally(() => clearTimeout(timer));
 
   await saveSubscription(userId, "token", { token, platform: "android" });
