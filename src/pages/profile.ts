@@ -1154,7 +1154,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
       showToast(t("toast_download_started"), "success");
     });
@@ -1192,7 +1192,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
       showToast(t("toast_download_started"), "success");
     });
