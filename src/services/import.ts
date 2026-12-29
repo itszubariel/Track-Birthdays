@@ -31,8 +31,11 @@ function isValidStoredDate(date: unknown): date is string {
   if (typeof date !== "string") return false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const [y, m, d] = date.split("-").map(Number);
-  if (y < 1 || m < 1 || m > 12 || d < 1 || d > 31) return false;
-  return true;
+  if (y < 1 || m < 1 || m > 12 || d < 1) return false;
+  return (
+    d <=
+    new Date(Date.UTC(y < 100 ? (y % 4 === 0 ? 2000 : 2001) : y, m, 0)).getUTCDate()
+  );
 }
 
 export function buildCandidates(
@@ -184,9 +187,13 @@ export async function importBackup(
         typeof b.notes === "string" && b.notes ? b.notes.slice(0, 2000) : null,
       archived: !!b.archived,
       wished: !!b.wished,
-      wished_at: typeof b.wished_at === "string" ? b.wished_at : null,
-      avatar_url: typeof b.avatar_url === "string" ? b.avatar_url : null,
-      gift_status: typeof b.gift_status === "string" ? b.gift_status : null,
+      wished_at:
+        typeof b.wished_at === "string" && !Number.isNaN(Date.parse(b.wished_at))
+          ? b.wished_at
+          : null,
+      avatar_url: null,
+      gift_status:
+        typeof b.gift_status === "string" ? b.gift_status.slice(0, 50) : null,
       notify: b.notify !== false,
       reminder_days: Array.isArray(b.reminder_days)
         ? b.reminder_days.filter((d) => [30, 14, 7, 1, 0].includes(d))
