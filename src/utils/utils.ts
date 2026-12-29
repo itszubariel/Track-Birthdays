@@ -273,9 +273,25 @@ function validStored(date: string): string | null {
   return d <= limit ? date : null;
 }
 
+function unfoldVCard(text: string): string {
+  const lines = text.split(/\r\n|\n/);
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    if (/^[^:]*QUOTED-PRINTABLE/i.test(line)) {
+      while (line.endsWith("=") && i + 1 < lines.length) {
+        line = line.slice(0, -1) + lines[++i];
+      }
+    }
+    if (/^[ \t]/.test(line) && out.length > 0) out[out.length - 1] += line.slice(1);
+    else out.push(line);
+  }
+  return out.join("\n");
+}
+
 export function parseVCard(text: string): VCardEntry[] {
   const entries: VCardEntry[] = [];
-  const unfolded = text.replace(/\r\n[ \t]/g, "").replace(/\n[ \t]/g, "");
+  const unfolded = unfoldVCard(text);
   const blocks = unfolded.match(/BEGIN:VCARD[\s\S]*?END:VCARD/gi) || [];
   for (const block of blocks) {
     let name = "";
@@ -288,7 +304,10 @@ export function parseVCard(text: string): VCardEntry[] {
       if (colonIdx === -1) continue;
       const header = line.slice(0, colonIdx);
       const value = line.slice(colonIdx + 1);
-      const prop = header.split(";")[0].toUpperCase();
+      const prop = header
+        .split(";")[0]
+        .toUpperCase()
+        .replace(/^[A-Z0-9-]+\./, "");
       const quoted = /ENCODING.*QUOTED-PRINTABLE/i.test(header);
       const decoded = quoted ? decodeQuotedPrintable(value) : value;
       if (prop === "FN") {
@@ -312,7 +331,7 @@ export function parseVCard(text: string): VCardEntry[] {
   }
   const seen = new Set<string>();
   return entries.filter((e) => {
-    const key = e.name.toLowerCase();
+    const key = `${e.name.toLowerCase()}|${e.birthday}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
