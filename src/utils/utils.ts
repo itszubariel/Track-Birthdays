@@ -252,16 +252,25 @@ function decodeVCardValue(value: string): string {
 }
 
 export function parseBdayToStored(bday: string): string | null {
-  const s = bday.trim();
-  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
-  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-  m = /^(\d{4})(\d{2})(\d{2})$/.exec(s);
-  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-  m = /^--(\d{2})-(\d{2})$/.exec(s);
-  if (m) return `0001-${m[1]}-${m[2]}`;
-  m = /^--(\d{2})(\d{2})$/.exec(s);
-  if (m) return `0001-${m[1]}-${m[2]}`;
+  const s = bday.trim().replace(/T.*$/i, "");
+  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s) ?? /^(\d{4})(\d{2})(\d{2})$/.exec(s);
+  if (m) {
+    const [, y, mo, d] = m;
+    if (y === "1604") return validStored(yearlessStored(mo, d));
+    return validStored(`${y}-${mo}-${d}`);
+  }
+  m = /^--(\d{2})-?(\d{2})$/.exec(s);
+  if (m) return validStored(yearlessStored(m[1], m[2]));
   return null;
+}
+
+function validStored(date: string): string | null {
+  const [y, m, d] = date.split("-").map(Number);
+  if (m < 1 || m > 12 || d < 1) return null;
+  const limit = new Date(
+    Date.UTC(y < 100 ? (y % 4 === 0 ? 2000 : 2001) : y, m, 0),
+  ).getUTCDate();
+  return d <= limit ? date : null;
 }
 
 export function parseVCard(text: string): VCardEntry[] {
