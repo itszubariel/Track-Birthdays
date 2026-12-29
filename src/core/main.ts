@@ -2,7 +2,7 @@ import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
 import "../style.css";
 import { supabase } from "../services/supabase";
 import { renderAuth } from "../pages/auth";
-import { renderApp } from "./app";
+import { renderApp, setCurrentPage } from "./app";
 import { registerSW } from "virtual:pwa-register";
 import { renderResetPassword } from "../pages/resetPassword";
 import { renderOnboarding } from "../pages/onboarding";
@@ -183,6 +183,9 @@ async function init() {
     if (_event === "SIGNED_OUT") {
       isAuthenticated = false;
       clearStore();
+      resetSubviewStacks();
+      setCurrentPage("birthdays");
+      hideSplash();
       renderAuth();
       return;
     }
