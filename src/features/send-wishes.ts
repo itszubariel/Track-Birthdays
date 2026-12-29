@@ -12,7 +12,7 @@ const BUTTON_STYLE =
   "height:46px;border:2px solid var(--ink);border-radius:1rem;box-shadow:4px 4px 0 var(--ink);font-family:'Inter',sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;";
 
 function aiLabel(): string {
-  return `<span class="material-symbols-outlined" style="font-size:1rem;">auto_awesome</span>${t("wish_ai")}`;
+  return `<span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">auto_awesome</span>${t("wish_ai")}`;
 }
 
 async function draftWithAI(target: WishTarget): Promise<string> {
@@ -62,7 +62,7 @@ export function openWishSheet(
     <div style="width:100%;background:var(--cream);border-top:3px solid var(--ink);border-radius:1.5rem 1.5rem 0 0;padding:1.25rem 1.25rem calc(1.25rem + var(--sab));display:flex;flex-direction:column;gap:0.75rem;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
         <h2 style="font-family:'Archivo Black',sans-serif;font-size:1rem;text-transform:uppercase;letter-spacing:-0.04em;color:var(--ink);margin:0;">${t("wish_title")}</h2>
-        <button id="wish-close" aria-label="${t("groups_modal_cancel")}" style="background:none;border:none;color:var(--muted);cursor:pointer;padding:0;display:flex;"><span class="material-symbols-outlined">close</span></button>
+        <button id="wish-close" aria-label="${t("groups_modal_cancel")}" style="background:none;border:none;color:var(--muted);cursor:pointer;padding:0;display:flex;"><span aria-hidden="true" class="material-symbols-outlined">close</span></button>
       </div>
       <textarea id="wish-text" rows="4" style="width:100%;box-sizing:border-box;resize:none;background:var(--paper);border:2px solid var(--ink);border-radius:1rem;padding:0.8rem 1rem;color:var(--ink);font-family:'Inter',sans-serif;font-size:0.9rem;line-height:1.5;outline:none;"></textarea>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
