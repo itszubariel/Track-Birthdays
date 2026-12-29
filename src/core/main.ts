@@ -13,7 +13,7 @@ import { checkForUpdate } from "../features/update-check";
 import { resetSubviewStacks } from "./nav-state";
 import { initGoogleRedirect } from "../services/google-auth";
 import { showError } from "../services/errors";
-import { saveLangToAccount } from "../services/lang-sync";
+import { saveLangToAccount, useAccountLang } from "../services/lang-sync";
 import { syncPushSubscription } from "../features/notifications";
 import { bindEnterKey } from "../features/enter-key";
 import {
@@ -82,11 +82,18 @@ async function routeAuthenticatedUser(fallbackUser?: User | null) {
   if (session && session.user.email !== user.email) {
     await supabase.auth.refreshSession();
   }
-  supabase
-    .from("profiles")
-    .update({ timezone: Intl.DateTimeFormat().resolvedOptions().timeZone })
-    .eq("id", user.id)
-    .then();
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const known = (getStore().profile as { timezone?: string | null } | null)?.timezone;
+  if (known !== timezone) {
+    supabase
+      .from("profiles")
+      .update({ timezone })
+      .eq("id", user.id)
+      .then(
+        () => {},
+        () => {},
+      );
+  }
   const onboarded =
     profile?.onboarding_complete || user.user_metadata?.onboarding_complete;
   if (!onboarded && !error) {
