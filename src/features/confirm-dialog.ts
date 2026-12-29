@@ -13,9 +13,13 @@ type ConfirmOptions = {
 const BUTTON_STYLE =
   "height:44px;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);font-family:'Inter',sans-serif;font-size:0.85rem;cursor:pointer;";
 
+let settlePrevious: ((answer: boolean) => void) | null = null;
+
 export function confirmDialog(options: ConfirmOptions): Promise<boolean> {
   const host = document.querySelector<HTMLElement>(".app-shell");
   if (!host) return Promise.resolve(false);
+  settlePrevious?.(false);
+  settlePrevious = null;
   document.getElementById("confirm-dialog")?.remove();
   const accent = options.danger ? "var(--pink)" : "var(--orange)";
   const overlay = document.createElement("div");
@@ -25,7 +29,7 @@ export function confirmDialog(options: ConfirmOptions): Promise<boolean> {
   overlay.innerHTML = `
     <div role="dialog" aria-modal="true" style="background:var(--paper);border:3px solid var(--ink);border-radius:1.5rem;box-shadow:8px 8px 0 var(--ink);padding:1.75rem;width:100%;max-width:340px;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;">
-        <span class="material-symbols-outlined" style="color:${accent};font-size:1.25rem;font-variation-settings:'FILL' 1;">${options.icon}</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="color:${accent};font-size:1.25rem;font-variation-settings:'FILL' 1;">${options.icon}</span>
         <h3 style="font-family:'Archivo Black',sans-serif;font-size:1rem;text-transform:uppercase;letter-spacing:-0.04em;color:var(--ink);margin:0;">${esc(options.title)}</h3>
       </div>
       <p style="font-size:0.85rem;color:var(--muted);margin:0 0 1.25rem;line-height:1.55;overflow-wrap:anywhere;">${esc(options.message)}</p>
@@ -39,12 +43,14 @@ export function confirmDialog(options: ConfirmOptions): Promise<boolean> {
   bindButtonFeedback(overlay);
 
   return new Promise((resolve) => {
+    settlePrevious = resolve;
     overlay.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
       const answer =
         target.closest<HTMLElement>("[data-answer]")?.dataset.answer;
       if (!answer && target !== overlay) return;
       overlay.remove();
+      settlePrevious = null;
       resolve(answer === "yes");
     });
   });
