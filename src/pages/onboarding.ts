@@ -1,6 +1,7 @@
 import { renderApp } from "../core/app";
 import { supabase } from "../services/supabase";
 import { t } from "../services/i18n";
+import { showError } from "../services/errors";
 
 export interface SlideConfig {
   icon: string;
@@ -415,16 +416,28 @@ export function renderOnboarding(root: HTMLElement): void {
       shell.style.transform = "scale(0.97)";
       await new Promise<void>((r) => setTimeout(r, 300));
     }
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (user) {
-      await supabase
-        .from("profiles")
-        .update({ onboarding_complete: true })
-        .eq("id", user.id);
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (user) {
+        const { error } = await supabase
+          .from("profiles")
+          .update({ onboarding_complete: true })
+          .eq("id", user.id);
+        if (error) throw error;
+      }
+      await supabase.auth.updateUser({ data: { onboarding_complete: true } });
+    } catch (error) {
+      showError("toast_failed_update", error);
+      completing = false;
+      const root = document.querySelector<HTMLElement>(".ob-root");
+      if (root) {
+        root.style.opacity = "1";
+        root.style.transform = "";
+      }
+      return;
     }
-    await supabase.auth.updateUser({ data: { onboarding_complete: true } });
     localStorage.setItem("onboarding_complete", Date.now().toString());
     renderApp();
   }
