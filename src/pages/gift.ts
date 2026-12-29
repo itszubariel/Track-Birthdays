@@ -351,6 +351,11 @@ export function renderGift(
           if (match) ideas = JSON.parse(match[0]);
           else throw new Error("Could not parse response");
         }
+        if (!Array.isArray(ideas)) throw new Error("Unexpected response");
+        ideas = ideas
+          .filter((idea) => idea && typeof idea.name === "string")
+          .slice(0, 10);
+        if (ideas.length === 0) throw new Error("No ideas returned");
 
         resultsEl.innerHTML = `
         <div style="border-top:2px solid var(--ink);padding-top:1.1rem;margin-top:0.25rem;">
