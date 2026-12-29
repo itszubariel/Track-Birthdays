@@ -212,7 +212,7 @@ export function birthdayCard(
 
   const wishedBadge = birthday.wished
     ? `<div style="position:absolute;top:0.6rem;right:0.6rem;width:18px;height:18px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;">
-        <span class="material-symbols-outlined" style="color:var(--on-accent-dark);font-size:10px;font-variation-settings:'FILL' 1;">check</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--on-accent-dark);font-size:10px;font-variation-settings:'FILL' 1;">check</span>
       </div>`
     : "";
 
@@ -309,7 +309,7 @@ function spotlightCard(birthday: any, days: number, slide = false): string {
         transition:box-shadow 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;
       ">
         <div style="position:absolute;top:0;right:0;padding:1rem;opacity:0.06;pointer-events:none;">
-          <span class="material-symbols-outlined" style="font-size:90px;font-variation-settings:'FILL' 1;color:var(--ink);">${typeIcon(
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:90px;font-variation-settings:'FILL' 1;color:var(--ink);">${typeIcon(
             birthday.type,
           )}</span>
         </div>
@@ -551,7 +551,7 @@ export async function renderBirthdays(
 
     <header class="bday-header">
       <div class="season-mark" style="display:flex;align-items:center;gap:8px;">
-        <span class="material-symbols-outlined" style="font-size:1.5rem;color:var(--orange);">cake</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.5rem;color:var(--orange);">cake</span>
         <h1 class="bday-header-title">${t("birthdays_header_title")}</h1>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
@@ -565,7 +565,7 @@ export async function renderBirthdays(
           transition:transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease,
             background-color 0.3s ease, border-color 0.3s ease;
         " aria-label="Gift ideas">
-          <span class="material-symbols-outlined" style="font-size:1.1rem;">redeem</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">redeem</span>
         </button>
         <button id="search-btn" style="
           background:var(--paper);color:var(--muted);
@@ -577,7 +577,7 @@ export async function renderBirthdays(
           transition:transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease,
             background-color 0.3s ease, border-color 0.3s ease;
         " aria-label="Search">
-          <span class="material-symbols-outlined" style="font-size:1.1rem;">search</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">search</span>
         </button>
       </div>
     </header>
@@ -602,7 +602,7 @@ export async function renderBirthdays(
 
       <div id="birthdays-list">
         <div class="empty-state">
-          <span class="material-symbols-outlined" style="font-size:48px;font-variation-settings:'FILL' 1;color:var(--muted);">cake</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:48px;font-variation-settings:'FILL' 1;color:var(--muted);">cake</span>
           <p style="margin:1rem 0 0;font-size:0.9rem;color:var(--muted);">${t(
             "birthdays_loading",
           )}</p>
@@ -879,7 +879,7 @@ function emptyActions(): string {
         "var(--lime)",
         "var(--on-accent-dark)",
       )}">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">add</span>${t(
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">add</span>${t(
           "add_header_title",
         )}
       </button>
@@ -887,7 +887,7 @@ function emptyActions(): string {
         "var(--paper)",
         "var(--ink)",
       )}">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">contacts</span>${t(
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">contacts</span>${t(
           "profile_import_contacts",
         )}
       </button>
@@ -908,7 +908,7 @@ function renderList(list: HTMLElement, birthdays: any[], archived: any[] = []) {
   if (birthdays.length === 0 && archived.length === 0) {
     list.innerHTML = `
       <div class="empty-state">
-        <span class="material-symbols-outlined" style="font-size:56px;font-variation-settings:'FILL' 1;color:var(--muted);opacity:0.5;">cake</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:56px;font-variation-settings:'FILL' 1;color:var(--muted);opacity:0.5;">cake</span>
         <p style="margin:1rem 0 0;font-size:0.95rem;font-weight:600;color:var(--ink);">${t(
           "birthdays_empty_title",
         )}</p>
@@ -1174,13 +1174,13 @@ export function renderDetailView(
 
     <header class="detail-header">
       <button id="back-btn" class="detail-back-btn" aria-label="Back">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
       </button>
       <h1 style="font-family:'Archivo Black',sans-serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:-0.04em;color:var(--ink);margin:0;flex:1;transition:color 0.3s ease;">${t(
         "birthdays_detail_title",
       )}</h1>
       <button id="edit-toggle-btn" class="detail-edit-btn">
-        <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">edit</span>
         ${t("birthdays_detail_edit_button")}
       </button>
     </header>
@@ -1199,7 +1199,7 @@ export function renderDetailView(
         transition:background-color 0.3s ease, border-color 0.3s ease;
       ">
         <div style="position:absolute;top:0;right:0;padding:1rem;opacity:0.06;pointer-events:none;">
-          <span class="material-symbols-outlined" style="font-size:100px;font-variation-settings:'FILL' 1;color:var(--ink);">${typeIcon(
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:100px;font-variation-settings:'FILL' 1;color:var(--ink);">${typeIcon(
             birthday.type,
           )}</span>
         </div>
@@ -1222,7 +1222,7 @@ export function renderDetailView(
               cursor:pointer;padding:0;
               transition:background-color 0.3s ease, border-color 0.3s ease;
             ">
-              <span class="material-symbols-outlined" style="font-size:10px;color:${accent};">photo_camera</span>
+              <span aria-hidden="true" class="material-symbols-outlined" style="font-size:10px;color:${accent};">photo_camera</span>
             </button>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
@@ -1271,7 +1271,7 @@ export function renderDetailView(
       };">
         <div style="display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:8px;">
-          <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">notifications</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">notifications</span>
           <span style="font-size:0.88rem;font-weight:700;color:var(--ink);transition:color 0.3s ease;">${t(
             "birthdays_detail_notify_label",
           )}</span>
@@ -1340,7 +1340,7 @@ export function renderDetailView(
                 normalizeType(birthday.type) === "other" ? "selected" : ""
               }>${t("type_other")}</option>
             </select>
-            <span class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
           </div>
         </div>
 
@@ -1403,7 +1403,7 @@ export function renderDetailView(
                 )
                 .join("")}
             </select>
-            <span class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
           </div>
         </div>
 
@@ -1425,7 +1425,7 @@ export function renderDetailView(
           cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
           transition:transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;
         ">
-          <span class="material-symbols-outlined" style="font-size:1.1rem;">send</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">send</span>
           ${t("wish_button")}
         </button>
 
@@ -1439,7 +1439,7 @@ export function renderDetailView(
           cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
           transition:transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;
         ">
-          <span class="material-symbols-outlined" style="font-size:1rem;font-variation-settings:'FILL' ${
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;font-variation-settings:'FILL' ${
             birthday.wished ? 1 : 0
           };">${birthday.wished ? "check_circle" : "celebration"}</span>
           ${
@@ -1459,7 +1459,7 @@ export function renderDetailView(
           cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
           transition:transform 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;
         ">
-          <span class="material-symbols-outlined" style="font-size:1rem;">redeem</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">redeem</span>
           ${t("birthdays_detail_gift_button")}
         </button>
 
@@ -1473,7 +1473,7 @@ export function renderDetailView(
           cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
           transition:transform 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;
         ">
-          <span class="material-symbols-outlined" style="font-size:1rem;">${
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">${
             birthday.archived ? "unarchive" : "archive"
           }</span>
           ${
@@ -1493,7 +1493,7 @@ export function renderDetailView(
           cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
           transition:transform 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;
         ">
-          <span class="material-symbols-outlined" style="font-size:1rem;">delete</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">delete</span>
           ${t("birthdays_detail_delete_button")}
         </button>
       </div>
@@ -1585,10 +1585,10 @@ export function renderDetailView(
       ? "var(--on-accent-dark)"
       : "var(--muted)";
     btn.innerHTML = birthday.wished
-      ? `<span class="material-symbols-outlined" style="font-size:1rem;font-variation-settings:'FILL' 1;">check_circle</span> ${t(
+      ? `<span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;font-variation-settings:'FILL' 1;">check_circle</span> ${t(
           "birthdays_detail_wished_button_done",
         )}`
-      : `<span class="material-symbols-outlined" style="font-size:1rem;">celebration</span> ${t(
+      : `<span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">celebration</span> ${t(
           "birthdays_detail_wished_button",
         )}`;
     try {
@@ -1963,7 +1963,8 @@ export function renderDetailView(
           .from("avatars")
           .remove([
             `${deletedBirthday.user_id}/birthdays/${deletedBirthday.id}`,
-          ]);
+          ])
+          .catch(() => {});
         const {
           data: { session },
         } = await supabase.auth.getSession();
@@ -1994,6 +1995,10 @@ export function renderDetailView(
   bdayPhotoInput.addEventListener("change", async () => {
     const file = bdayPhotoInput.files?.[0];
     if (!file) return;
+    if (!isUploadableImage(file)) {
+      showError("toast_upload_failed", { status: 400 });
+      return;
+    }
     const {
       data: { session },
     } = await supabase.auth.getSession();
