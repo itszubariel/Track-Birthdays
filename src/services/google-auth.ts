@@ -59,7 +59,10 @@ export function initGoogleRedirect(): void {
       showToast(t("toast_error_generic"), "error");
       return;
     }
-    await supabase.auth.setSession(data.session);
+    const { error: sessionError } = await supabase.auth.setSession(
+      data.session,
+    );
     localStorage.removeItem(NATIVE_STORAGE_KEY);
+    if (sessionError) showToast(t("toast_error_generic"), "error");
   });
 }
