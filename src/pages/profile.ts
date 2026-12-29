@@ -845,16 +845,19 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       const btn = document.getElementById(
         "save-notif-btn",
       ) as HTMLButtonElement;
+      const timeValue = (
+        document.getElementById("notif-time") as HTMLInputElement
+      ).value;
+      if (!/^\d{2}:\d{2}$/.test(timeValue)) {
+        showError("toast_failed_notif_time", { status: 400 });
+        return;
+      }
       btn.disabled = true;
       btn.textContent = t("toast_saving");
       try {
         const { error } = await supabase
           .from("profiles")
-          .update({
-            notification_time_local: (
-              document.getElementById("notif-time") as HTMLInputElement
-            ).value,
-          })
+          .update({ notification_time_local: timeValue })
           .eq("id", session?.user.id);
         if (error) {
           showError("toast_failed_notif_time", error);
