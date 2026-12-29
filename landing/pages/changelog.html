@@ -282,6 +282,129 @@
       <div class="version-card">
         <div class="version-header">
           <div>
+            <p class="version-number">v1.12.0</p>
+            <p class="version-date" data-i18n="changelog_v1_12_0_date">
+              December 29, 2026
+            </p>
+          </div>
+          <a href="https://apk.trackbirthdays.com/v1.12.0" class="btn-download" data-i18n="changelog_download_apk">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Download APK
+          </a>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-feature" data-i18n="changelog_v1_12_0_badge_1">Major: Reliability and Security</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_12_0_item_1_1">
+              Reminders rewritten: each one is sent once, a missed minute is caught up within 30 minutes, old ones expire after 6 hours, and every birthday is checked even with more than 1,000 saved
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_1_2">
+              Your data is better protected: the user list can no longer be read without signing in, usernames can't be duplicated with different capital letters, and signup checks names privately
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_1_3">
+              Uploads and imports are checked: photos must be real images under 5 MB, and imported backups can no longer bring in outside picture links or odd group colours
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_1_4">
+              Login attempts and AI requests are rate-limited to stop abuse
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_12_0_badge_2">Accessibility</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_12_0_item_2_1">
+              Birthday cards, group cards, calendar days, profile rows and the login switch now work with a keyboard (Enter or Space), with a clear focus outline
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_2_2">
+              Pinch-to-zoom works again, the page language follows your chosen language, icon names are no longer read out loud, and messages are announced by screen readers
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_2_3">
+              Animations calm down if your phone is set to reduce motion, and yellow buttons in the New Year dark theme are readable again
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_2_4">
+              The website's mobile menu and language picker now work with a keyboard: focus moves into the menu, Tab stays inside it, Escape closes it, and screen readers hear when the language list is open
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-perf" data-i18n="changelog_v1_12_0_badge_3">Improved</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_12_0_item_3_1">
+              A shaky connection when opening the app no longer sends you back to the login screen
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_3_2">
+              Your language now follows your account on a new device, and the website picks your browser's language on your first visit
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_3_3">
+              App updates apply straight away and the update check always asks for the latest version
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_3_4">
+              The website now shows real numbers in its stats
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-fix" data-i18n="changelog_v1_12_0_badge_4">Fixes</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_12_0_item_4_1">
+              Tapping a reminder notification opens that person again
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_4_2">
+              Birthdays on February 29 without a year save correctly and show on March 1 in years without a leap day; impossible dates and years are now rejected
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_4_3">
+              Adding or editing a birthday keeps its group, shows an error if saving fails instead of failing silently, and no longer clashes with a refresh in progress
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_4_4">
+              Signing out and deleting your account now clear all saved data, and signing out works even without a connection
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_4_5">
+              Imports are sturdier: contacts with photos no longer lose their birthday, Apple's placeholder year and impossible dates are handled, and a bad entry no longer fails the whole import; calendar export is also more accurate
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_4_6">
+              Gift ideas, saving your name or username, and the reminder time now show clear errors, and the reminder time can't be left empty
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_4_7">
+              Reinstalling the Android app no longer leaves an old phone token that could send duplicate reminders
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_4_8">
+              Passwords with special characters keep working on the sign-in screen, and confirmation popups no longer pile up
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_4_9">
+              The website's logo no longer collapses into a tall column in Spanish, German, French, Japanese and Danish on desktop, and changelog cards no longer break words on small phones
+            </li>
+          </ul>
+        </div>
+        <div class="badge-group">
+          <span class="badge badge-landing" data-i18n="changelog_v1_12_0_badge_5">Internal</span>
+          <ul class="change-list">
+            <li data-i18n="changelog_v1_12_0_item_5_1">
+              The reminder function reads the clock once, loads every birthday in pages, keeps going if one fails, and logs what it sent in a new notification_log table; it now refuses to run without its secret
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_5_2">
+              21 automated tests cover dates, leap days, contact files and calendar export
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_5_3">
+              Removed unused packages and moved the Capacitor tool to dev dependencies, so the production audit finds nothing
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_5_4">
+              Security headers on the app and website, a report-only content security policy on the app, and long-lived caching for built files
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_5_5">
+              The stats API reads real counts from a safe public_stats function and real APK downloads from GitHub instead of made-up numbers
+            </li>
+            <li data-i18n="changelog_v1_12_0_item_5_6">
+              Android backups are off and file sharing is limited to the cache folder; the AI route validates requests and returns generic errors
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="version-card">
+        <div class="version-header">
+          <div>
             <p class="version-number">v1.11.2</p>
             <p class="version-date" data-i18n="changelog_v1_11_2_date">
               December 29, 2026
