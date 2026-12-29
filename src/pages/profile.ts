@@ -31,6 +31,7 @@ import {
   parseHHMM,
   formatHHMM,
   utcToLocalMinutes,
+  isUploadableImage,
 } from "../utils/utils";
 import { buildCandidates, pickBackupFile } from "../services/import";
 import { showError } from "../services/errors";
@@ -230,7 +231,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
     </style>
 
     <header class="prof-header">
-      <span class="material-symbols-outlined" style="color:var(--orange);font-variation-settings:'FILL' 1;">person</span>
+      <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-variation-settings:'FILL' 1;">person</span>
       <h1 class="prof-header-title">${t("profile_header_title")}</h1>
     </header>
 
@@ -258,7 +259,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             cursor:pointer;padding:0;
             transition:background-color 0.3s ease, border-color 0.3s ease;
           ">
-            <span class="material-symbols-outlined" style="font-size:11px;color:var(--orange);">photo_camera</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="font-size:11px;color:var(--orange);">photo_camera</span>
           </button>
         </div>
         <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.6rem;text-transform:uppercase;letter-spacing:-0.05em;color:var(--ink);margin:0 0 3px;text-align:center;transition:color 0.3s ease;">${esc(
@@ -275,7 +276,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       <!-- Personal info card -->
       <div class="prof-card">
         <div class="prof-card-heading">
-          <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">manage_accounts</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">manage_accounts</span>
           <p class="prof-card-heading-label">${t("profile_personal_info")}</p>
         </div>
 
@@ -287,7 +288,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             )}</p>
           </div>
           <button id="edit-name-btn" class="prof-edit-btn" aria-label="Edit name">
-            <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">edit</span>
           </button>
         </div>
         <div id="name-edit-form" style="display:none;padding:0 1.1rem 0.9rem;border-bottom:1px solid var(--cream);">
@@ -309,7 +310,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             )}</p>
           </div>
           <button id="edit-username-btn" class="prof-edit-btn" aria-label="Edit username">
-            <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">edit</span>
           </button>
         </div>
         <div id="username-edit-form" style="display:none;padding:0 1.1rem 0.9rem;">
@@ -341,7 +342,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             }
           </div>
           <button id="edit-email-btn" class="prof-edit-btn" aria-label="Edit email">
-            <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">edit</span>
           </button>
         </div>
         <div id="email-edit-form" style="display:none;padding:0 1.1rem 0.9rem;">
@@ -357,7 +358,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       <!-- Your birthday card -->
       <div class="prof-card" style="padding:1.1rem;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.5rem;">
-          <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">cake</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">cake</span>
           <p class="prof-card-heading-label">${t("profile_your_birthday")}</p>
         </div>
         <p style="font-size:0.78rem;color:var(--muted);margin:0 0 10px;transition:color 0.3s ease;">${t(
@@ -397,7 +398,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       <!-- Notifications card -->
       <div class="prof-card" style="padding:1.1rem;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.5rem;">
-          <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">notifications_active</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">notifications_active</span>
           <p class="prof-card-heading-label">${t(
             "profile_notifications_title",
           )}</p>
@@ -407,7 +408,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         )}</p>
         <div class="prof-notif-row">
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);">notifications</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);">notifications</span>
             <span style="font-size:0.88rem;font-weight:600;color:var(--ink);transition:color 0.3s ease;">${t(
               "profile_push_label",
             )}</span>
@@ -426,7 +427,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       <!-- Language card -->
       <div class="prof-card" style="padding:1.1rem;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;">
-          <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;">language</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;">language</span>
           <p class="prof-card-heading-label">${t("profile_language_title")}</p>
         </div>
         <div style="position:relative;">
@@ -440,19 +441,19 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
               )
               .join("")}
           </select>
-          <span class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
         </div>
       </div>
 
       <!-- Appearance card -->
       <div class="prof-card" style="padding:1.1rem;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;">
-          <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;">contrast</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;">contrast</span>
           <p class="prof-card-heading-label">${t("profile_appearance")}</p>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);" id="theme-icon">dark_mode</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);" id="theme-icon">dark_mode</span>
             <span style="font-size:0.88rem;font-weight:600;color:var(--ink);transition:color 0.3s ease;" id="theme-label">${t(
               "profile_dark_mode",
             )}</span>
@@ -474,7 +475,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           </div>
           <label id="season-snow-row" style="display:flex;align-items:center;justify-content:space-between;margin-top:0.9rem;cursor:pointer;">
             <span style="display:flex;align-items:center;gap:8px;">
-              <span class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);">auto_awesome</span>
+              <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;color:var(--muted);">auto_awesome</span>
               <span style="font-size:0.88rem;font-weight:600;color:var(--ink);">${t("profile_season_snow")}</span>
             </span>
             <span style="position:relative;display:inline-block;width:44px;height:24px;">
@@ -490,66 +491,66 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       <!-- Data card -->
       <div class="prof-card">
         <div class="prof-card-heading">
-          <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;">folder</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;">folder</span>
           <p class="prof-card-heading-label">${t("profile_data_title")}</p>
         </div>
         <div id="import-contacts-row" role="button" tabindex="0" class="prof-action-row">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">contact_page</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">contact_page</span>
             <span class="prof-action-label">${t(
               "profile_import_contacts",
             )}</span>
           </div>
-          <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">upload</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">upload</span>
         </div>
         <div id="import-backup-row" role="button" tabindex="0" class="prof-action-row">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">restore</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">restore</span>
             <span class="prof-action-label">${t("profile_import_backup")}</span>
           </div>
-          <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">upload</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">upload</span>
         </div>
         <div id="export-calendar-row" role="button" tabindex="0" class="prof-action-row">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">calendar_month</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">calendar_month</span>
             <span class="prof-action-label">${t(
               "profile_export_calendar",
             )}</span>
           </div>
-          <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">download</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">download</span>
         </div>
         <div id="export-json-row" role="button" tabindex="0" class="prof-action-row" style="border-bottom:none;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">data_object</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">data_object</span>
             <span class="prof-action-label">${t("profile_export_json")}</span>
           </div>
-          <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">download</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">download</span>
         </div>
       </div>
 
       <!-- Security card -->
       <div class="prof-card">
         <div class="prof-card-heading">
-          <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">security</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">security</span>
           <p class="prof-card-heading-label">${t("profile_security_title")}</p>
         </div>
         <div id="change-pw-row" role="button" tabindex="0" class="prof-action-row">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">lock_reset</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">lock_reset</span>
             <span class="prof-action-label">${t(
               "profile_change_password",
             )}</span>
           </div>
-          <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">chevron_right</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">chevron_right</span>
         </div>
         <div id="delete-account-row" role="button" tabindex="0" class="prof-action-row" style="border-bottom:none;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span class="material-symbols-outlined" style="color:var(--pink);font-size:1.1rem;">delete_forever</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--pink);font-size:1.1rem;">delete_forever</span>
             <span class="prof-action-label" style="color:var(--pink);">${t(
               "profile_delete_account",
             )}</span>
           </div>
-          <span class="material-symbols-outlined" style="color:var(--pink);font-size:1rem;opacity:0.6;">chevron_right</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--pink);font-size:1rem;opacity:0.6;">chevron_right</span>
         </div>
       </div>
 
@@ -565,7 +566,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
 
       <!-- Sign out -->
       <button id="signout-btn" class="prof-signout-btn">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">logout</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">logout</span>
         ${t("profile_sign_out")}
       </button>
 
@@ -602,7 +603,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
     `
     <div style="${modalCardStyle}">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;">
-        <span class="material-symbols-outlined" style="color:var(--orange);font-size:1.25rem;font-variation-settings:'FILL' 1;">logout</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-size:1.25rem;font-variation-settings:'FILL' 1;">logout</span>
         <h3 style="${modalTitleStyle}">${t("profile_signout_title")}</h3>
       </div>
       <p style="${modalDescStyle}">${t("profile_signout_desc")}</p>
@@ -623,7 +624,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
     `
     <div style="${modalCardStyle}">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;">
-        <span class="material-symbols-outlined" style="color:var(--pink);font-size:1.25rem;font-variation-settings:'FILL' 1;">warning</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--pink);font-size:1.25rem;font-variation-settings:'FILL' 1;">warning</span>
         <h3 style="${modalTitleStyle.replace(
           "color:var(--ink)",
           "color:var(--pink)",
@@ -896,7 +897,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       const code = (e.target as HTMLSelectElement).value;
       if (code === getLang()) return;
       setLang(code);
-      saveLangToAccount();
+      saveLangToAccount().catch(() => {});
       const { renderApp } = await import("../core/app");
       renderApp();
       showToast(
@@ -1100,6 +1101,10 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
   avatarInput.addEventListener("change", async () => {
     const file = avatarInput.files?.[0];
     if (!file || !session?.user.id) return;
+    if (!isUploadableImage(file)) {
+      showError("toast_upload_failed", { status: 400 });
+      return;
+    }
     const path = `${session.user.id}/avatar`;
     const { error: uploadError } = await supabase.storage
       .from("avatars")
