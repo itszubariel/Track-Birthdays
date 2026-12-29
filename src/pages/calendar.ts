@@ -65,7 +65,7 @@ function closeAllSheets() {
   document.getElementById("add-sheet")?.remove();
 }
 function getStoreVersion(): string {
-  return JSON.stringify(
+  return `${new Date().toDateString()}|${JSON.stringify(
     getStore().birthdays.map((b) => [
       b.id,
       b.name,
@@ -73,7 +73,7 @@ function getStoreVersion(): string {
       b.avatar_url,
       b.archived,
     ]),
-  );
+  )}`;
 }
 
 export function renderCalendar(
@@ -109,14 +109,7 @@ export function renderCalendar(
     setupLazyLoading(today, container);
     bindCalendarEvents(container, gen);
     animatePageEnter(container);
-    container.addEventListener(
-      "scroll",
-      () => {
-        if (!document.getElementById("calendar-months-container")) return;
-        cachedScrollPosition = container.scrollTop;
-      },
-      { passive: true },
-    );
+    bindScrollMemory(container);
     return;
   }
 
@@ -237,14 +230,7 @@ export function renderCalendar(
     });
   }
 
-  container.addEventListener(
-    "scroll",
-    () => {
-      if (!document.getElementById("calendar-months-container")) return;
-      cachedScrollPosition = container.scrollTop;
-    },
-    { passive: true },
-  );
+  bindScrollMemory(container);
 }
 
 function renderMonthGrid(month: number, year: number, today: Date): string {
@@ -403,7 +389,26 @@ function setupLazyLoading(today: Date, container: HTMLElement) {
   intersectionObserver.observe(loadSentinel);
 }
 
+let pageListeners: AbortController | null = null;
+
+let scrollListeners: AbortController | null = null;
+
+function bindScrollMemory(container: HTMLElement) {
+  scrollListeners?.abort();
+  scrollListeners = new AbortController();
+  container.addEventListener(
+    "scroll",
+    () => {
+      if (!document.getElementById("calendar-months-container")) return;
+      cachedScrollPosition = container.scrollTop;
+    },
+    { passive: true, signal: scrollListeners.signal },
+  );
+}
+
 function bindCalendarEvents(container: HTMLElement, gen: number) {
+  pageListeners?.abort();
+  pageListeners = new AbortController();
   container.addEventListener("click", (e) => {
     const dayCell = (e.target as HTMLElement).closest(
       "[data-calendar-day]",
@@ -414,7 +419,7 @@ function bindCalendarEvents(container: HTMLElement, gen: number) {
     const date = new Date(dayCell.dataset.calendarDay!);
     if (hasBirthdays) showBirthdaySheet(container, date, gen);
     else showAddSheet(container, date, gen);
-  });
+  }, { signal: pageListeners.signal });
 }
 
 function showBirthdaySheet(container: HTMLElement, date: Date, gen: number) {
