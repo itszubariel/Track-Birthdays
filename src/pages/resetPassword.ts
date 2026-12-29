@@ -173,7 +173,7 @@ export function renderResetPassword() {
                     showPassword ? "text" : "password"
                   }" placeholder="••••••••" autocomplete="new-password" />
                   <button id="toggle-passwords" class="rp-pw-toggle" type="button" aria-label="Toggle visibility">
-                    <span class="material-symbols-outlined" style="font-size:1.1rem;">${
+                    <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">${
                       showPassword ? "visibility_off" : "visibility"
                     }</span>
                   </button>
