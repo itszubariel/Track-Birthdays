@@ -16,7 +16,7 @@ import {
 } from "../services/store";
 import type { Birthday } from "../services/store";
 import { animatePageEnter, bindButtonFeedback } from "../features/animations";
-import { getInitials, esc } from "../utils/utils";
+import { getInitials, esc, buildStoredDate } from "../utils/utils";
 import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type { PageName, AddSubview } from "../core/nav-state";
 import { showError } from "../services/errors";
@@ -395,30 +395,15 @@ export async function renderAdd(
         showToast(t("toast_enter_day_month_error"), "error");
         return;
       }
-      const d = parseInt(day),
-        m = parseInt(month);
-      if (isNaN(d) || isNaN(m) || d < 1 || d > 31 || m < 1 || m > 12) {
-        showToast(t("toast_invalid_date"), "error");
+      const built = buildStoredDate(parseInt(day), parseInt(month), year);
+      if ("error" in built) {
+        showToast(
+          t(built.error === "year" ? "toast_invalid_year" : "toast_invalid_date"),
+          "error",
+        );
         return;
       }
-
-      let storedDate: string;
-      if (year) {
-        const y = parseInt(year);
-        if (isNaN(y) || year.length !== 4) {
-          showToast(t("toast_invalid_year"), "error");
-          return;
-        }
-        storedDate = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(
-          2,
-          "0",
-        )}`;
-      } else {
-        storedDate = `0001-${String(m).padStart(2, "0")}-${String(d).padStart(
-          2,
-          "0",
-        )}`;
-      }
+      const storedDate = built.date;
 
       const btn = document.getElementById("add-save-btn") as HTMLButtonElement;
       btn.disabled = true;
