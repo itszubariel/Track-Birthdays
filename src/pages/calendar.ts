@@ -50,11 +50,14 @@ function getFirstDayOfMonth(month: number, year: number): number {
   const day = new Date(year, month, 1).getDay();
   return day === 0 ? 6 : day - 1;
 }
-function getBirthdaysForDate(day: number, month: number): any[] {
+function getBirthdaysForDate(day: number, month: number, year: number): any[] {
+  const leapDayShifted =
+    month === 2 && day === 1 && new Date(year, 1, 29).getMonth() !== 1;
   return getStore().birthdays.filter((b) => {
     if (b.archived) return false;
     const p = parseStoredDate(b.date);
-    return p.day === day && p.month === month;
+    if (p.day === day && p.month === month) return true;
+    return leapDayShifted && p.day === 29 && p.month === 1;
   });
 }
 function closeAllSheets() {
@@ -305,7 +308,7 @@ function renderMonthGrid(month: number, year: number, today: Date): string {
                 month === todayMonth &&
                 year === todayYear;
               const birthdays = isCurrentMonth
-                ? getBirthdaysForDate(day, month)
+                ? getBirthdaysForDate(day, month, year)
                 : [];
               const hasBirthdays = birthdays.length > 0;
 
@@ -419,7 +422,7 @@ function showBirthdaySheet(container: HTMLElement, date: Date, gen: number) {
 
   const day = date.getDate();
   const month = date.getMonth();
-  const birthdays = getBirthdaysForDate(day, month);
+  const birthdays = getBirthdaysForDate(day, month, date.getFullYear());
   if (birthdays.length === 0) return;
 
   const locale = getLang() === "en" ? "en-GB" : getLang();
