@@ -854,7 +854,8 @@ function bindCardClick(container: HTMLElement) {
     const card = (e.target as HTMLElement).closest(
       "[data-birthday-id]",
     ) as HTMLElement;
-    if (!card) return;
+    if (!card || !document.getElementById("birthdays-list")?.contains(card))
+      return;
     const id = card.dataset.birthdayId!;
     const birthday = getStore().birthdays.find((b) => b.id === id);
     const groups = getStore().groups;
@@ -1608,7 +1609,7 @@ export function renderDetailView(
         } = await supabase.auth.getSession();
         if (session) await refreshAll(session.user.id);
         const updated = getStore().birthdays.find((b) => b.id === birthday.id);
-        if (updated) renderDetailView(container, updated, groups, gen);
+        if (updated) renderDetailView(container, updated, groups, gen, returnTo);
       } else {
         showBdayToast(
           birthday.wished ? t("toast_marked_wished") : t("toast_unmarked"),
@@ -1632,7 +1633,7 @@ export function renderDetailView(
       } = await supabase.auth.getSession();
       if (session) await refreshAll(session.user.id);
       const updated = getStore().birthdays.find((b) => b.id === birthday.id);
-      if (updated) renderDetailView(container, updated, groups, gen);
+      if (updated) renderDetailView(container, updated, groups, gen, returnTo);
     }
   });
 
@@ -1802,7 +1803,7 @@ export function renderDetailView(
       birthday.group_id = groupId || null;
       replaceBirthday(birthday.id, { ...birthday });
       const grps = getStore().groups;
-      renderDetailView(container, birthday, grps, gen);
+      renderDetailView(container, birthday, grps, gen, returnTo);
       try {
         const { error } = await supabase
           .from("birthdays")
@@ -1824,7 +1825,7 @@ export function renderDetailView(
           const updated = getStore().birthdays.find(
             (b) => b.id === birthday.id,
           );
-          if (updated) renderDetailView(container, updated, grps, gen);
+          if (updated) renderDetailView(container, updated, grps, gen, returnTo);
         } else {
           showBdayToast(t("toast_birthday_updated"), "success");
           const {
@@ -1840,7 +1841,7 @@ export function renderDetailView(
         } = await supabase.auth.getSession();
         if (session) await refreshAll(session.user.id);
         const updated = getStore().birthdays.find((b) => b.id === birthday.id);
-        if (updated) renderDetailView(container, updated, grps, gen);
+        if (updated) renderDetailView(container, updated, grps, gen, returnTo);
       } finally {
         btn.disabled = false;
         btn.textContent = t("birthdays_detail_save_button");
@@ -2019,7 +2020,13 @@ export function renderDetailView(
     if (session) await refreshAll(session.user.id);
     showBdayToast(t("toast_photo_updated"), "success");
     const updated = getStore().birthdays.find((b) => b.id === birthday.id);
-    if (updated) renderDetailView(container, updated, getStore().groups, gen);
+    if (updated) renderDetailView(
+      container,
+      updated,
+      getStore().groups,
+      gen,
+      returnTo,
+    );
   });
 }
 
