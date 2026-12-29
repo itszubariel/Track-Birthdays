@@ -1,6 +1,6 @@
 import { Capacitor } from "@capacitor/core";
 import { Contacts } from "@capacitor-community/contacts";
-import { parseVCard } from "../utils/utils";
+import { parseBdayToStored, parseVCard } from "../utils/utils";
 import type { VCardEntry } from "../utils/utils";
 
 export interface ContactCandidate {
@@ -21,9 +21,11 @@ function parseContactBirthday(
   if (!bday || !bday.month || !bday.day) return null;
   const month = pad2(bday.month);
   const day = pad2(bday.day);
-  return bday.year
-    ? `${String(bday.year).padStart(4, "0")}-${month}-${day}`
-    : `0001-${month}-${day}`;
+  return parseBdayToStored(
+    bday.year
+      ? `${String(bday.year).padStart(4, "0")}-${month}-${day}`
+      : `--${month}-${day}`,
+  );
 }
 
 export async function pickTextFile(accept: string): Promise<string> {
