@@ -56,3 +56,33 @@ export async function requireUser(req: ApiRequest, res: ApiResponse) {
   res.status(401).json({ error: "Not signed in" });
   return null;
 }
+
+const hits = new Map<string, { count: number; reset: number }>();
+
+export function clientIp(req: ApiRequest): string {
+  const forwarded = req.headers["x-forwarded-for"];
+  const value = Array.isArray(forwarded) ? forwarded[0] : forwarded;
+  return value?.split(",")[0]?.trim() || req.socket?.remoteAddress || "unknown";
+}
+
+export function rateLimited(
+  res: ApiResponse,
+  key: string,
+  limit: number,
+  windowMs: number,
+): boolean {
+  const now = Date.now();
+  if (hits.size > 5000) {
+    for (const [k, v] of hits) if (v.reset <= now) hits.delete(k);
+  }
+  const entry = hits.get(key);
+  if (!entry || entry.reset <= now) {
+    hits.set(key, { count: 1, reset: now + windowMs });
+    return false;
+  }
+  entry.count++;
+  if (entry.count <= limit) return false;
+  res.setHeader("Retry-After", String(Math.ceil((entry.reset - now) / 1000)));
+  res.status(429).json({ code: "rate_limited", error: "Too many requests" });
+  return true;
+}
