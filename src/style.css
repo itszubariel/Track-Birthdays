@@ -201,3 +201,21 @@ label,
   }
 }
 
+button:focus-visible,
+[role="button"]:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+label:focus-within:has(select) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
