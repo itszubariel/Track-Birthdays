@@ -168,19 +168,43 @@ async function sendFCMNotification(
   }
 }
 
+const PAGE_SIZE = 1000;
+
+async function restGet(path: string): Promise<any[]> {
+  const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
+  });
+  if (!res.ok) throw new Error(`REST ${res.status}: ${await res.text()}`);
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error("REST returned non-array");
+  return data;
+}
+
+async function fetchAllBirthdays(): Promise<any[]> {
+  const all: any[] = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const page = await restGet(
+      `birthdays?select=*,profiles(*)&order=id&limit=${PAGE_SIZE}&offset=${offset}`,
+    );
+    all.push(...page);
+    if (page.length < PAGE_SIZE) return all;
+  }
+}
+
 Deno.serve(async (req) => {
   const secret = Deno.env.get("CRON_SECRET");
   if (secret && req.headers.get("x-cron-secret") !== secret) {
     return new Response("Forbidden", { status: 403 });
   }
 
-  const birthdaysRes = await fetch(
-    `${supabaseUrl}/rest/v1/birthdays?select=*,profiles(*)`,
-    {
-      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
-    },
-  );
-  const birthdays = await birthdaysRes.json();
+  const now = new Date();
+  let birthdays: any[];
+  try {
+    birthdays = await fetchAllBirthdays();
+  } catch (err) {
+    console.error("Birthdays fetch failed:", err);
+    return new Response("Birthdays fetch failed", { status: 500 });
+  }
   console.log("Birthdays fetched:", birthdays.length);
 
   for (const birthday of birthdays) {
