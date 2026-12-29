@@ -326,10 +326,10 @@ function initMobileMenu(): void {
       first.focus();
     }
   });
-  window.addEventListener(
-    "resize",
-    () => window.innerWidth > 1100 && set(false),
-  );
+  window.addEventListener("resize", () => {
+    const limit = document.documentElement.lang === "en" ? 1100 : 1280;
+    if (window.innerWidth > limit) set(false);
+  });
 }
 
 function initActiveLinks(): void {
