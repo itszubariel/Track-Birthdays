@@ -6,6 +6,7 @@ import { apiPost, appOrigin } from "../services/api";
 import { signInWithGoogle } from "../services/google-auth";
 import { langPicker, bindLangPicker } from "../features/lang-picker";
 import { showError } from "../services/errors";
+import { esc } from "../utils/utils";
 
 function getTheme(): string {
   return document.documentElement.getAttribute("data-theme") || "dark";
@@ -661,7 +662,7 @@ export function renderAuth(): void {
                         ? t("auth_password_placeholder")
                         : t("auth_new_password_placeholder")
                     }"
-                    value="${passwordValue}"
+                    value="${esc(passwordValue)}"
                     autocomplete="${
                       isLogin ? "current-password" : "new-password"
                     }" />
