@@ -24,6 +24,11 @@ import { initSeason, refreshDefault } from "../../landing/ts/season";
 import { getLang } from "../services/i18n";
 
 registerSW({ immediate: true });
+if (navigator.serviceWorker?.controller) {
+  navigator.serviceWorker.addEventListener("controllerchange", () =>
+    location.reload(),
+  );
+}
 bindEnterKey();
 
 if (Capacitor.isNativePlatform()) {
