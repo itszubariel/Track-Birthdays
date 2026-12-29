@@ -493,7 +493,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;">folder</span>
           <p class="prof-card-heading-label">${t("profile_data_title")}</p>
         </div>
-        <div id="import-contacts-row" class="prof-action-row">
+        <div id="import-contacts-row" role="button" tabindex="0" class="prof-action-row">
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">contact_page</span>
             <span class="prof-action-label">${t(
@@ -502,14 +502,14 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           </div>
           <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">upload</span>
         </div>
-        <div id="import-backup-row" class="prof-action-row">
+        <div id="import-backup-row" role="button" tabindex="0" class="prof-action-row">
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">restore</span>
             <span class="prof-action-label">${t("profile_import_backup")}</span>
           </div>
           <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">upload</span>
         </div>
-        <div id="export-calendar-row" class="prof-action-row">
+        <div id="export-calendar-row" role="button" tabindex="0" class="prof-action-row">
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">calendar_month</span>
             <span class="prof-action-label">${t(
@@ -518,7 +518,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           </div>
           <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">download</span>
         </div>
-        <div id="export-json-row" class="prof-action-row" style="border-bottom:none;">
+        <div id="export-json-row" role="button" tabindex="0" class="prof-action-row" style="border-bottom:none;">
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">data_object</span>
             <span class="prof-action-label">${t("profile_export_json")}</span>
@@ -533,7 +533,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           <span class="material-symbols-outlined" style="color:var(--orange);font-size:1rem;font-variation-settings:'FILL' 1;">security</span>
           <p class="prof-card-heading-label">${t("profile_security_title")}</p>
         </div>
-        <div id="change-pw-row" class="prof-action-row">
+        <div id="change-pw-row" role="button" tabindex="0" class="prof-action-row">
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">lock_reset</span>
             <span class="prof-action-label">${t(
@@ -542,7 +542,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           </div>
           <span class="material-symbols-outlined" style="color:var(--muted);font-size:1rem;">chevron_right</span>
         </div>
-        <div id="delete-account-row" class="prof-action-row" style="border-bottom:none;">
+        <div id="delete-account-row" role="button" tabindex="0" class="prof-action-row" style="border-bottom:none;">
           <div style="display:flex;align-items:center;gap:10px;">
             <span class="material-symbols-outlined" style="color:var(--pink);font-size:1.1rem;">delete_forever</span>
             <span class="prof-action-label" style="color:var(--pink);">${t(
@@ -555,10 +555,10 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
 
       <!-- Legal links -->
       <div style="text-align:center;padding:0.25rem 0;">
-        <a href="https://trackbirthdays.com/privacy" target="_blank" style="color:var(--muted);font-size:0.72rem;text-decoration:none;margin-right:12px;font-weight:600;transition:color 0.15s ease;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--muted)'">${t(
+        <a class="legal-link" href="https://trackbirthdays.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--muted);font-size:0.72rem;text-decoration:none;margin-right:12px;font-weight:600;transition:color 0.15s ease;">${t(
           "profile_privacy_policy",
         )}</a>
-        <a href="https://trackbirthdays.com/terms" target="_blank" style="color:var(--muted);font-size:0.72rem;text-decoration:none;font-weight:600;transition:color 0.15s ease;" onmouseover="this.style.color='var(--orange)'" onmouseout="this.style.color='var(--muted)'">${t(
+        <a class="legal-link" href="https://trackbirthdays.com/terms" target="_blank" rel="noopener noreferrer" style="color:var(--muted);font-size:0.72rem;text-decoration:none;font-weight:600;transition:color 0.15s ease;">${t(
           "profile_terms_of_service",
         )}</a>
       </div>
@@ -635,11 +635,10 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
       )}<span style="color:var(--pink);font-weight:700;">${t(
       "profile_delete_confirm_word",
     )}</span>${t("profile_delete_confirm_suffix")}</p>
-      <input id="delete-confirm-input" type="text" placeholder="${t(
+      <input id="delete-confirm-input" class="delete-confirm-input" type="text" placeholder="${t(
         "profile_delete_placeholder",
       )}"
-        style="width:100%;height:44px;background:var(--cream);border:2px solid var(--ink);border-radius:0.85rem;padding:0 1rem;font-size:0.9rem;font-family:'Inter',sans-serif;color:var(--ink);outline:none;box-sizing:border-box;margin-bottom:1rem;transition:box-shadow 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;"
-        onfocus="this.style.boxShadow='4px 4px 0 var(--ink)'" onblur="this.style.boxShadow='none'" />
+        style="width:100%;height:44px;background:var(--cream);border:2px solid var(--ink);border-radius:0.85rem;padding:0 1rem;font-size:0.9rem;font-family:'Inter',sans-serif;color:var(--ink);outline:none;box-sizing:border-box;margin-bottom:1rem;transition:box-shadow 0.15s ease, background-color 0.3s ease, border-color 0.3s ease;" />
       <div style="display:flex;gap:8px;">
         <button id="delete-cancel-btn" class="modal-btn modal-cancel" style="${modalCancelStyle}">${t(
       "profile_delete_cancel",
