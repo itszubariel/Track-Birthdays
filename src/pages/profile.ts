@@ -1036,6 +1036,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         const res = await apiPost("/api/delete-user", {});
         if (!res.ok) throw new Error(`delete failed: ${res.status}`);
         await supabase.auth.signOut({ scope: "local" });
+        clearStore();
         signoutModal.remove();
         deleteModal.remove();
         renderAuth();
@@ -1071,7 +1072,11 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           );
           await removePushSubscription(session.user.id);
         }
-        await supabase.auth.signOut();
+        try {
+          await supabase.auth.signOut();
+        } catch {
+          await supabase.auth.signOut({ scope: "local" });
+        }
         clearStore();
         signoutModal.remove();
         deleteModal.remove();
