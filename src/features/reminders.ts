@@ -23,7 +23,7 @@ export function reminderChips(birthday: Target): string {
       <span>${t("reminder_heading")}</span>
       <span style="display:flex;align-items:center;gap:4px;">
         <span id="reminder-count">${days.length}</span>
-        <span class="material-symbols-outlined" id="reminder-chevron" style="font-size:1.2rem;transition:transform 0.2s ease;">expand_more</span>
+        <span aria-hidden="true" class="material-symbols-outlined" id="reminder-chevron" style="font-size:1.2rem;transition:transform 0.2s ease;">expand_more</span>
       </span>
     </button>
     <div id="reminder-options" style="display:none;flex-wrap:wrap;gap:8px;margin-top:0.75rem;">${chips}</div>`;
