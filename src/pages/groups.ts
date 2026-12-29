@@ -340,7 +340,7 @@ function groupCard(group: any): string {
     : `<span class="material-symbols-outlined" style="color:${color};font-variation-settings:'FILL' 1;">group</span>`;
 
   return `
-    <div data-group-id="${
+    <div role="button" tabindex="0" data-group-id="${
       group.id
     }" class="group-card" style="border-left:4px solid ${color};">
       <div style="display:flex;align-items:center;gap:12px;">
