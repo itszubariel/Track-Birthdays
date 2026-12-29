@@ -54,7 +54,59 @@ function isReminderTime(
     timeZone = "UTC";
     now = at.toLocaleTimeString("en-GB", { ...options, timeZone });
   }
-  return now === (local ?? utc);
+  const [nh, nm] = now.split(":").map(Number);
+  const [th, tm] = (local ?? utc).split(":").map(Number);
+  const elapsed = (nh * 60 + nm - (th * 60 + tm) + 1440) % 1440;
+  return elapsed < 30;
+}
+
+function localDate(at: Date, timeZone?: string | null): string {
+  try {
+    return at.toLocaleDateString("en-CA", { timeZone: timeZone || "UTC" });
+  } catch {
+    return at.toISOString().slice(0, 10);
+  }
+}
+
+async function claimSend(
+  birthdayId: string,
+  days: number,
+  sentOn: string,
+): Promise<boolean> {
+  const res = await fetch(
+    `${supabaseUrl}/rest/v1/notification_log?on_conflict=birthday_id,offset_days,sent_on`,
+    {
+      method: "POST",
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        "Content-Type": "application/json",
+        Prefer: "resolution=ignore-duplicates,return=representation",
+      },
+      body: JSON.stringify({
+        birthday_id: birthdayId,
+        offset_days: days,
+        sent_on: sentOn,
+      }),
+    },
+  );
+  if (!res.ok) throw new Error(`log ${res.status}: ${await res.text()}`);
+  const rows = await res.json();
+  return Array.isArray(rows) && rows.length > 0;
+}
+
+async function releaseSend(
+  birthdayId: string,
+  days: number,
+  sentOn: string,
+): Promise<void> {
+  await fetch(
+    `${supabaseUrl}/rest/v1/notification_log?birthday_id=eq.${birthdayId}&offset_days=eq.${days}&sent_on=eq.${sentOn}`,
+    {
+      method: "DELETE",
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
+    },
+  ).catch(() => {});
 }
 
 function getNotificationMessage(name: string, days: number, type?: string) {
@@ -241,6 +293,10 @@ Deno.serve(async (req) => {
       }
       if (!subs.length) continue;
 
+      const sentOn = localDate(now, profile.timezone);
+      if (!(await claimSend(birthday.id, days, sentOn))) continue;
+      let delivered = 0;
+
       for (const sub of subs) {
         try {
           if (sub.subscription?.platform === "android") {
@@ -258,6 +314,7 @@ Deno.serve(async (req) => {
             );
           }
           sent++;
+          delivered++;
         } catch (err: any) {
           failed++;
           console.error("Failed:", birthday.id, err?.statusCode ?? "", err?.message ?? err);
@@ -279,6 +336,7 @@ Deno.serve(async (req) => {
           }
         }
       }
+      if (delivered === 0) await releaseSend(birthday.id, days, sentOn);
     } catch (err) {
       failed++;
       console.error("Birthday failed:", birthday?.id, err);
