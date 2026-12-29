@@ -219,7 +219,7 @@ export function birthdayCard(
   const urgentDays = !archived && days <= 7;
 
   return `
-    <div data-birthday-id="${birthday.id}" class="bday-card" style="
+    <div role="button" tabindex="0" data-birthday-id="${birthday.id}" class="bday-card" style="
       background:var(--paper);
       border:2px solid var(--ink);
       border-radius:1rem;
@@ -295,7 +295,7 @@ function spotlightCard(birthday: any, days: number, slide = false): string {
       slide
         ? "box-sizing:border-box;padding:0 4px 6px 0;scroll-snap-align:start;"
         : "margin-bottom:1.25rem;"
-    }" data-birthday-id="${birthday.id}">
+    }" role="button" tabindex="0" data-birthday-id="${birthday.id}">
       <div style="
         ${slide ? "box-sizing:border-box;" : ""}
         position:relative;overflow:hidden;
