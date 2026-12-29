@@ -11,7 +11,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   try {
     if (!(await requireUser(req, res))) return;
 
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+    let body: any;
+    try {
+      body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+    } catch {
+      res.status(400).json({ error: 'Invalid request' });
+      return;
+    }
     const { prompt } = body;
     if (typeof prompt !== 'string' || prompt.length > 4000) {
       res.status(400).json({ error: 'Invalid prompt' });
@@ -20,7 +26,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const apiKey = process.env.GROQ_API_KEY || process.env.VITE_GROQ_API_KEY;
 
     if (!apiKey) {
-      res.status(500).json({ error: 'Missing GROQ_API_KEY environment variable' });
+      console.error('Missing Groq API key');
+      res.status(500).json({ error: 'Server error' });
       return;
     }
 
@@ -41,15 +48,16 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
     const data = await response.json();
     if (!response.ok) {
-      res.status(response.status).json({
-        error: data?.error?.message || 'Groq request failed',
-        details: data,
+      console.error('Groq request failed', response.status, data?.error?.message);
+      res.status(response.status >= 500 ? 502 : response.status).json({
+        error: 'Upstream error',
       });
       return;
     }
 
     res.status(200).json(data);
   } catch (err: any) {
-    res.status(500).json({ error: 'Server error', details: err.message });
+    console.error('Groq handler failed', err?.message);
+    res.status(500).json({ error: 'Server error' });
   }
 }
