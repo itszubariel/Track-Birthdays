@@ -217,10 +217,10 @@ function initBento(): void {
   const cycle = () => {
     window.clearInterval(timer);
     if (!reduced)
-      timer = window.setInterval(
-        () => select((active + 1) % filters.length),
-        1800,
-      );
+      timer = window.setInterval(() => {
+        if (document.hidden || filters[0].closest(".off-screen")) return;
+        select((active + 1) % filters.length);
+      }, 1800);
   };
   filters.forEach((button, i) =>
     button.addEventListener("click", () => {
@@ -243,6 +243,10 @@ function initBento(): void {
   }
   let length = 0;
   const type = () => {
+    if (document.hidden || output.closest(".off-screen")) {
+      window.setTimeout(type, 400);
+      return;
+    }
     const letters = Array.from(sample.textContent!.trim());
     length++;
     output.textContent = letters.slice(0, length).join("");
