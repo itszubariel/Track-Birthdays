@@ -14,7 +14,12 @@
   "redirects": [
     {
       "source": "/latest",
-      "destination": "https://github.com/itszubariel/Track-Birthdays/releases/download/v1.11.2/TrackBirthdaysv1.11.2.apk",
+      "destination": "https://github.com/itszubariel/Track-Birthdays/releases/download/v1.12.0/TrackBirthdaysv1.12.0.apk",
+      "permanent": false
+    },
+    {
+      "source": "/v1.12.0",
+      "destination": "https://github.com/itszubariel/Track-Birthdays/releases/download/v1.12.0/TrackBirthdaysv1.12.0.apk",
       "permanent": false
     },
     {
