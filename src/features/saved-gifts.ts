@@ -48,12 +48,12 @@ export function savedGiftsCard(birthdayId: string): string {
     <div class="detail-section-card" id="saved-gifts-card" style="cursor:pointer;">
       <button type="button" id="saved-gifts-toggle" aria-expanded="false" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;border:none;padding:0;cursor:pointer;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:700;color:var(--ink);">
         <span style="display:flex;align-items:center;gap:8px;">
-          <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">redeem</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;">redeem</span>
           ${t("saved_gifts_heading")}
         </span>
         <span style="display:flex;align-items:center;gap:4px;color:var(--muted);">
           <span id="saved-gifts-count">${gifts.length}</span>
-          <span class="material-symbols-outlined" id="saved-gifts-chevron" style="font-size:1.2rem;transition:transform 0.2s ease;">expand_more</span>
+          <span aria-hidden="true" class="material-symbols-outlined" id="saved-gifts-chevron" style="font-size:1.2rem;transition:transform 0.2s ease;">expand_more</span>
         </span>
       </button>
       <div id="saved-gifts-list" style="display:none;flex-direction:column;gap:10px;margin-top:0.85rem;cursor:default;">
@@ -66,7 +66,7 @@ export function savedGiftsCard(birthdayId: string): string {
               <p style="font-size:0.76rem;color:var(--muted);margin:0;line-height:1.55;">${esc(gift.reason)}</p>
             </div>
             <button type="button" data-remove-gift="${i}" aria-label="${t("saved_gifts_remove")}" style="background:none;border:none;color:var(--muted);cursor:pointer;padding:6px;display:flex;">
-              <span class="material-symbols-outlined" style="font-size:1.2rem;">close</span>
+              <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.2rem;">close</span>
             </button>
           </div>`,
           )
