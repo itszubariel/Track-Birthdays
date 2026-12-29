@@ -667,7 +667,7 @@ export function renderAuth(): void {
                       isLogin ? "current-password" : "new-password"
                     }" />
                   <button id="toggle-pw" class="auth-pw-toggle" type="button" aria-label="Toggle password visibility">
-                    <span class="material-symbols-outlined" style="font-size:1.1rem;">${
+                    <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">${
                       showPassword ? "visibility_off" : "visibility"
                     }</span>
                   </button>
@@ -695,7 +695,7 @@ export function renderAuth(): void {
                       placeholder="${t("auth_confirm_password_placeholder")}"
                       autocomplete="new-password" />
                     <button id="toggle-pw-confirm" class="auth-pw-toggle" type="button" aria-label="Toggle password visibility">
-                      <span class="material-symbols-outlined" style="font-size:1.1rem;">${
+                      <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">${
                         showPassword ? "visibility_off" : "visibility"
                       }</span>
                     </button>
@@ -742,7 +742,7 @@ export function renderAuth(): void {
 
             <div class="auth-switch">
               ${isLogin ? t("auth_no_account") : t("auth_have_account")}
-              <span id="toggle-btn" class="auth-switch-link">${
+              <span id="toggle-btn" role="button" tabindex="0" class="auth-switch-link">${
                 isLogin ? t("auth_create_one") : t("auth_login_link")
               }</span>
             </div>
@@ -834,9 +834,6 @@ export function renderAuth(): void {
     document.getElementById("forgot-pw")?.addEventListener("click", (e) => {
       e.preventDefault();
       renderForgotPassword();
-    });
-    document.getElementById("forgot-pw")?.addEventListener("keydown", (e) => {
-      if ((e as KeyboardEvent).key === "Enter") renderForgotPassword();
     });
 
     document
