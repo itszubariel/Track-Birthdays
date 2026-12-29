@@ -37,7 +37,7 @@ A solid, high-contrast look modeled after print design:
 ### Birthdays & Anniversaries
 
 - **Today's Spotlight:** Confetti on the big day, and swipe between everyone celebrating.
-- **Upcoming First:** Passed dates sink to the bottom of the list.
+- **Upcoming First:** Upcoming dates come first, and ones that already passed this month sink below them.
 - **Calendar:** A rolling 12-month view with photo bubbles on each date.
 - **Groups:** Color-code people, filter the list, and open a group to see everyone in it.
 
@@ -53,23 +53,32 @@ A solid, high-contrast look modeled after print design:
 ### Reminders
 
 - Choose for each person: 30 days, 2 weeks, 1 week or 1 day before, or on the day.
-- Arrive at the time you pick, in your local time.
+- Arrive at the time you pick, in your local time, sent once per day and caught up within 30 minutes if a run is missed.
+- Expire after 6 hours, so an offline phone never shows an old reminder late.
 - Tapping a reminder opens that person.
 - Web Push on the web app, native notifications on Android.
 - Mute any entry without turning off the rest.
 
 ### Seasonal Theme
 
-- A Christmas look with a Santa hat logo, snow and lights.
-- Turn it off, or just the snow, in your profile.
+- New Year look by default, with a party hat logo, pennant bunting, confetti and fireworks. A Christmas look with a Santa hat, snow and lights is one tap away.
+- Switch between New Year, Christmas and Off, or turn off just the falling snow and confetti, in your profile.
 
 ### Languages
 
 - **8 languages:** English, Spanish, French, German, Danish, Japanese, Korean and Chinese, with matching date formats.
 
+### Accessibility
+
+- Cards, calendar days and settings rows work with a keyboard (Enter or Space) and show a clear focus outline.
+- Pinch-to-zoom works, the page language follows your chosen language, icon names are hidden from screen readers and messages are announced.
+- Animations calm down when the device is set to reduce motion.
+
 ### Your Data
 
 - **Sign in** with email or Google.
+- **Checked imports and uploads:** Photos must be real images under 5 MB, and backups and contact files are validated, including leap days and Apple placeholder years.
+- **Private by default:** Row Level Security on every table, no anonymous access to profiles, and rate-limited login and AI requests.
 - **ICS Export:** Download your calendar as a recurring `.ics` file.
 - **JSON Backup:** Export and import your birthdays and groups.
 
