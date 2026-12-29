@@ -72,36 +72,28 @@ function getListCacheKey(): string {
 }
 
 async function resetStaleWishedFlags(): Promise<void> {
-  const data = getStore().birthdays;
   const today = new Date();
-  const birthdaysToReset: any[] = [];
-  for (const birthday of data) {
-    if (birthday.wished || birthday.gift_status) {
-      const { month, day } = parseStoredDate(birthday.date);
-      const thisYearBirthday = new Date(today.getFullYear(), month, day);
-      if (today > thisYearBirthday && birthday.wished_at) {
-        const wishedDate = new Date(birthday.wished_at);
-        if (wishedDate < thisYearBirthday) birthdaysToReset.push(birthday);
-      }
+  const ids: string[] = [];
+  for (const birthday of getStore().birthdays) {
+    if (!birthday.wished && !birthday.gift_status) continue;
+    const { month, day } = parseStoredDate(birthday.date);
+    const thisYearBirthday = new Date(today.getFullYear(), month, day);
+    if (today > thisYearBirthday && birthday.wished_at) {
+      if (new Date(birthday.wished_at) < thisYearBirthday) ids.push(birthday.id);
     }
   }
-  if (birthdaysToReset.length > 0) {
-    for (const birthday of birthdaysToReset) {
-      updateBirthday(birthday.id, {
-        wished: false,
-        wished_at: null,
-        gift_status: null,
-      });
-      try {
-        await supabase
-          .from("birthdays")
-          .update({ wished: false, wished_at: null, gift_status: null })
-          .eq("id", birthday.id);
-      } catch (err) {
-        console.error("Failed to reset birthday status:", err);
-      }
-    }
+  if (ids.length === 0) return;
+  for (const id of ids) {
+    updateBirthday(id, { wished: false, wished_at: null, gift_status: null });
   }
+  supabase
+    .from("birthdays")
+    .update({ wished: false, wished_at: null, gift_status: null })
+    .in("id", ids)
+    .then(
+      () => {},
+      () => {},
+    );
 }
 
 export function daysUntilBirthday(dateStr: string): number {
@@ -452,7 +444,7 @@ export async function renderBirthdays(
 
   if (isMainView) clearSubviewStack("birthdays");
 
-  await resetStaleWishedFlags();
+  resetStaleWishedFlags();
 
   if (!container.isConnected || gen !== getNavGeneration()) return;
 
