@@ -26,6 +26,8 @@ export function showToast(
   if (!container) {
     container = document.createElement("div");
     container.id = TOAST_CONTAINER_ID;
+    container.setAttribute("role", "status");
+    container.setAttribute("aria-live", "polite");
     Object.assign(container.style, {
       position: "absolute",
       top: "calc(1rem + var(--sat))",
@@ -51,6 +53,7 @@ export function showToast(
 
   const toast = document.createElement("div");
   toast.className = "toast-item";
+  if (type === "error") toast.setAttribute("role", "alert");
   toast.innerHTML = `
     <span style="
       width:22px;height:22px;border-radius:50%;
@@ -58,7 +61,7 @@ export function showToast(
       display:flex;align-items:center;justify-content:center;
       flex-shrink:0;
     ">
-      <span class="material-symbols-outlined" style="font-size:0.85rem;font-variation-settings:'FILL' 1;color:#1a1a1a;">${icon}</span>
+      <span aria-hidden="true" class="material-symbols-outlined" style="font-size:0.85rem;font-variation-settings:'FILL' 1;color:#1a1a1a;">${icon}</span>
     </span>
     <span style="font-size:0.82rem;font-weight:700;color:var(--ink);font-family:'Inter',sans-serif;line-height:1.4;"></span>
   `;
