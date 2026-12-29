@@ -27,7 +27,7 @@ function bindSaveButtons(
         button.setAttribute("aria-pressed", String(saved));
         button.style.background = saved ? "var(--lime)" : "var(--paper)";
         button.style.color = saved ? "var(--on-accent-dark)" : "var(--ink)";
-        button.innerHTML = `<span class="material-symbols-outlined" style="font-size:0.95rem;font-variation-settings:'FILL' ${
+        button.innerHTML = `<span aria-hidden="true" class="material-symbols-outlined" style="font-size:0.95rem;font-variation-settings:'FILL' ${
           saved ? 1 : 0
         };">bookmark</span>${t(
           saved ? "saved_gifts_saved" : "saved_gifts_save",
@@ -36,8 +36,13 @@ function bindSaveButtons(
       paint(isGiftSaved(birthdayId, idea.name));
       button.addEventListener("click", async () => {
         button.disabled = true;
-        paint(await toggleSavedGift(birthdayId, idea));
-        button.disabled = false;
+        try {
+          paint(await toggleSavedGift(birthdayId, idea));
+        } catch {
+          showToast(t("err_try_again"), "error");
+        } finally {
+          button.disabled = false;
+        }
       });
     });
 }
@@ -154,7 +159,7 @@ export function renderGift(
 
     <header class="gift-header">
       <button id="gift-back" class="gift-back-btn" aria-label="Back">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
       </button>
       <h1 style="font-family:'Archivo Black',sans-serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:-0.04em;color:var(--ink);margin:0;transition:color 0.3s ease;">${t(
         "gift_header_title",
@@ -175,7 +180,7 @@ export function renderGift(
         transition:background-color 0.3s ease, border-color 0.3s ease;
       ">
         <div style="position:absolute;right:-0.5rem;bottom:-0.5rem;opacity:0.06;pointer-events:none;">
-          <span class="material-symbols-outlined" style="font-size:90px;font-variation-settings:'FILL' 1;color:var(--blue);">redeem</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:90px;font-variation-settings:'FILL' 1;color:var(--blue);">redeem</span>
         </div>
         <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.2rem;text-transform:uppercase;letter-spacing:-0.04em;color:var(--ink);margin:0 0 4px;transition:color 0.3s ease;">${t(
           "gift_hero_heading",
@@ -237,7 +242,7 @@ export function renderGift(
                 values.relationship === "other" ? "selected" : ""
               }>${t("gift_relationship_other")}</option>
             </select>
-            <span class="material-symbols-outlined" style="position:absolute;right:0.6rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="position:absolute;right:0.6rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
           </div>
         </div>
         <div>
@@ -260,13 +265,13 @@ export function renderGift(
                 values.budget === "$200+" ? "selected" : ""
               }>${t("gift_budget_200plus")}</option>
             </select>
-            <span class="material-symbols-outlined" style="position:absolute;right:0.6rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
+            <span aria-hidden="true" class="material-symbols-outlined" style="position:absolute;right:0.6rem;top:50%;transform:translateY(-50%);font-size:1rem;color:var(--muted);pointer-events:none;">expand_more</span>
           </div>
         </div>
       </div>
 
       <button id="gift-generate" class="gift-generate-btn">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">auto_awesome</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">auto_awesome</span>
         ${t("gift_generate_button")}
       </button>
 
@@ -317,7 +322,7 @@ export function renderGift(
       const resultsEl = document.getElementById("gift-results")!;
       resultsEl.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:2rem 0;color:var(--muted);">
-        <span class="material-symbols-outlined" style="font-size:1.25rem;animation:gift-spin 1s linear infinite;">progress_activity</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.25rem;animation:gift-spin 1s linear infinite;">progress_activity</span>
         <span style="font-size:0.88rem;font-weight:600;">${t(
           "gift_loading",
         )}</span>
@@ -396,7 +401,7 @@ export function renderGift(
         )}</p>`;
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<span class="material-symbols-outlined" style="font-size:1.1rem;">auto_awesome</span> ${t(
+        btn.innerHTML = `<span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">auto_awesome</span> ${t(
           "gift_generate_button",
         )}`;
       }
