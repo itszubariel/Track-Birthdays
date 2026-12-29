@@ -288,6 +288,20 @@ html.fx-locked {
   }
 }
 
+@media (max-width: 1280px) {
+  html:not([lang="en"]) nav .nav-links {
+    display: none;
+  }
+
+  html:not([lang="en"]) .fx-burger {
+    display: inline-flex;
+  }
+
+  html:not([lang="en"]) nav .nav-actions {
+    gap: 0.6rem;
+  }
+}
+
 html.fx-wipe::view-transition-old(root) {
   animation: none;
 }
