@@ -142,17 +142,24 @@ async function ensureDefaultGroups(userId: string): Promise<void> {
   ]);
 }
 
-async function fetchAll(userId: string): Promise<void> {
-  const [{ data: birthdays }, { data: groups }, { data: profile }] =
-    await Promise.all([
+let fetchGeneration = 0;
+let latestFetch: Promise<void> = Promise.resolve();
+
+function fetchAll(userId: string): Promise<void> {
+  const generation = ++fetchGeneration;
+  latestFetch = (async () => {
+    const [birthdays, groups, profile] = await Promise.all([
       supabase.from("birthdays").select("*, groups(name, color)").order("date"),
       supabase.from("groups").select("*, birthdays(count)"),
       supabase.from("profiles").select("*").eq("id", userId).single(),
     ]);
-  store.birthdays = (birthdays || []) as Birthday[];
-  store.groups = (groups || []) as Group[];
-  store.profile = (profile || null) as Profile | null;
-  store.isLoaded = true;
+    if (generation !== fetchGeneration) return latestFetch;
+    if (!birthdays.error) store.birthdays = (birthdays.data || []) as Birthday[];
+    if (!groups.error) store.groups = (groups.data || []) as Group[];
+    if (!profile.error) store.profile = (profile.data || null) as Profile | null;
+    store.isLoaded = true;
+  })();
+  return latestFetch;
 }
 
 export async function loadAll(userId: string): Promise<void> {
@@ -165,6 +172,8 @@ export async function refreshAll(userId: string): Promise<void> {
 }
 
 export function clearStore(): void {
+  fetchGeneration++;
+  latestFetch = Promise.resolve();
   store.birthdays = [];
   store.groups = [];
   store.profile = null;
