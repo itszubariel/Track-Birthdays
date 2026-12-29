@@ -698,6 +698,8 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           if (session) await refreshAll(session.user.id);
           showToast(t("toast_name_updated"), "success");
           renderProfile(container, gen);
+        } else {
+          showError("toast_failed_update", error);
         }
       } finally {
         btn.disabled = false;
@@ -735,8 +737,10 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
           const form = document.getElementById("username-edit-form");
           if (form) form.style.display = "none";
           showToast(t("toast_username_updated"), "success");
-        } else {
+        } else if (error.code === "23505") {
           showToast(t("toast_username_taken"), "error");
+        } else {
+          showError("toast_failed_update", error);
         }
       } finally {
         btn.disabled = false;
