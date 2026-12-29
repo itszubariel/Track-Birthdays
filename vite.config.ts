@@ -73,8 +73,8 @@ export default defineConfig({
       workbox: {
         navigateFallback: null,
         cleanupOutdatedCaches: true,
-        clientsClaim: false,
-        skipWaiting: false,
+        clientsClaim: true,
+        skipWaiting: true,
         importScripts: ["/push-handler.js"],
         runtimeCaching: [
           {
