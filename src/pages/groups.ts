@@ -363,15 +363,27 @@ function groupCard(group: any): string {
   `;
 }
 
+let groupCardListeners: AbortController | null = null;
+
 function bindGroupCardClick(container: HTMLElement) {
-  container.addEventListener("click", async (e) => {
-    const card = (e.target as HTMLElement).closest(
-      "[data-group-id]",
-    ) as HTMLElement;
-    if (!card) return;
-    const group = getStore().groups.find((g) => g.id === card.dataset.groupId);
-    if (group) renderGroupDetail(container, group);
-  });
+  groupCardListeners?.abort();
+  groupCardListeners = new AbortController();
+  container.addEventListener(
+    "click",
+    async (e) => {
+      const card = (e.target as HTMLElement).closest(
+        "[data-group-id]",
+      ) as HTMLElement;
+      if (!card || !document.getElementById("groups-list")?.contains(card))
+        return;
+      if (card.dataset.groupId?.startsWith("temp-")) return;
+      const group = getStore().groups.find(
+        (g) => g.id === card.dataset.groupId,
+      );
+      if (group) renderGroupDetail(container, group);
+    },
+    { signal: groupCardListeners.signal },
+  );
 }
 
 let openGroupId = "";
