@@ -7,7 +7,8 @@ import { registerSW } from "virtual:pwa-register";
 import { renderResetPassword } from "../pages/resetPassword";
 import { renderOnboarding } from "../pages/onboarding";
 import { showSplash, hideSplash } from "../features/splash";
-import { loadAll, clearStore } from "../services/store";
+import { loadAll, clearStore, getStore } from "../services/store";
+import type { User } from "@supabase/supabase-js";
 import { checkForUpdate } from "../features/update-check";
 import { resetSubviewStacks } from "./nav-state";
 import { initGoogleRedirect } from "../services/google-auth";
@@ -58,11 +59,13 @@ showSplash();
 let isAuthenticated = false;
 let authListenerRegistered = false;
 
-async function routeAuthenticatedUser() {
-  saveLangToAccount();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+async function routeAuthenticatedUser(fallbackUser?: User | null) {
+  if (localStorage.getItem("tb_lang")) saveLangToAccount().catch(() => {});
+  else await useAccountLang().catch(() => false);
+  const { data, error: userError } = await supabase.auth.getUser();
+  const user =
+    data.user ??
+    (userError?.name === "AuthRetryableFetchError" ? fallbackUser : null);
   if (!user) {
     await hideSplash();
     renderAuth();
