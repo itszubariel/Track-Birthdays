@@ -26,6 +26,7 @@ import { apiPost, appOrigin } from "../services/api";
 import { saveLangToAccount } from "../services/lang-sync";
 import {
   esc,
+  buildStoredDate,
   generateICS,
   parseHHMM,
   formatHHMM,
@@ -383,7 +384,7 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
             <input id="bday-year" class="prof-input" style="text-align:center;" type="text" inputmode="numeric" placeholder="${t(
               "birthdays_detail_year_placeholder",
             )}" maxlength="4" value="${esc(
-    profile?.birthday?.split("-")[0].replace(/^000[01]$/, ""),
+    profile?.birthday?.split("-")[0].replace(/^000[014]$/, ""),
   )}" />
             <p class="date-sub-label">${t("profile_bday_year_opt")}</p>
           </div>
@@ -807,9 +808,15 @@ export async function renderProfile(container: HTMLElement, gen = 0) {
         showToast(t("toast_enter_day_month"), "error");
         return;
       }
-      const stored = y
-        ? `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`
-        : `0001-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+      const built = buildStoredDate(parseInt(d), parseInt(m), y);
+      if ("error" in built) {
+        showToast(
+          t(built.error === "year" ? "toast_invalid_year" : "toast_invalid_date"),
+          "error",
+        );
+        return;
+      }
+      const stored = built.date;
       const btn = document.getElementById("save-bday-btn") as HTMLButtonElement;
       btn.disabled = true;
       btn.textContent = t("toast_saving");
