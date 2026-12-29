@@ -71,21 +71,12 @@ export default defineConfig({
         ],
       },
       workbox: {
-        navigateFallback: null,
+        navigateFallback: "/index.html",
+        navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
         importScripts: ["/push-handler.js"],
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/.*\.supabase\.co\/.*/,
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "supabase-cache",
-              networkTimeoutSeconds: 10,
-            },
-          },
-        ],
         additionalManifestEntries: [],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
