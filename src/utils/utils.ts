@@ -337,3 +337,13 @@ export function parseVCard(text: string): VCardEntry[] {
     return true;
   });
 }
+
+export function isUploadableImage(file: File): boolean {
+  return /^image\/(jpeg|png|webp|gif)$/.test(file.type) && file.size <= 5 * 1024 * 1024;
+}
+
+export function safeColor(color: unknown, fallback = "#FF6B6B"): string {
+  return typeof color === "string" && /^#[0-9a-fA-F]{6}$/.test(color)
+    ? color
+    : fallback;
+}
