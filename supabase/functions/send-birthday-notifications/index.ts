@@ -160,6 +160,7 @@ async function sendFCMNotification(
           data: { title, body, birthdayId },
           android: {
             priority: "high",
+            ttl: "21600s",
             notification: { channel_id: "birthdays" },
           },
         },
@@ -214,6 +215,7 @@ Deno.serve(async (req) => {
   }
   console.log("Birthdays fetched:", birthdays.length);
 
+  const subsByUser = new Map<string, any[]>();
   let sent = 0;
   let failed = 0;
 
@@ -230,9 +232,13 @@ Deno.serve(async (req) => {
       if (!msg || !(birthday.reminder_days ?? [7, 1, 0]).includes(days)) continue;
       if (!isReminderTime(profile, now)) continue;
 
-      const subs = await restGet(
-        `push_subscriptions?user_id=eq.${encodeURIComponent(birthday.user_id)}`,
-      );
+      let subs = subsByUser.get(birthday.user_id);
+      if (!subs) {
+        subs = await restGet(
+          `push_subscriptions?user_id=eq.${encodeURIComponent(birthday.user_id)}`,
+        );
+        subsByUser.set(birthday.user_id, subs);
+      }
       if (!subs.length) continue;
 
       for (const sub of subs) {
@@ -248,6 +254,7 @@ Deno.serve(async (req) => {
             await webpush.sendNotification(
               sub.subscription,
               JSON.stringify({ ...msg, birthdayId: birthday.id }),
+              { TTL: 6 * 3600, urgency: "high", timeout: 15000 },
             );
           }
           sent++;
@@ -256,7 +263,7 @@ Deno.serve(async (req) => {
           console.error("Failed:", birthday.id, err?.statusCode ?? "", err?.message ?? err);
           if (err?.statusCode === 404 || err?.statusCode === 410) {
             await fetch(
-              `${supabaseUrl}/rest/v1/push_subscriptions?id=eq.${encodeURIComponent(sub.id)}`,
+              `${supabaseUrl}/rest/v1/push_subscriptions?id=eq.${encodeURIComponent(sub.id)}&user_id=eq.${encodeURIComponent(birthday.user_id)}`,
               {
                 method: "DELETE",
                 headers: {
@@ -265,6 +272,10 @@ Deno.serve(async (req) => {
                 },
               },
             ).catch(() => {});
+            subsByUser.set(
+              birthday.user_id,
+              (subsByUser.get(birthday.user_id) ?? []).filter((x) => x.id !== sub.id),
+            );
           }
         }
       }
