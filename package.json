@@ -14,10 +14,8 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.7.2",
     "@types/node": "^26.6.11",
-    "@types/web-push": "^3.6.4",
-    "@vitest/coverage-v8": "^4.1.4",
-    "fast-check": "^4.6.0",
     "jsdom": "^29.0.2",
     "playwright": "^1.62.1",
     "typescript": "~6.0.2",
@@ -30,12 +28,10 @@
     "@capacitor/android": "^8.4.1",
     "@capacitor/app": "^8.1.2",
     "@capacitor/browser": "^8.0.5",
-    "@capacitor/cli": "^8.4.1",
     "@capacitor/core": "^8.4.1",
     "@capacitor/filesystem": "^8.1.2",
     "@capacitor/push-notifications": "^8.1.1",
     "@capacitor/share": "^8.0.1",
-    "@supabase/supabase-js": "^2.102.1",
-    "web-push": "^3.6.7"
+    "@supabase/supabase-js": "^2.102.1"
   }
 }
