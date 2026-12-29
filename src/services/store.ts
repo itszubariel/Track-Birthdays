@@ -129,12 +129,12 @@ export function setProfile(profile: Profile | null): void {
 }
 
 async function ensureDefaultGroups(userId: string): Promise<void> {
-  const { data: existing } = await supabase
+  const { data: existing, error } = await supabase
     .from("groups")
     .select("id")
     .eq("user_id", userId)
     .limit(1);
-  if (existing && existing.length > 0) return;
+  if (error || !existing || existing.length > 0) return;
   await supabase.from("groups").insert([
     { user_id: userId, name: "Family", color: "#FF6B6B" },
     { user_id: userId, name: "Friends", color: "#FF8E53" },
