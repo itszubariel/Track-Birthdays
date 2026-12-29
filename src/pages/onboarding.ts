@@ -329,7 +329,7 @@ export function renderOnboarding(root: HTMLElement): void {
           <!-- Icon card -->
           <div class="ob-icon-wrap">
             <div class="ob-icon-inner">
-              <span class="material-symbols-outlined" style="
+              <span aria-hidden="true" class="material-symbols-outlined" style="
                 font-size: 3rem;
                 color: ${accentVar};
                 font-variation-settings: 'FILL' 1;
@@ -374,21 +374,21 @@ export function renderOnboarding(root: HTMLElement): void {
               display: flex; align-items: center; justify-content: center; gap: 6px;
             ">${t(
               "onboarding_lets_go",
-            )}<span class="material-symbols-outlined" style="font-size:1.1rem;font-variation-settings:'FILL' 1;">arrow_forward</span></button>
+            )}<span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;font-variation-settings:'FILL' 1;">arrow_forward</span></button>
           `
               : `
             <div class="ob-btn-row">
               <button id="back-btn" class="ob-btn-back" style="
                 visibility: ${currentIndex === 0 ? "hidden" : "visible"};
               " aria-label="Previous slide">
-                <span class="material-symbols-outlined" style="font-size:1.25rem;">arrow_back</span>
+                <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.25rem;">arrow_back</span>
               </button>
               <button id="next-btn" class="ob-btn-next" style="
                 background: ${accentVar};
                 color: ${accentDarkVar};
               ">
                 ${t("onboarding_continue")}
-                <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_forward</span>
+                <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">arrow_forward</span>
               </button>
             </div>
           `
@@ -443,7 +443,7 @@ export function renderOnboarding(root: HTMLElement): void {
   }
 
   function transitionTo(direction: "forward" | "back"): void {
-    if (transitioning) return;
+    if (transitioning || !document.querySelector(".ob-root")) return;
     transitioning = true;
 
     const content = document.getElementById("slide-content");
@@ -512,7 +512,7 @@ export function renderOnboarding(root: HTMLElement): void {
         touchStartX = e.changedTouches[0].clientX;
         touchStartY = e.changedTouches[0].clientY;
       },
-      { passive: true },
+      { passive: true, signal: swipeListeners.signal },
     );
     container.addEventListener(
       "touchend",
@@ -523,7 +523,7 @@ export function renderOnboarding(root: HTMLElement): void {
         if (dx < 0 && currentIndex < SLIDES.length - 1) transitionTo("forward");
         else if (dx > 0 && currentIndex > 0) transitionTo("back");
       },
-      { passive: true },
+      { passive: true, signal: swipeListeners.signal },
     );
   }
 
