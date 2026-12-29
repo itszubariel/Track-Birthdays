@@ -13,7 +13,7 @@ import {
   restoreGroupAt,
 } from "../services/store";
 import { t } from "../services/i18n";
-import { LETTER_COLORS, esc } from "../utils/utils";
+import { LETTER_COLORS, esc, isUploadableImage } from "../utils/utils";
 import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type { GroupDetailSubview, GroupsAddSubview } from "../core/nav-state";
 import {
@@ -148,11 +148,11 @@ export async function renderGroups(
 
     <header class="groups-header">
       <div style="display:flex;align-items:center;gap:8px;">
-        <span class="material-symbols-outlined" style="font-size:1.5rem;color:var(--orange);">group</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.5rem;color:var(--orange);">group</span>
         <h1 class="groups-header-title">${t("groups_header_title")}</h1>
       </div>
       <button id="add-group-btn" class="groups-add-btn">
-        <span class="material-symbols-outlined" style="font-size:1rem;">add</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">add</span>
         ${t("groups_new_button")}
       </button>
     </header>
@@ -166,7 +166,7 @@ export async function renderGroups(
         ${
           groups.length === 0
             ? `<div style="text-align:center;padding:4rem 0;">
-              <span class="material-symbols-outlined" style="font-size:48px;color:var(--muted);opacity:0.4;">group</span>
+              <span aria-hidden="true" class="material-symbols-outlined" style="font-size:48px;color:var(--muted);opacity:0.4;">group</span>
               <p style="margin:1rem 0 0;font-weight:600;color:var(--ink);font-size:0.95rem;transition:color 0.3s ease;">${t(
                 "groups_empty_title",
               )}</p>
@@ -337,7 +337,7 @@ function groupCard(group: any): string {
     ? `<img src="${esc(
         group.avatar_url,
       )}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-    : `<span class="material-symbols-outlined" style="color:${color};font-variation-settings:'FILL' 1;">group</span>`;
+    : `<span aria-hidden="true" class="material-symbols-outlined" style="color:${color};font-variation-settings:'FILL' 1;">group</span>`;
 
   return `
     <div role="button" tabindex="0" data-group-id="${
@@ -358,7 +358,7 @@ function groupCard(group: any): string {
           }</p>
         </div>
       </div>
-      <span class="material-symbols-outlined" style="color:var(--muted);pointer-events:none;font-size:1.1rem;">chevron_right</span>
+      <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);pointer-events:none;font-size:1.1rem;">chevron_right</span>
     </div>
   `;
 }
@@ -434,7 +434,7 @@ export function renderGroupDetail(
     ? `<img src="${esc(
         group.avatar_url,
       )}" class="avatar-img" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`
-    : `<span class="material-symbols-outlined" style="color:${color};font-size:1.75rem;font-variation-settings:'FILL' 1;">group</span>`;
+    : `<span aria-hidden="true" class="material-symbols-outlined" style="color:${color};font-size:1.75rem;font-variation-settings:'FILL' 1;">group</span>`;
 
   container.innerHTML = `
     <style>
@@ -505,7 +505,7 @@ export function renderGroupDetail(
 
     <header class="gd-header">
       <button id="gd-back" class="gd-back-btn" aria-label="Back">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
       </button>
       <h1 style="font-family:'Archivo Black',sans-serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:-0.04em;color:var(--ink);margin:0;flex:1;transition:color 0.3s ease;">${t(
         "groups_detail_title",
@@ -526,7 +526,7 @@ export function renderGroupDetail(
         transition:background-color 0.3s ease, border-color 0.3s ease;
       ">
         <div style="position:absolute;top:0;right:0;padding:1rem;opacity:0.06;pointer-events:none;">
-          <span class="material-symbols-outlined" style="font-size:100px;font-variation-settings:'FILL' 1;color:${color};">group</span>
+          <span aria-hidden="true" class="material-symbols-outlined" style="font-size:100px;font-variation-settings:'FILL' 1;color:${color};">group</span>
         </div>
         <div style="position:relative;z-index:1;">
           <div style="position:relative;width:60px;height:60px;margin-bottom:0.9rem;">
@@ -534,7 +534,7 @@ export function renderGroupDetail(
               ${avatarInner}
             </div>
             <button id="group-avatar-btn" style="position:absolute;bottom:0;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color 0.3s ease, border-color 0.3s ease;">
-              <span class="material-symbols-outlined" style="font-size:10px;color:var(--orange);">photo_camera</span>
+              <span aria-hidden="true" class="material-symbols-outlined" style="font-size:10px;color:var(--orange);">photo_camera</span>
             </button>
           </div>
           <h2 style="font-family:'Archivo Black',sans-serif;font-size:1.9rem;text-transform:uppercase;letter-spacing:-0.05em;line-height:0.92;color:var(--ink);margin:0 0 4px;transition:color 0.3s ease;">${esc(
@@ -583,7 +583,7 @@ export function renderGroupDetail(
 
       <!-- Delete -->
       <button id="gd-delete" class="gd-delete-btn">
-        <span class="material-symbols-outlined" style="font-size:1rem;">delete</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1rem;">delete</span>
         ${t("groups_detail_delete_button")}
       </button>
 
@@ -608,6 +608,10 @@ export function renderGroupDetail(
   photoInput.addEventListener("change", async () => {
     const file = photoInput.files?.[0];
     if (!file) return;
+    if (!isUploadableImage(file)) {
+      showError("toast_upload_failed", { status: 400 });
+      return;
+    }
     const {
       data: { session },
     } = await supabase.auth.getSession();
