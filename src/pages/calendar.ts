@@ -193,7 +193,7 @@ export function renderCalendar(
     </style>
 
     <header class="cal-header">
-      <span class="material-symbols-outlined" style="color:var(--orange);font-variation-settings:'FILL' 1;">calendar_month</span>
+      <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--orange);font-variation-settings:'FILL' 1;">calendar_month</span>
       <h1 class="cal-header-title">${t("calendar_header_title")}</h1>
     </header>
 
@@ -300,6 +300,8 @@ function renderMonthGrid(month: number, year: number, today: Date): string {
 
               return `
               <div
+                ${isCurrentMonth ? 'role="button" tabindex="0"' : ""}
+                aria-label="${date.toLocaleDateString(getLang(), { dateStyle: "full" })}"
                 data-calendar-day="${date.toISOString()}"
                 data-has-birthdays="${hasBirthdays}"
                 class="cal-cell ${
@@ -498,7 +500,7 @@ function showBirthdaySheet(container: HTMLElement, date: Date, gen: number) {
                   getInitials(b.name),
                 )}</span>`;
             return `
-            <div data-birthday-id="${b.id}" class="sheet-card">
+            <div role="button" tabindex="0" data-birthday-id="${b.id}" class="sheet-card">
               <div style="display:flex;align-items:center;gap:10px;pointer-events:none;">
                 <div style="width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:${color}22;display:flex;align-items:center;justify-content:center;color:${color};overflow:hidden;flex-shrink:0;">
                   ${avatarInner}
@@ -512,7 +514,7 @@ function showBirthdaySheet(container: HTMLElement, date: Date, gen: number) {
                   )}</p>
                 </div>
               </div>
-              <span class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;pointer-events:none;">chevron_right</span>
+              <span aria-hidden="true" class="material-symbols-outlined" style="color:var(--muted);font-size:1.1rem;pointer-events:none;">chevron_right</span>
             </div>
           `;
           })
