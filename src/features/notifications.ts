@@ -98,6 +98,20 @@ async function initCapacitorPush(userId: string, ask: boolean) {
   }
   const token = await registered.finally(() => clearTimeout(timer));
 
+  const previous = localStorage.getItem(PUSH_TOKEN_KEY);
+  if (previous && previous !== token) {
+    const { supabase } = await import("../services/supabase");
+    await supabase
+      .from("push_subscriptions")
+      .delete()
+      .eq("user_id", userId)
+      .eq("subscription->>token", previous)
+      .then(
+        () => {},
+        () => {},
+      );
+  }
+  localStorage.setItem(PUSH_TOKEN_KEY, token);
   await saveSubscription(userId, "token", { token, platform: "android" });
 }
 
@@ -138,6 +152,15 @@ export async function removePushSubscription(userId: string): Promise<void> {
       const { PushNotifications } = await import(
         "@capacitor/push-notifications"
       );
+      const token = localStorage.getItem(PUSH_TOKEN_KEY);
+      if (token) {
+        await supabase
+          .from("push_subscriptions")
+          .delete()
+          .eq("user_id", userId)
+          .eq("subscription->>token", token);
+        localStorage.removeItem(PUSH_TOKEN_KEY);
+      }
       if ((await PushNotifications.checkPermissions()).receive !== "granted") {
         return;
       }
