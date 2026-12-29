@@ -2,6 +2,7 @@ import { supabase } from "./supabase";
 import { getStore, refreshAll } from "./store";
 import type { ContactCandidate } from "./contacts";
 import { pickTextFile } from "./contacts";
+import { safeColor } from "../utils/utils";
 import type { ImportCandidate, ImportBackupGroup } from "../core/nav-state";
 
 export interface BackupBirthday {
@@ -144,9 +145,9 @@ export async function importBackup(
       groupsToInsert.push({
         id: newId,
         user_id: userId,
-        name: g.name.trim(),
-        color: typeof g.color === "string" && g.color ? g.color : "#FF6B6B",
-        avatar_url: typeof g.avatar_url === "string" ? g.avatar_url : null,
+        name: g.name.trim().slice(0, 100),
+        color: safeColor(g.color),
+        avatar_url: null,
       });
     }
     if (g.id) oldToNew.set(g.id, resolvedNameToId.get(key)!);
@@ -171,7 +172,7 @@ export async function importBackup(
     const groupId = b.group_id ? oldToNew.get(b.group_id) ?? null : null;
     const row: Record<string, unknown> = {
       user_id: userId,
-      name: b.name.trim(),
+      name: b.name.trim().slice(0, 100),
       date: b.date,
       type:
         typeof b.type === "string" &&
@@ -179,7 +180,8 @@ export async function importBackup(
           ? b.type
           : "birthday",
       group_id: groupId,
-      notes: typeof b.notes === "string" && b.notes ? b.notes : null,
+      notes:
+        typeof b.notes === "string" && b.notes ? b.notes.slice(0, 2000) : null,
       archived: !!b.archived,
       wished: !!b.wished,
       wished_at: typeof b.wished_at === "string" ? b.wished_at : null,
