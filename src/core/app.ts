@@ -61,7 +61,6 @@ export function renderApp() {
       }
       #page-content::-webkit-scrollbar { display: none; }
 
-      /* ── FAB ── */
       #fab-add {
         position: absolute;
         bottom: calc(76px + var(--sab));
@@ -90,7 +89,6 @@ export function renderApp() {
         box-shadow: none;
       }
 
-      /* ── Bottom nav ── */
       #app-nav {
         position: relative;
         flex-shrink: 0;
@@ -166,7 +164,7 @@ export function renderApp() {
       <div id="page-content"></div>
 
       <button id="fab-add" aria-label="Add birthday">
-        <span class="material-symbols-outlined" style="font-size:1.5rem;font-variation-settings:'FILL' 0;">add</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.5rem;font-variation-settings:'FILL' 0;">add</span>
       </button>
 
       <nav id="app-nav">
@@ -202,7 +200,7 @@ function navBtn(page: Page, icon: string, label: string): string {
       aria-label="${label}"
       aria-current="${active ? "page" : "false"}"
     >
-      <span class="material-symbols-outlined nav-tab-icon"
+      <span aria-hidden="true" class="material-symbols-outlined nav-tab-icon"
         style="font-variation-settings:'FILL' ${active ? 1 : 0};"
       >${icon}</span>
       <span class="nav-tab-label">${label}</span>
