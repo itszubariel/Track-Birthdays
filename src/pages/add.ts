@@ -459,22 +459,28 @@ export async function renderAdd(
         if (error) {
           removeBirthday(tempId);
           showError("err_add_birthday", error);
-        } else {
-          if (data?.[0]) replaceBirthday(tempId, data[0]);
-          showToast(t("toast_birthday_added"), "success");
+          await refreshAll(session.user.id);
+          return;
         }
-        await refreshAll(session.user.id);
-
-        if (!error) {
-          clearSubviewStack(addState.returnTo);
-          if (addState.returnTo === "calendar") {
-            setCurrentPage("calendar" as any);
-            const { renderCalendar } = await import("./calendar");
-            renderCalendar(container, gen, true);
-          } else {
-            const { renderBirthdays } = await import("./birthdays");
-            renderBirthdays(container, gen, true);
-          }
+        if (data?.[0]) {
+          replaceBirthday(tempId, {
+            ...data[0],
+            groups: groupId
+              ? getStore().groups.find((g) => g.id === groupId)
+              : null,
+          });
+        }
+        showToast(t("toast_birthday_added"), "success");
+        void refreshAll(session.user.id);
+        if (!container.isConnected || gen !== getNavGeneration()) return;
+        clearSubviewStack(addState.returnTo);
+        if (addState.returnTo === "calendar") {
+          setCurrentPage("calendar" as any);
+          const { renderCalendar } = await import("./calendar");
+          renderCalendar(container, gen, true);
+        } else {
+          const { renderBirthdays } = await import("./birthdays");
+          renderBirthdays(container, gen, true);
         }
       } finally {
         btn.disabled = false;
