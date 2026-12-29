@@ -32,6 +32,19 @@ const BUTTON_FOR_INPUT: Record<string, string> = {
 
 export function bindEnterKey(): void {
   document.addEventListener("keydown", (e) => {
+    if (
+      (e.key === "Enter" || e.key === " ") &&
+      !e.repeat &&
+      !e.isComposing &&
+      e.target instanceof HTMLElement &&
+      e.target.getAttribute("role") === "button" &&
+      e.target.tabIndex === 0 &&
+      !(e.target instanceof HTMLButtonElement)
+    ) {
+      e.preventDefault();
+      e.target.click();
+      return;
+    }
     if (e.key !== "Enter" || e.repeat || e.isComposing) return;
     if (!(e.target instanceof HTMLInputElement)) return;
     const button = BUTTON_FOR_INPUT[e.target.id];
