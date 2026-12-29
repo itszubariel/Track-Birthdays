@@ -638,6 +638,13 @@ body.pg .version-card:first-child::before {
 body.pg .version-header {
   cursor: pointer;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+body.pg .version-number,
+.pg-latest {
+  white-space: nowrap;
 }
 
 body.pg .version-header > div {
