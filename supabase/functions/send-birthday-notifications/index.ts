@@ -253,7 +253,8 @@ async function fetchAllBirthdays(): Promise<any[]> {
 
 Deno.serve(async (req) => {
   const secret = Deno.env.get("CRON_SECRET");
-  if (secret && req.headers.get("x-cron-secret") !== secret) {
+  if (!secret) return new Response("CRON_SECRET not configured", { status: 500 });
+  if (req.headers.get("x-cron-secret") !== secret) {
     return new Response("Forbidden", { status: 403 });
   }
 
