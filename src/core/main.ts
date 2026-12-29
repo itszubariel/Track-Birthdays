@@ -132,11 +132,16 @@ async function init() {
   isAuthenticated = !!session;
 
   if (session) {
-    await Promise.all([
-      loadAll(session.user.id),
-      new Promise<void>((resolve) => setTimeout(resolve, 800)),
-    ]);
-    await routeAuthenticatedUser();
+    try {
+      await Promise.all([
+        loadAll(session.user.id),
+        new Promise<void>((resolve) => setTimeout(resolve, 400)),
+      ]);
+      await routeAuthenticatedUser(session.user);
+    } catch {
+      await hideSplash();
+      renderAuth();
+    }
   } else {
     await hideSplash();
     renderAuth();
@@ -156,12 +161,16 @@ async function init() {
         isAuthenticated = true;
         resetSubviewStacks();
         showSplash();
-        await Promise.all([
-          loadAll(_session.user.id),
-          new Promise<void>((resolve) => setTimeout(resolve, 800)),
-        ]);
-        await routeAuthenticatedUser();
-        checkForUpdate();
+        try {
+          await Promise.all([
+            loadAll(_session.user.id),
+            new Promise<void>((resolve) => setTimeout(resolve, 400)),
+          ]);
+          await routeAuthenticatedUser(_session.user);
+        } catch {
+          await hideSplash();
+          renderAuth();
+        }
       }
       return;
     }
@@ -190,4 +199,7 @@ async function init() {
   });
 }
 
-init();
+init().catch(async () => {
+  await hideSplash();
+  renderAuth();
+});
