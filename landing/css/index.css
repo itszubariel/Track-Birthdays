@@ -2305,3 +2305,10 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+@media (min-width: 521px) {
+  .nav-logo {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
