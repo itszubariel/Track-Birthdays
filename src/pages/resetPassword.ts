@@ -290,7 +290,9 @@ export function renderResetPassword() {
   }
 
   render();
-  useAccountLang().then((changed) => {
-    if (changed) render();
-  });
+  useAccountLang()
+    .then((changed) => {
+      if (changed) render();
+    })
+    .catch(() => {});
 }
