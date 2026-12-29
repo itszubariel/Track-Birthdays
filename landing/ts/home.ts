@@ -433,10 +433,25 @@ function initFaq(): void {
 function initLanguagePicker(): void {
   const toggle = one("#lang-toggle");
   const dropdown = one("#lang-dropdown");
+  toggle.setAttribute("aria-haspopup", "true");
+  toggle.setAttribute("aria-expanded", "false");
+  const setOpen = (open: boolean) => {
+    dropdown.style.display = open ? "block" : "none";
+    toggle.setAttribute("aria-expanded", String(open));
+  };
   toggle.addEventListener("click", (e) => {
     e.stopPropagation();
-    dropdown.style.display =
-      dropdown.style.display === "block" ? "none" : "block";
+    setOpen(dropdown.style.display !== "block");
+  });
+  dropdown.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  dropdown.addEventListener("focusout", (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && !dropdown.contains(next) && next !== toggle) setOpen(false);
   });
   all("[data-lang]", dropdown).forEach((button) =>
     button.addEventListener("click", async () => {
@@ -445,7 +460,7 @@ function initLanguagePicker(): void {
       one("#lang-label").textContent = button.dataset.label!;
     }),
   );
-  document.addEventListener("click", () => (dropdown.style.display = "none"));
+  document.addEventListener("click", () => setOpen(false));
 }
 
 splitHeadline();
