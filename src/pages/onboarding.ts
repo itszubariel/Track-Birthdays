@@ -400,7 +400,13 @@ export function renderOnboarding(root: HTMLElement): void {
     bindButtons();
   }
 
+  let completing = false;
+  const swipeListeners = new AbortController();
+
   async function complete(): Promise<void> {
+    if (completing) return;
+    completing = true;
+    swipeListeners.abort();
     const shell = document.querySelector(".ob-root") as HTMLElement | null;
     if (shell) {
       shell.style.transition =
