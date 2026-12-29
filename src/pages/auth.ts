@@ -918,12 +918,10 @@ export function renderAuth(): void {
             return;
           }
 
-          const { data: existingUsers } = await supabase
-            .from("profiles")
-            .select("username")
-            .ilike("username", username.replace(/[\\%_]/g, "\\$&"))
-            .limit(1);
-          if (existingUsers && existingUsers.length > 0) {
+          const { data: available } = await supabase.rpc("username_available", {
+            p_username: username,
+          });
+          if (available === false) {
             showToast(t("toast_username_taken"), "error");
             return;
           }
