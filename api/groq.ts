@@ -1,5 +1,6 @@
 import {
   preflight,
+  rateLimited,
   requireUser,
   type ApiRequest,
   type ApiResponse,
@@ -9,7 +10,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (preflight(req, res)) return;
 
   try {
-    if (!(await requireUser(req, res))) return;
+    const user = await requireUser(req, res);
+    if (!user) return;
+    if (rateLimited(res, `groq:${user.id}`, 20, 60 * 60_000)) return;
 
     let body: any;
     try {
