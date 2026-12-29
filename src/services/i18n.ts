@@ -1,4 +1,3 @@
-// this is ai generated translations
 interface Lang {
   code: string;
   name: string;
@@ -4015,11 +4014,16 @@ function loadLang(): string {
 
 export function setLang(code: string): void {
   currentLang = code;
+  document.documentElement.lang = code;
   try {
     localStorage.setItem(STORAGE_KEY, code);
   } catch {}
   document.dispatchEvent(new CustomEvent("langchange"));
 }
+
+try {
+  document.documentElement.lang = currentLang;
+} catch {}
 
 export function getLang(): string {
   return currentLang;
