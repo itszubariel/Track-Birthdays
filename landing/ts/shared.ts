@@ -1,9 +1,12 @@
-import { translations } from "./i18n.ts";
+import { languages, translations } from "./i18n.ts";
 import "./fx.ts";
 import "./pages.ts";
 import { initSeason } from "./season.ts";
 
 initSeason();
+
+const supported = (code: string | null | undefined): string | null =>
+  languages.some((l) => l.code === code) ? (code as string) : null;
 
 export function setLanguage(langCode: string): void {
   localStorage.setItem("lang", langCode);
@@ -16,7 +19,10 @@ export function setLanguage(langCode: string): void {
   document.dispatchEvent(new CustomEvent("langchange"));
 }
 
-const lang = localStorage.getItem("lang") || "en";
+const lang =
+  supported(localStorage.getItem("lang")) ??
+  supported(navigator.language?.slice(0, 2)) ??
+  "en";
 setLanguage(lang);
 
 const langLabel = document.getElementById("lang-label");
