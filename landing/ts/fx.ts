@@ -296,11 +296,36 @@ function initMobileMenu(): void {
     menu.classList.toggle("open", open);
     button.setAttribute("aria-expanded", String(open));
     document.documentElement.classList.toggle("fx-locked", open);
-    if (open) menu.scrollTop = 0;
+    if (open) {
+      menu.scrollTop = 0;
+      window.setTimeout(() => menu.querySelector<HTMLElement>("a")?.focus(), 60);
+    }
   };
   button.addEventListener("click", () => set(!menu.classList.contains("open")));
   menu.addEventListener("click", () => set(false));
-  window.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
+  window.addEventListener("keydown", (e) => {
+    if (!menu.classList.contains("open")) return;
+    if (e.key === "Escape") {
+      set(false);
+      button.focus();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const focusable = [...menu.querySelectorAll<HTMLElement>("a")];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (!menu.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
   window.addEventListener(
     "resize",
     () => window.innerWidth > 1100 && set(false),
