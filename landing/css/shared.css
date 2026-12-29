@@ -801,3 +801,10 @@ footer {
     gap: 0.35rem;
   }
 }
+
+@media (min-width: 521px) {
+  .nav-logo {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
