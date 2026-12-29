@@ -31,6 +31,8 @@ import {
   getMonthName,
   normalizeType,
   esc,
+  buildStoredDate,
+  isUploadableImage,
 } from "../utils/utils";
 import { setSubviewStack, clearSubviewStack } from "../core/nav-state";
 import type {
@@ -1779,22 +1781,19 @@ export function renderDetailView(
       ).value;
       const type = (document.getElementById("edit-type") as HTMLSelectElement)
         .value;
-      if (!name || isNaN(d) || isNaN(m) || d < 1 || d > 31 || m < 1 || m > 12)
+      if (!name) {
+        showBdayToast(t("toast_enter_name"), "error");
         return;
-      let storedDate: string;
-      if (yRaw) {
-        const y = parseInt(yRaw);
-        if (isNaN(y) || yRaw.length !== 4) return;
-        storedDate = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(
-          2,
-          "0",
-        )}`;
-      } else {
-        storedDate = `0001-${String(m).padStart(2, "0")}-${String(d).padStart(
-          2,
-          "0",
-        )}`;
       }
+      const built = buildStoredDate(d, m, yRaw);
+      if ("error" in built) {
+        showBdayToast(
+          t(built.error === "year" ? "toast_invalid_year" : "toast_invalid_date"),
+          "error",
+        );
+        return;
+      }
+      const storedDate = built.date;
       const btn = document.getElementById("edit-save-btn") as HTMLButtonElement;
       btn.disabled = true;
       btn.textContent = t("toast_saving");
