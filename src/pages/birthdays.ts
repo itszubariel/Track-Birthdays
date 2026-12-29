@@ -110,8 +110,8 @@ export function daysUntilBirthday(dateStr: string): number {
     today.getMonth(),
     today.getDate(),
   );
-  const next = new Date(today.getFullYear(), month, day);
-  if (next < todayMidnight) next.setFullYear(today.getFullYear() + 1);
+  let next = new Date(today.getFullYear(), month, day);
+  if (next < todayMidnight) next = new Date(today.getFullYear() + 1, month, day);
   return Math.round((next.getTime() - todayMidnight.getTime()) / 86400000);
 }
 
@@ -123,8 +123,8 @@ function getNextBirthdayDate(dateStr: string): string {
     today.getMonth(),
     today.getDate(),
   );
-  const next = new Date(today.getFullYear(), month, day);
-  if (next < todayMidnight) next.setFullYear(today.getFullYear() + 1);
+  let next = new Date(today.getFullYear(), month, day);
+  if (next < todayMidnight) next = new Date(today.getFullYear() + 1, month, day);
   const locale = getLang() === "en" ? "en-GB" : getLang();
   return next.toLocaleDateString(locale, {
     weekday: "long",
@@ -187,8 +187,8 @@ function nextBirthdayMonth(dateStr: string): number {
     today.getMonth(),
     today.getDate(),
   );
-  const next = new Date(today.getFullYear(), month, day);
-  if (next < todayMidnight) next.setFullYear(today.getFullYear() + 1);
+  let next = new Date(today.getFullYear(), month, day);
+  if (next < todayMidnight) next = new Date(today.getFullYear() + 1, month, day);
   return next.getMonth();
 }
 
