@@ -111,7 +111,7 @@ export function renderImport(
       border-radius:1.25rem;box-shadow:4px 4px 0 var(--ink);
       transition:background-color 0.3s ease, border-color 0.3s ease;
     ">
-      <span class="material-symbols-outlined" style="font-size:2rem;color:var(--muted);">contact_page</span>
+      <span aria-hidden="true" class="material-symbols-outlined" style="font-size:2rem;color:var(--muted);">contact_page</span>
       <p style="color:var(--muted);font-size:0.85rem;font-weight:600;margin:0.75rem 0 0;transition:color 0.3s ease;">${t(
         "import_none_found",
       )}</p>
@@ -213,7 +213,7 @@ export function renderImport(
 
     <header class="import-header">
       <button id="import-back" class="import-back-btn" aria-label="Back">
-        <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
+        <span aria-hidden="true" class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span>
       </button>
       <h1 class="import-header-title">${title}</h1>
     </header>
