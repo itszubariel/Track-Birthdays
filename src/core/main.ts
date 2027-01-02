@@ -16,6 +16,7 @@ import { showError } from "../services/errors";
 import { saveLangToAccount, useAccountLang } from "../services/lang-sync";
 import { syncPushSubscription } from "../features/notifications";
 import { bindEnterKey } from "../features/enter-key";
+import { initSmoothScroll } from "../features/smooth-scroll";
 import {
   applyPendingBirthday,
   initOpenBirthday,
@@ -30,6 +31,7 @@ if (navigator.serviceWorker?.controller) {
   );
 }
 bindEnterKey();
+initSmoothScroll();
 
 if (Capacitor.isNativePlatform()) {
   const matchSystemBars = () =>

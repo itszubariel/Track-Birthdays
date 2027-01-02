@@ -361,7 +361,7 @@ function spotlightSection(list: any[]): string {
     return list.map((b) => spotlightCard(b, b.days)).join("");
   return `
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:1.25rem;">
-      <div id="spotlight-scroll" style="flex:1;min-width:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;">
+      <div id="spotlight-scroll" data-lenis-prevent style="flex:1;min-width:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;">
         ${list.map((b) => spotlightCard(b, b.days, true)).join("")}
       </div>
       <div aria-hidden="true" style="display:flex;flex-direction:column;gap:6px;">
