@@ -4,6 +4,7 @@ import {
   SEASON_OPTIONS,
   setSeason,
 } from "./season.ts";
+import { scrollToTarget } from "./scroll.ts";
 import "../css/fx.css";
 
 export const reduced = window.matchMedia(
@@ -152,9 +153,7 @@ function initScrollUi(): void {
   top.type = "button";
   top.setAttribute("aria-label", "Back to top");
   top.innerHTML = "<span>↑</span>";
-  top.addEventListener("click", () =>
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }),
-  );
+  top.addEventListener("click", () => scrollToTarget(0));
   document.body.append(bar, top);
   const nav = document.querySelector("nav");
   const update = () => {
@@ -412,10 +411,7 @@ function initSeasonPicker(): void {
 
 function scrollToHash(hash: string, smooth: boolean): void {
   const target = document.getElementById(hash.slice(1));
-  target?.scrollIntoView({
-    behavior: smooth && !reduced ? "smooth" : "instant",
-    block: "start",
-  });
+  if (target) scrollToTarget(target, smooth);
 }
 
 function initCleanLinks(): void {

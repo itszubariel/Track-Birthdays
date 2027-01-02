@@ -1,5 +1,6 @@
 import "../css/pages.css";
 import { burst, perFrame, reduced } from "./fx.ts";
+import { scrollToTarget } from "./scroll.ts";
 
 const ICONS: Record<string, string> = {
   help: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
@@ -186,10 +187,7 @@ function initHelp(): void {
         input.value = "";
         input.dispatchEvent(new Event("input"));
         topic.classList.add("pg-in");
-        topic.scrollIntoView({
-          behavior: reduced ? "auto" : "smooth",
-          block: "start",
-        });
+        scrollToTarget(topic);
       });
       chips.append(chip);
     });
@@ -443,10 +441,7 @@ function versionsBox(content: HTMLElement): HTMLElement[] {
       if (card.classList.contains("pg-closed"))
         card.querySelector<HTMLElement>(".version-header")!.click();
       card.classList.add("pg-in");
-      card.scrollIntoView({
-        behavior: reduced ? "auto" : "smooth",
-        block: "start",
-      });
+      scrollToTarget(card);
     });
     list.append(button);
   });
